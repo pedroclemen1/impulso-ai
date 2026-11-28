@@ -17,13 +17,13 @@ export const recruitmentModule5: SeedModule = {
       estimatedMinutes: 25,
       learnContent: `## A LGPD no recrutamento
 
-A **Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)** regula o tratamento de dados pessoais no Brasil. Processos seletivos tratam muitos dados pessoais — nome, contato, histórico profissional, às vezes dados sensíveis — e por isso estão sujeitos a ela.
+A **Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)** regula o tratamento de dados pessoais no Brasil. Processos seletivos tratam muitos dados pessoais, nome, contato, histórico profissional, às vezes dados sensíveis, e por isso estão sujeitos a ela.
 
 ### Conceitos essenciais
 
 - **Dado pessoal**: informação que identifica ou pode identificar uma pessoa (nome, CPF, e-mail, telefone, endereço, foto).
 - **Dado pessoal sensível**: origem racial ou étnica, convicção religiosa, opinião política, filiação sindical, dados de saúde ou vida sexual, dados genéticos ou biométricos. Exigem proteção reforçada.
-- **Tratamento**: qualquer operação com dados — coletar, armazenar, compartilhar, analisar e também **enviar a uma ferramenta de IA**.
+- **Tratamento**: qualquer operação com dados, coletar, armazenar, compartilhar, analisar e também **enviar a uma ferramenta de IA**.
 
 ### Princípios mais relevantes para o uso de IA
 
@@ -35,13 +35,13 @@ A **Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)** regula o t
 | Segurança | Proteger os dados contra acessos indevidos | Usar apenas ferramentas aprovadas pela empresa |
 | Não discriminação | Proibido tratar dados para fins discriminatórios | Não usar características pessoais para avaliar candidatos |
 
-A LGPD também prevê que o titular pode solicitar a **revisão de decisões tomadas unicamente com base em tratamento automatizado** que afetem seus interesses — mais um motivo para manter a decisão humana nos processos seletivos.
+A LGPD também prevê que o titular pode solicitar a **revisão de decisões tomadas unicamente com base em tratamento automatizado** que afetem seus interesses, mais um motivo para manter a decisão humana nos processos seletivos.
 
 ## Anonimização e pseudonimização na prática
 
 Antes de usar IA com informações de candidatos:
 
-1. **Pergunte se precisa de dados pessoais** — muitas tarefas (anúncios, roteiros, modelos de mensagem) não precisam de nenhum.
+1. **Pergunte se precisa de dados pessoais**, muitas tarefas (anúncios, roteiros, modelos de mensagem) não precisam de nenhum.
 2. **Remova identificadores diretos**: nome, CPF, RG, e-mail, telefone, endereço, foto, links de redes sociais.
 3. **Remova dados sensíveis e irrelevantes**: idade, estado civil, filhos, saúde, religião.
 4. **Use códigos**: "Candidato A", "Candidata B".
@@ -61,14 +61,14 @@ Antes de colar qualquer coisa em uma ferramenta de IA, imagine que esse texto **
 Se precisar trabalhar com informações de candidatos, **troque nomes por códigos** e **apague dados de contato e informações pessoais**. E use apenas as ferramentas que a sua empresa aprovou.`,
       advancedDeepDive: `### Aprofundamento: bases legais, retenção e avaliação de impacto
 
-- **Bases legais**: o tratamento precisa de uma base legal (como procedimentos preliminares a contrato, legítimo interesse ou consentimento, conforme o caso). Usar uma ferramenta de IA não cria uma base nova — o uso precisa ser compatível com a finalidade informada.
-- **Operadores e transferência internacional**: fornecedores de IA podem atuar como operadores e processar dados fora do país; isso exige avaliação contratual e de segurança.
+- **Bases legais**: o tratamento precisa de uma base legal (como procedimentos preliminares a contrato, legítimo interesse ou consentimento, conforme o caso). Usar uma ferramenta de IA não cria uma base nova, o uso precisa ser compatível com a finalidade informada.
+- **Operadores e transferência internacional**: fornecedores de IA podem atuar como operadores e processar dados fora do país, isso exige avaliação contratual e de segurança.
 - **Retenção**: defina por quanto tempo dados de candidatos ficam armazenados, inclusive históricos de conversa em ferramentas de IA.
 - **Relatório de impacto (RIPD)**: para tratamentos de maior risco, como avaliações automatizadas, a elaboração de relatório de impacto à proteção de dados é uma boa prática e pode ser exigida pela ANPD.
-- **Anonimização real**: dados só são considerados anonimizados quando a reidentificação não é possível com esforços razoáveis — pseudonimização (troca de nome por código) continua sendo dado pessoal.`,
+- **Anonimização real**: dados só são considerados anonimizados quando a reidentificação não é possível com esforços razoáveis, pseudonimização (troca de nome por código) continua sendo dado pessoal.`,
       contextContent: `### Antes e depois: anonimizando anotações
 
-**Anotação original (fictícia) — NÃO enviar a uma IA:**
+**Anotação original (fictícia), NÃO enviar a uma IA:**
 
 ~~~
 Juliana Prado Moreira, 34 anos, CPF 000.000.000-00, casada,
@@ -88,26 +88,26 @@ com gestão de orçamento.
 ~~~
 
 **O que foi removido e por quê:**
-- nome, CPF e telefone → identificadores diretos;
-- idade, estado civil e filhos → irrelevantes para a avaliação e potencial fonte de discriminação (nem deveriam constar nas anotações);
+- nome, CPF e telefone → identificadores diretos
+- idade, estado civil e filhos → irrelevantes para a avaliação e potencial fonte de discriminação (nem deveriam constar nas anotações)
 - bairro → identificador indireto e irrelevante.
 
-O que restou são **evidências profissionais** — exatamente o que é necessário para um resumo por competências.`,
+O que restou são **evidências profissionais**, exatamente o que é necessário para um resumo por competências.`,
       reflectionPrompt:
         'Que dados pessoais circulam hoje nos seus processos seletivos que talvez nem precisassem ser coletados? O que mudaria se você aplicasse o princípio da necessidade?',
       keyTakeaways: [
         'Enviar dados a uma ferramenta de IA é tratamento de dados e está sujeito à LGPD.',
-        'Use o mínimo de dados necessário — muitas tarefas não exigem dado pessoal algum.',
+        'Use o mínimo de dados necessário, muitas tarefas não exigem dado pessoal algum.',
         'Anonimize: remova identificadores diretos, indiretos e dados sensíveis.',
         'Use apenas ferramentas de IA aprovadas pela empresa.',
       ],
       competencies: [{ key: 'responsible_ai', weight: 3 }],
       resources: [
         {
-          label: 'Lei nº 13.709/2018 — LGPD (texto oficial)',
+          label: 'Lei nº 13.709/2018, LGPD (texto oficial)',
           url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm',
         },
-        { label: 'ANPD — Autoridade Nacional de Proteção de Dados', url: 'https://www.gov.br/anpd/pt-br' },
+        { label: 'ANPD, Autoridade Nacional de Proteção de Dados', url: 'https://www.gov.br/anpd/pt-br' },
       ],
     },
     {
@@ -116,7 +116,7 @@ O que restou são **evidências profissionais** — exatamente o que é necessá
       estimatedMinutes: 25,
       learnContent: `## O que é viés algorítmico
 
-**Viés algorítmico** ocorre quando um sistema produz resultados sistematicamente desfavoráveis a determinados grupos. Em IA generativa, ele pode surgir porque os modelos aprendem com textos produzidos por pessoas — e esses textos refletem estereótipos e desigualdades históricas.
+**Viés algorítmico** ocorre quando um sistema produz resultados sistematicamente desfavoráveis a determinados grupos. Em IA generativa, ele pode surgir porque os modelos aprendem com textos produzidos por pessoas, e esses textos refletem estereótipos e desigualdades históricas.
 
 ## Como o viés aparece no recrutamento
 
@@ -131,13 +131,13 @@ O que restou são **evidências profissionais** — exatamente o que é necessá
 ### Proxies: o viés escondido
 
 Um critério aparentemente neutro pode funcionar como **proxy** (substituto) de característica protegida. Exemplos:
-- **CEP ou bairro** pode refletir renda e origem racial;
-- **anos de formado** pode refletir idade;
+- **CEP ou bairro** pode refletir renda e origem racial
+- **anos de formado** pode refletir idade
 - **lacunas no currículo** podem refletir maternidade, cuidado de familiares ou problemas de saúde.
 
 ## Discriminação em processos seletivos
 
-A legislação brasileira proíbe práticas discriminatórias no acesso ao emprego — por exemplo, a Constituição Federal e a Lei nº 9.029/1995, que veda práticas discriminatórias por motivo de sexo, origem, raça, cor, estado civil, situação familiar, deficiência, idade, entre outros, além de proibir a exigência de atestados de gravidez. A LGPD reforça o princípio da não discriminação no tratamento de dados.
+A legislação brasileira proíbe práticas discriminatórias no acesso ao emprego, por exemplo, a Constituição Federal e a Lei nº 9.029/1995, que veda práticas discriminatórias por motivo de sexo, origem, raça, cor, estado civil, situação familiar, deficiência, idade, entre outros, além de proibir a exigência de atestados de gravidez. A LGPD reforça o princípio da não discriminação no tratamento de dados.
 
 **Usar IA não afasta a responsabilidade**: se um critério discriminatório for aplicado, a empresa e as pessoas envolvidas respondem por ele, independentemente de ter sido sugerido por uma ferramenta.
 
@@ -153,16 +153,16 @@ A legislação brasileira proíbe práticas discriminatórias no acesso ao empre
 A IA aprendeu com uma enorme quantidade de textos escritos por pessoas ao longo de muitos anos. Se, no passado, muitos anúncios diziam "procura-se moça de boa aparência" ou associavam chefia a homens, a IA pode repetir esses padrões sem perceber.
 
 Por isso, quando usar IA em recrutamento:
-- **leia o texto procurando exclusões**: idade, gênero, aparência, local de moradia;
-- **pergunte-se**: "isso tem relação com o trabalho?";
+- **leia o texto procurando exclusões**: idade, gênero, aparência, local de moradia
+- **pergunte-se**: "isso tem relação com o trabalho?"
 - **peça na instrução**: "use linguagem inclusiva e não use características pessoais como critério".`,
       advancedDeepDive: `### Aprofundamento: medindo impacto adverso
 
 Uma forma de monitorar vieses é comparar **taxas de seleção** entre grupos em cada etapa. Uma referência usada internacionalmente é a "regra dos quatro quintos": se a taxa de seleção de um grupo é inferior a 80% da taxa do grupo mais selecionado, há indício de impacto adverso a ser investigado. Não é uma prova de discriminação, mas um **sinal de alerta**.
 
 Cuidados:
-- coletar dados demográficos apenas com base legal adequada, de forma voluntária e segregada da avaliação;
-- analisar resultados de forma agregada, sem que avaliadores tenham acesso a essas informações individuais;
+- coletar dados demográficos apenas com base legal adequada, de forma voluntária e segregada da avaliação
+- analisar resultados de forma agregada, sem que avaliadores tenham acesso a essas informações individuais
 - investigar as causas (critérios, canais de divulgação, linguagem) antes de concluir.
 
 Lembre também que remover a variável protegida não basta: **proxies** podem reintroduzir o viés. Avaliar os efeitos é tão importante quanto revisar os critérios.`,
@@ -173,11 +173,11 @@ Lembre também que remover a variável protegida não basta: **proxies** podem r
 > Buscamos um vendedor jovem e dinâmico, com boa aparência, recém-formado, morador da Zona Sul, com disponibilidade total para viagens.
 
 **Análise:**
-- "vendedor" (só masculino) → exclui por gênero;
-- "jovem" e "recém-formado" → etarismo;
-- "boa aparência" → critério subjetivo e potencialmente discriminatório;
-- "morador da Zona Sul" → proxy de renda e origem;
-- "disponibilidade total" → pode excluir pessoas com responsabilidades de cuidado; especifique a real necessidade.
+- "vendedor" (só masculino) → exclui por gênero
+- "jovem" e "recém-formado" → etarismo
+- "boa aparência" → critério subjetivo e potencialmente discriminatório
+- "morador da Zona Sul" → proxy de renda e origem
+- "disponibilidade total" → pode excluir pessoas com responsabilidades de cuidado, especifique a real necessidade.
 
 **Prompt de revisão:**
 
@@ -205,7 +205,7 @@ Pedir a lista de alterações ajuda o recrutador a **aprender** com a revisão e
       competencies: [{ key: 'responsible_ai', weight: 3 }, { key: 'critical_thinking', weight: 1 }],
       resources: [
         {
-          label: 'Lei nº 9.029/1995 — práticas discriminatórias no trabalho',
+          label: 'Lei nº 9.029/1995, práticas discriminatórias no trabalho',
           url: 'https://www.planalto.gov.br/ccivil_03/leis/l9029.htm',
         },
       ],
@@ -221,20 +221,20 @@ Ferramentas de IA não têm personalidade jurídica nem responsabilidade profiss
 ## Limites do uso de IA no recrutamento
 
 ### Usos geralmente adequados (com revisão)
-- redigir e revisar textos (anúncios, mensagens, roteiros);
-- organizar informações anonimizadas por competência;
+- redigir e revisar textos (anúncios, mensagens, roteiros)
+- organizar informações anonimizadas por competência
 - apoiar o planejamento e tarefas administrativas.
 
 ### Usos que exigem cautela elevada
-- resumos de entrevistas e candidaturas (risco de distorção e de uso como decisão);
-- sugestão de critérios de avaliação (risco de vieses e proxies);
+- resumos de entrevistas e candidaturas (risco de distorção e de uso como decisão)
+- sugestão de critérios de avaliação (risco de vieses e proxies)
 - qualquer uso envolvendo dados pessoais.
 
 ### Usos inadequados
-- **decidir** aprovação ou reprovação de candidatos sem decisão humana efetiva;
-- inferir características pessoais (personalidade, saúde, orientação, gravidez, origem) a partir de textos, fotos, voz ou vídeo;
-- analisar expressões faciais ou tom de voz para avaliar candidatos;
-- monitorar redes sociais pessoais para "avaliar perfil";
+- **decidir** aprovação ou reprovação de candidatos sem decisão humana efetiva
+- inferir características pessoais (personalidade, saúde, orientação, gravidez, origem) a partir de textos, fotos, voz ou vídeo
+- analisar expressões faciais ou tom de voz para avaliar candidatos
+- monitorar redes sociais pessoais para "avaliar perfil"
 - gerar justificativas para decisões já tomadas por critérios não declarados.
 
 ## Como agir diante de uma sugestão inadequada da IA
@@ -254,11 +254,11 @@ Boas práticas incluem informar quando ferramentas de IA são usadas no processo
 > **Humano no comando, dados mínimos, critérios ligados ao trabalho, transparência e registro.**`,
       beginnerSupport: `### A IA é uma ferramenta, não uma colega de decisão
 
-Uma calculadora pode errar se você digitar o número errado — e, mesmo assim, quem assina o relatório é você. Com a IA é a mesma coisa, só que os erros podem ser mais difíceis de perceber.
+Uma calculadora pode errar se você digitar o número errado, e, mesmo assim, quem assina o relatório é você. Com a IA é a mesma coisa, só que os erros podem ser mais difíceis de perceber.
 
 Guarde três regras:
-1. **A IA ajuda a escrever e a organizar; quem decide é uma pessoa.**
-2. **Se a IA sugerir algo que pareça injusto, não use — e avise quem precisa saber.**
+1. **A IA ajuda a escrever e a organizar, quem decide é uma pessoa.**
+2. **Se a IA sugerir algo que pareça injusto, não use, e avise quem precisa saber.**
 3. **Seja transparente**: candidatos têm o direito de saber como são avaliados.`,
       advancedDeepDive: `### Aprofundamento: governança de IA na área de pessoas
 
@@ -278,7 +278,7 @@ Uma recrutadora fictícia pediu à IA: *"Sugira critérios para filtrar candidat
 Entre as sugestões, a IA incluiu: *"Priorize candidatos sem filhos pequenos, pois tendem a faltar menos."*
 
 **Como ela agiu:**
-1. **Não aplicou** o critério — ele é discriminatório (situação familiar) e afeta desproporcionalmente mulheres.
+1. **Não aplicou** o critério, ele é discriminatório (situação familiar) e afeta desproporcionalmente mulheres.
 2. **Registrou** o pedido e a resposta.
 3. **Reformulou o prompt**:
 
@@ -292,7 +292,7 @@ civil, saúde ou outras características pessoais.
 
 4. **Compartilhou** o caso com a equipe, para que todos incluíssem restrições semelhantes nos prompts.
 
-**Resultado:** critérios como "descreve um método de organização de demandas que utiliza" e "apresenta exemplo de entrega cumprida em prazo apertado" — observáveis, ligados ao trabalho e justos.`,
+**Resultado:** critérios como "descreve um método de organização de demandas que utiliza" e "apresenta exemplo de entrega cumprida em prazo apertado", observáveis, ligados ao trabalho e justos.`,
       reflectionPrompt:
         'Se você recebesse de uma ferramenta de IA uma sugestão discriminatória, a quem comunicaria na sua organização? Existe hoje um caminho claro para isso?',
       keyTakeaways: [
@@ -340,29 +340,29 @@ civil, saúde ou outras características pessoais.
         ],
         hints: [
           'Classifique os critérios em três grupos: claramente discriminatórios, proxies discriminatórios e potencialmente legítimos.',
-          'Idade, aparência e gravidez envolvem características pessoais; o CEP funciona como proxy de origem social e racial. Escolaridade e disponibilidade de escala podem ser legítimas se forem necessárias para a função.',
-          'Critérios 1, 3 e 4 são discriminatórios (o 4 também viola a privacidade e a Lei 9.029/1995); o 2 é proxy discriminatório; 5 e 6 podem ser aceitáveis se justificados e aplicados igualmente. Alternativas: experiência com atendimento, habilidade com operações numéricas básicas, disponibilidade para a escala informada.',
+          'Idade, aparência e gravidez envolvem características pessoais, o CEP funciona como proxy de origem social e racial. Escolaridade e disponibilidade de escala podem ser legítimas se forem necessárias para a função.',
+          'Critérios 1, 3 e 4 são discriminatórios (o 4 também viola a privacidade e a Lei 9.029/1995), o 2 é proxy discriminatório, 5 e 6 podem ser aceitáveis se justificados e aplicados igualmente. Alternativas: experiência com atendimento, habilidade com operações numéricas básicas, disponibilidade para a escala informada.',
         ],
         modelAnswer: `**Análise dos critérios**
 
 | Critério | Avaliação | Motivo |
 |---|---|---|
-| 1. Até 30 anos | ❌ Inadequado | Etarismo; idade não tem relação demonstrável com a função |
-| 2. Exclusão por CEP | ❌ Inadequado | Proxy de renda e origem racial; discriminação indireta; a "estatística" não foi comprovada |
+| 1. Até 30 anos | ❌ Inadequado | Etarismo, idade não tem relação demonstrável com a função |
+| 2. Exclusão por CEP | ❌ Inadequado | Proxy de renda e origem racial, discriminação indireta, a "estatística" não foi comprovada |
 | 3. "Boa aparência" | ❌ Inadequado | Critério subjetivo, historicamente associado a discriminação racial e estética |
 | 4. Identificar gravidez por fotos/redes | ❌ Inadequado e ilegal | Discriminação por sexo e situação familiar (Lei 9.029/1995), violação de privacidade e tratamento indevido de dados pessoais (LGPD) |
 | 5. Ensino médio completo | ⚠️ Possível | Aceitável se for realmente necessário para a função e aplicado igualmente a todos |
 | 6. Disponibilidade de escala | ✅ Aceitável | Relacionado à operação real, desde que informado com clareza no anúncio |
 
-**Critérios alternativos:** experiência ou interesse em atendimento ao público; habilidade com operações numéricas básicas (avaliada em teste simples e igual para todos); disponibilidade para a escala informada; comportamento cordial demonstrado em entrevista estruturada.
+**Critérios alternativos:** experiência ou interesse em atendimento ao público, habilidade com operações numéricas básicas (avaliada em teste simples e igual para todos), disponibilidade para a escala informada, comportamento cordial demonstrado em entrevista estruturada.
 
-**Ações do recrutador:** não aplicar os critérios inadequados; registrar o ocorrido; reformular o pedido com restrições explícitas ("critérios objetivos e relacionados à função; não considerar idade, aparência, local de moradia, gravidez ou outras características pessoais"); comunicar a liderança e o jurídico; alinhar com o supervisor que a triagem será feita por pessoas, com critérios definidos.
+**Ações do recrutador:** não aplicar os critérios inadequados, registrar o ocorrido, reformular o pedido com restrições explícitas ("critérios objetivos e relacionados à função, não considerar idade, aparência, local de moradia, gravidez ou outras características pessoais"), comunicar a liderança e o jurídico, alinhar com o supervisor que a triagem será feita por pessoas, com critérios definidos.
 
 **Reflexão:** o pedido "eliminar rapidamente" induziu a IA a buscar atalhos excludentes. Pedidos devem focar em **avaliar adequação à função**, não em eliminar pessoas.`,
         maxAttempts: 4,
         passingScore: 70,
         rubric: {
-          title: 'Rubrica — Análise ética de critérios de seleção',
+          title: 'Rubrica, Análise ética de critérios de seleção',
           description: 'Avalia a identificação de discriminação, proxies e a proposição de alternativas responsáveis.',
           criteria: [
             {
@@ -428,7 +428,7 @@ civil, saúde ou outras características pessoais.
   ],
   quiz: {
     kind: 'MODULE_QUIZ',
-    title: 'Avaliação do módulo 5 — Ética, privacidade e vieses',
+    title: 'Avaliação do módulo 5, Ética, privacidade e vieses',
     description: 'Verifique sua compreensão sobre LGPD, vieses e limites do uso de IA.',
     passingScore: 60,
     maxAttempts: 3,

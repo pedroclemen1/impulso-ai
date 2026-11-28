@@ -30,6 +30,8 @@ export const studentContext = (level: number | null | undefined, profile?: Stude
   levelLabel: levelLabel(level ?? 1),
   jobTitle: profile?.jobTitle ?? null,
   professionalContext: profile?.professionalContext ?? null,
+  learningGoals: profile?.learningGoals ?? null,
+  challenges: profile?.challenges ?? null,
 });
 
 /** Objetivo da aula: resumo ou primeira frase do conteúdo aprovado. */

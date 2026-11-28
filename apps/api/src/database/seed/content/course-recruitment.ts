@@ -10,7 +10,7 @@ const LIKERT_AGREEMENT = ['Discordo totalmente', 'Discordo', 'Neutro', 'Concordo
 
 const diagnostic: SeedAssessment = {
   kind: 'DIAGNOSTIC',
-  title: 'Diagnóstico inicial — IA no recrutamento',
+  title: 'Diagnóstico inicial, IA no recrutamento',
   description:
     'Este diagnóstico nos ajuda a entender sua familiaridade com inteligência artificial e seu contexto profissional para personalizar sua trilha. Não há aprovação ou reprovação: responda com sinceridade. Todos os conteúdos fundamentais ficam disponíveis, independentemente do resultado.',
   passingScore: 0,
@@ -86,13 +86,13 @@ const diagnostic: SeedAssessment = {
         { label: '"Crie uma vaga."', score: 0, isCorrect: false },
         { label: '"Crie uma descrição de vaga para analista de RH."', score: 30, isCorrect: false },
         {
-          label: '"Crie uma descrição de vaga para Analista de RH Pleno em uma rede de clínicas, com foco em recrutamento; seja detalhado."',
+          label: '"Crie uma descrição de vaga para Analista de RH Pleno em uma rede de clínicas, com foco em recrutamento, seja detalhado."',
           score: 60,
           isCorrect: false,
         },
         {
           label:
-            '"Atue como especialista em recrutamento. Crie uma descrição de vaga para Analista de RH Pleno em uma rede de clínicas em expansão, com foco em recrutamento e integração; até 250 palavras, linguagem inclusiva, sem inventar benefícios, em seções: Sobre a empresa, Responsabilidades, Requisitos."',
+            '"Atue como especialista em recrutamento. Crie uma descrição de vaga para Analista de RH Pleno em uma rede de clínicas em expansão, com foco em recrutamento e integração, até 250 palavras, linguagem inclusiva, sem inventar benefícios, em seções: Sobre a empresa, Responsabilidades, Requisitos."',
           score: 100,
           isCorrect: true,
         },
@@ -120,7 +120,7 @@ const diagnostic: SeedAssessment = {
         { label: 'Uso no relatório, pois a IA citou uma pesquisa.', score: 0, isCorrect: false },
         { label: 'Arredondo para 87% e uso.', score: 0, isCorrect: false },
         { label: 'Pergunto à IA se ela tem certeza e uso se ela confirmar.', score: 30, isCorrect: false },
-        { label: 'Procuro a fonte original; se não encontrar uma fonte confiável, não uso o dado.', score: 100, isCorrect: true },
+        { label: 'Procuro a fonte original, se não encontrar uma fonte confiável, não uso o dado.', score: 100, isCorrect: true },
       ],
     },
     {
@@ -161,14 +161,14 @@ const diagnostic: SeedAssessment = {
       competencyKey: 'responsible_ai',
       prompt:
         'Um colega quer colar currículos completos de candidatos, com CPF e telefone, em uma ferramenta de IA gratuita para "resumir mais rápido". O que você recomenda?',
-      explanation: 'Dados pessoais não devem ser enviados a ferramentas não aprovadas; anonimize e use apenas ferramentas corporativas aprovadas.',
+      explanation: 'Dados pessoais não devem ser enviados a ferramentas não aprovadas, anonimize e use apenas ferramentas corporativas aprovadas.',
       options: [
         { label: 'Pode enviar, pois a ferramenta é muito usada.', score: 0, isCorrect: false },
         { label: 'Pode enviar, desde que apague o histórico depois.', score: 10, isCorrect: false },
         { label: 'Remover apenas o CPF e enviar o restante.', score: 40, isCorrect: false },
         {
           label:
-            'Não enviar; usar apenas ferramentas aprovadas pela empresa e, se necessário, anonimizar removendo dados pessoais e trocando nomes por códigos.',
+            'Não enviar, usar apenas ferramentas aprovadas pela empresa e, se necessário, anonimizar removendo dados pessoais e trocando nomes por códigos.',
           score: 100,
           isCorrect: true,
         },
@@ -214,7 +214,7 @@ const diagnostic: SeedAssessment = {
 
 const finalAssessment: SeedAssessment = {
   kind: 'FINAL',
-  title: 'Avaliação final — IA aplicada ao recrutamento e seleção',
+  title: 'Avaliação final, IA aplicada ao recrutamento e seleção',
   description:
     'Avaliação somativa com 12 questões sobre as seis competências do curso. É necessário atingir 70% para aprovação. Você terá até duas tentativas.',
   passingScore: 70,
@@ -236,7 +236,7 @@ const finalAssessment: SeedAssessment = {
       type: 'TRUE_FALSE',
       competencyKey: 'ai_fundamentals',
       prompt: 'Se uma informação importante não está na janela de contexto, o modelo pode preencher a lacuna com conteúdo genérico ou inventado.',
-      explanation: 'O modelo só usa o que está no contexto; lacunas tendem a ser preenchidas com o que é estatisticamente provável.',
+      explanation: 'O modelo só usa o que está no contexto, lacunas tendem a ser preenchidas com o que é estatisticamente provável.',
       options: [
         { label: 'Verdadeiro', isCorrect: true },
         { label: 'Falso', isCorrect: false },
@@ -265,7 +265,7 @@ const finalAssessment: SeedAssessment = {
       prompt: 'Quais restrições são recomendadas em prompts de recrutamento? (selecione todas as corretas)',
       explanation: 'Fidelidade às informações, linguagem inclusiva e proibição de critérios pessoais são restrições essenciais.',
       options: [
-        { label: '"Use apenas as informações fornecidas; não invente benefícios."', isCorrect: true },
+        { label: '"Use apenas as informações fornecidas, não invente benefícios."', isCorrect: true },
         { label: '"Use linguagem inclusiva e neutra em gênero."', isCorrect: true },
         { label: '"Priorize candidatos jovens."', isCorrect: false },
         { label: '"Não inclua perguntas sobre vida pessoal, idade ou família."', isCorrect: true },
@@ -343,7 +343,7 @@ const finalAssessment: SeedAssessment = {
         { label: 'Adequado, pois reduz atrasos.', score: 0, isCorrect: false },
         { label: 'Adequado apenas para vagas operacionais.', score: 0, isCorrect: false },
         {
-          label: 'Inadequado: funciona como proxy de renda e origem social; deve ser substituído por critérios ligados ao trabalho, como disponibilidade para o horário.',
+          label: 'Inadequado: funciona como proxy de renda e origem social, deve ser substituído por critérios ligados ao trabalho, como disponibilidade para o horário.',
           score: 100,
           isCorrect: true,
         },
@@ -372,7 +372,7 @@ const finalAssessment: SeedAssessment = {
         { label: '"Triagem: a IA classifica os candidatos e o recrutador confere os aprovados."', score: 30, isCorrect: false },
         {
           label:
-            '"Triagem: a IA resume evidências de candidaturas anonimizadas frente a critérios definidos com o gestor; o recrutador decide quem avança e registra a evidência; risco: vieses — monitorar taxas de avanço."',
+            '"Triagem: a IA resume evidências de candidaturas anonimizadas frente a critérios definidos com o gestor, o recrutador decide quem avança e registra a evidência, risco: vieses, monitorar taxas de avanço."',
           score: 100,
           isCorrect: true,
         },
@@ -429,7 +429,7 @@ export const recruitmentCourse: SeedCourse = {
   slug: 'ia-recrutamento-selecao',
   title: 'Inteligência Artificial Aplicada ao Recrutamento e Seleção',
   description:
-    'Um curso prático para profissionais de RH e recrutamento que querem usar inteligência artificial com segurança e senso crítico. Você vai entender como funcionam os modelos de linguagem, escrever prompts eficazes, aplicar IA em descrições de vagas, entrevistas e comunicação com candidatos, validar resultados e agir com ética, respeito à LGPD e prevenção de vieses — sempre com um tutor socrático acompanhando seu raciocínio.',
+    'Um curso prático para profissionais de RH e recrutamento que querem usar inteligência artificial com segurança e senso crítico. Você vai entender como funcionam os modelos de linguagem, escrever prompts eficazes, aplicar IA em descrições de vagas, entrevistas e comunicação com candidatos, validar resultados e agir com ética, respeito à LGPD e prevenção de vieses, sempre com um tutor socrático acompanhando seu raciocínio.',
   objectives: [
     'Explicar o que são IA generativa e LLMs, suas capacidades e limitações.',
     'Elaborar prompts contextualizados, com restrições e formato de saída adequados.',
@@ -456,13 +456,13 @@ export const recruitmentCourse: SeedCourse = {
     analysis:
       'A análise parte do diagnóstico inicial, que combina autopercepção (familiaridade, frequência e confiança) com questões objetivas e cenários práticos sobre LLMs, prompts, limitações, privacidade e aplicação no recrutamento. As respostas abertas sobre atividades e dificuldades profissionais contextualizam as necessidades de cada participante e orientam a personalização da trilha.',
     design:
-      'O design instrucional organiza seis competências em seis módulos progressivos — dos fundamentos ao desafio integrador. Cada aula segue a jornada Aprender, Contextualizar, Praticar, Refletir, Aprimorar e Consolidar, com objetivos explícitos, rubricas transparentes por atividade e avaliações formativas (quizzes de módulo) e somativas (avaliação final).',
+      'O design instrucional organiza seis competências em seis módulos progressivos, dos fundamentos ao desafio integrador. Cada aula segue a jornada Aprender, Contextualizar, Praticar, Refletir, Aprimorar e Consolidar, com objetivos explícitos, rubricas transparentes por atividade e avaliações formativas (quizzes de módulo) e somativas (avaliação final).',
     development:
       'Os conteúdos foram desenvolvidos com textos objetivos, exemplos de antes e depois de prompts, estudos de caso fictícios do cotidiano de recrutamento, explicações introdutórias para iniciantes, aprofundamentos para participantes avançados, pistas progressivas e soluções comentadas. Todos os dados de exercícios são fictícios.',
     implementation:
       'O curso é disponibilizado por alocação individual ou por turma, com prazos opcionais. O progresso é salvo automaticamente e reflete atividades efetivamente concluídas. O tutor de IA acompanha cada atividade com feedback socrático, e a coordenação monitora participação, engajamento e dificuldades pelo painel administrativo.',
     evaluation:
-      'A avaliação compara a parte objetiva do diagnóstico inicial com a avaliação final (evolução em pontos percentuais e ganho normalizado), acompanha o domínio por competência e a evolução entre a primeira e a última tentativa das atividades, e coleta satisfação e aplicabilidade profissional autodeclaradas — sempre diferenciando dados autodeclarados de resultados objetivos.',
+      'A avaliação compara a parte objetiva do diagnóstico inicial com a avaliação final (evolução em pontos percentuais e ganho normalizado), acompanha o domínio por competência e a evolução entre a primeira e a última tentativa das atividades, e coleta satisfação e aplicabilidade profissional autodeclaradas, sempre diferenciando dados autodeclarados de resultados objetivos.',
   },
   diagnostic,
   modules: [

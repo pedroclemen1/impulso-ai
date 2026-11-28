@@ -45,7 +45,7 @@ function SatisfactionSurvey({ courseId }: { courseId: string }) {
         <div className="flex-1">
           <p className="font-semibold">Pesquisa de satisfação</p>
           <p className="text-sm text-muted-foreground">
-            Conte como foi sua experiência e o quanto você conseguirá aplicar o conteúdo no trabalho. São respostas autodeclaradas, analisadas de forma agregada e nunca exibidas a outros participantes.
+            Conte como foi sua experiência e o quanto você vai aplicar no trabalho.
           </p>
         </div>
         <Button onClick={() => setStarted(true)}>Responder (2 min)</Button>
@@ -87,7 +87,7 @@ export default function FinalAssessmentPage() {
       </CardHeader>
       <CardContent>
         <ScoreMoments initial={c.enrollment.initialScore} during={c.enrollment.duringScore} final={c.enrollment.finalScore} />
-        <p className="mt-3 text-xs text-muted-foreground">A comparação usa a parte objetiva do diagnóstico e da avaliação final, na mesma escala (0–100) e com as mesmas competências.</p>
+        <p className="mt-3 text-xs text-muted-foreground">Comparação entre o diagnóstico e a avaliação final.</p>
       </CardContent>
     </Card>
   );
@@ -148,7 +148,7 @@ export default function FinalAssessmentPage() {
                   <Card className="flex flex-col gap-4 border-amber-200 bg-amber-50/60 p-5 sm:flex-row sm:items-center">
                     <Award className="h-8 w-8 shrink-0 text-amber-500" />
                     <div className="flex-1">
-                      <p className="font-semibold">Curso concluído — seu certificado está disponível!</p>
+                      <p className="font-semibold">Curso concluído, seu certificado está disponível!</p>
                       <p className="text-sm text-muted-foreground">Ele registra a carga horária, a versão do curso e sua nota final.</p>
                     </div>
                     <Button asChild>
@@ -157,7 +157,7 @@ export default function FinalAssessmentPage() {
                   </Card>
                 )}
                 {passed && !c?.progress.completed && c && c.progress.unmet.length > 0 && (
-                  <Card className="p-4 text-sm">Para concluir o curso, ainda falta: {c.progress.unmet.join('; ')}.</Card>
+                  <Card className="p-4 text-sm">Para concluir o curso, ainda falta: {c.progress.unmet.join('.')}.</Card>
                 )}
                 {passed && c?.progress.completed && <SatisfactionSurvey courseId={courseId} />}
 

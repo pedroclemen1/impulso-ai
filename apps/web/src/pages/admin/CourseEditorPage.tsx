@@ -91,7 +91,7 @@ export default function CourseEditorPage() {
   const newVersion = useMutation({
     mutationFn: () => api.post<{ versionNumber: number }>(`/courses/${courseId}/versions`),
     onSuccess: (v) => {
-      toast.success(`Rascunho da versão ${v.versionNumber} criado`, { description: 'As versões publicadas e as tentativas já realizadas permanecem intactas.' });
+      toast.success(`Rascunho da versão ${v.versionNumber} criado`, {});
       setVersionId(undefined);
       invalidate();
     },
@@ -225,7 +225,7 @@ export default function CourseEditorPage() {
                   {d.editable ? (
                     <ConfirmDialog
                       title={`Publicar versão ${v.versionNumber}?`}
-                      description="A versão publicada se torna imutável e pode ser alocada. Alterações futuras exigirão uma nova versão; tentativas já realizadas nunca são alteradas."
+                      description="A versão publicada fica disponível para alocação. Alterações futuras geram uma nova versão."
                       confirmLabel="Publicar"
                       onConfirm={() => publish.mutateAsync().catch(() => undefined)}
                       trigger={
@@ -252,7 +252,7 @@ export default function CourseEditorPage() {
             {disabled && (
               <div className="mb-4 flex items-start gap-2 rounded-lg border bg-muted/40 p-3 text-sm text-muted-foreground">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                Esta versão está em modo somente leitura. {v.status !== 'DRAFT' ? 'Versões publicadas são imutáveis para preservar a integridade das tentativas e avaliações já realizadas.' : 'Cursos arquivados não podem ser editados.'}
+                Esta versão está em modo somente leitura. {v.status !== 'DRAFT' ? 'Versões publicadas não podem ser alteradas.' : 'Cursos arquivados não podem ser editados.'}
               </div>
             )}
             {d.editable && d.publishIssues.length > 0 && (

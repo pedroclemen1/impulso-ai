@@ -40,7 +40,7 @@ export function StatCard({
           </span>
         )}
       </div>
-      <div className="mt-1 text-2xl font-semibold tracking-tight">{value ?? '—'}</div>
+      <div className="mt-1 text-2xl font-semibold tracking-tight">{value ?? '-'}</div>
       {hint && <div className="mt-0.5 text-xs text-muted-foreground">{hint}</div>}
       {footer && <div className="mt-3">{footer}</div>}
     </Card>

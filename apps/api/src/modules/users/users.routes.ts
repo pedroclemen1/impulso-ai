@@ -197,7 +197,7 @@ export const usersRoutes: FastifyPluginAsyncZod = async (app) => {
         const clean = Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typeof v === 'string' && v.trim() === '' ? undefined : v]));
         const r = csvRowSchema.safeParse(clean);
         if (!r.success) {
-          errors.push({ line, email: row.email, message: r.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ') });
+          errors.push({ line, email: row.email, message: r.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('.') });
           continue;
         }
         const d = r.data;

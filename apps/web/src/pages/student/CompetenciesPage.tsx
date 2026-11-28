@@ -27,7 +27,7 @@ export default function CompetenciesPage() {
           ) : (
             <div className="space-y-6">
               <div className="grid gap-4 lg:grid-cols-2">
-                <ChartCard title="Mapa de competências" description="Domínio atual em cada competência (0–100)">
+                <ChartCard title="Mapa de competências" description="Domínio atual em cada competência (0-100)">
                   <ResponsiveContainer>
                     <RadarChart data={items.map((c) => ({ name: c.name.length > 22 ? `${c.name.slice(0, 20)}…` : c.name, atual: Math.round(c.score), inicial: c.initialScore == null ? 0 : Math.round(c.initialScore) }))}>
                       <PolarGrid />
@@ -84,7 +84,7 @@ export default function CompetenciesPage() {
               </div>
               <Card className="flex gap-3 p-4 text-sm text-muted-foreground">
                 <Info className="h-5 w-5 shrink-0 text-primary" />
-                O domínio é a média ponderada das suas melhores tentativas nas atividades práticas (avaliadas por rubrica) e das questões objetivas das avaliações associadas a cada competência. O valor do diagnóstico mostra seu ponto de partida.
+                Calculado a partir das suas atividades práticas e avaliações.
               </Card>
             </div>
           )

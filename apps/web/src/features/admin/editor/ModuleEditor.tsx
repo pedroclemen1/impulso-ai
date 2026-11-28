@@ -88,11 +88,11 @@ export function ModuleEditor({ courseId, module, disabled, onDeleted }: { course
 }
 
 const ADDIE_FIELDS = [
-  { key: 'analysis', label: 'Analysis — Análise', hint: 'Perfil dos participantes, contexto, necessidades de treinamento e lacunas (o diagnóstico inicial é a principal fonte).' },
-  { key: 'design', label: 'Design — Design instrucional', hint: 'Objetivos educacionais, competências, sequência pedagógica, estratégias e critérios de avaliação.' },
-  { key: 'development', label: 'Development — Desenvolvimento', hint: 'Como os conteúdos, exercícios, rubricas e avaliações foram produzidos (manual e/ou com IA).' },
-  { key: 'implementation', label: 'Implementation — Implementação', hint: 'Disponibilização aos participantes e acompanhamento de participação, progresso e dificuldades.' },
-  { key: 'evaluation', label: 'Evaluation — Avaliação', hint: 'Como serão mensuradas evolução, competências, eficácia, satisfação e aplicabilidade.' },
+  { key: 'analysis', label: 'Analysis: Análise', hint: 'Perfil dos participantes, contexto, necessidades de treinamento e lacunas (o diagnóstico inicial é a principal fonte).' },
+  { key: 'design', label: 'Design: Design instrucional', hint: 'Objetivos educacionais, competências, sequência pedagógica, estratégias e critérios de avaliação.' },
+  { key: 'development', label: 'Development: Desenvolvimento', hint: 'Como os conteúdos, exercícios, rubricas e avaliações foram produzidos (manual e/ou com IA).' },
+  { key: 'implementation', label: 'Implementation: Implementação', hint: 'Disponibilização aos participantes e acompanhamento de participação, progresso e dificuldades.' },
+  { key: 'evaluation', label: 'Evaluation: Avaliação', hint: 'Como serão mensuradas evolução, competências, eficácia, satisfação e aplicabilidade.' },
 ] as const;
 
 export function AddieEditor({ courseId, version, disabled }: { courseId: string; version: VersionTree; disabled?: boolean }) {
@@ -113,7 +113,7 @@ export function AddieEditor({ courseId, version, disabled }: { courseId: string;
     <Card>
       <CardHeader>
         <CardTitle className="text-base">Metodologia ADDIE</CardTitle>
-        <CardDescription>Registre o planejamento de cada etapa. Os indicadores correspondentes aparecem na página de analytics do curso.</CardDescription>
+        <CardDescription>Registre o planejamento de cada etapa.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <fieldset disabled={disabled} className="space-y-4">

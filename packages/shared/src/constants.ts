@@ -60,7 +60,7 @@ export type QuestionType = (typeof QUESTION_TYPES)[number];
 export const QUESTION_TYPE_LABELS: Record<QuestionType, string> = {
   SINGLE_CHOICE: 'Múltipla escolha',
   MULTIPLE_CHOICE: 'Seleção múltipla',
-  LIKERT: 'Escala Likert (1–5)',
+  LIKERT: 'Escala Likert (1-5)',
   TRUE_FALSE: 'Verdadeiro ou falso',
   OPEN: 'Resposta aberta',
   SCENARIO: 'Cenário prático',
@@ -104,7 +104,7 @@ export const MASTERY_LABELS: Record<MasteryLevel, string> = {
 export const AI_PROVIDERS = ['demo', 'openai', 'anthropic', 'gemini', 'openai_compatible', 'ollama'] as const;
 export type AIProviderName = (typeof AI_PROVIDERS)[number];
 export const AI_PROVIDER_LABELS: Record<AIProviderName, string> = {
-  demo: 'Demonstrativo (determinístico, sem chave)',
+  demo: 'Motor local Impulso',
   openai: 'OpenAI',
   anthropic: 'Anthropic',
   gemini: 'Google Gemini',
@@ -127,7 +127,7 @@ export const KPI_DEFINITIONS = {
   knowledgeGain: {
     label: 'Evolução de conhecimento',
     definition:
-      'Diferença, em pontos percentuais, entre a avaliação final e a parte objetiva do diagnóstico inicial (mesma escala 0–100 e competências comparáveis).',
+      'Diferença, em pontos percentuais, entre a avaliação final e a parte objetiva do diagnóstico inicial (mesma escala 0-100 e competências comparáveis).',
     nature: 'objetivo',
   },
   normalizedGain: {
@@ -158,17 +158,17 @@ export const KPI_DEFINITIONS = {
   },
   learningTime: {
     label: 'Tempo de aprendizagem',
-    definition: 'Soma de sessões ativas (heartbeats); intervalos sem atividade acima de 5 minutos são desconsiderados.',
+    definition: 'Soma de sessões ativas (heartbeats), intervalos sem atividade acima de 5 minutos são desconsiderados.',
     nature: 'comportamental',
   },
   satisfaction: {
     label: 'Satisfação',
-    definition: 'Média das respostas Likert da pesquisa de satisfação pós-curso, convertida para 0–100.',
+    definition: 'Média das respostas Likert da pesquisa de satisfação pós-curso, convertida para 0-100.',
     nature: 'autodeclarado',
   },
   applicability: {
     label: 'Aplicabilidade profissional',
-    definition: 'Percepção do participante sobre a capacidade de aplicar o que aprendeu no trabalho (Likert, 0–100).',
+    definition: 'Percepção do participante sobre a capacidade de aplicar o que aprendeu no trabalho (Likert, 0-100).',
     nature: 'autodeclarado',
   },
 } as const;

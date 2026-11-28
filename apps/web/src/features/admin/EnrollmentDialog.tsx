@@ -60,7 +60,7 @@ export function EnrollmentDialog({
         dueDate: dueDate ? new Date(`${dueDate}T23:59:59`).toISOString() : null,
       }),
     onSuccess: (r) => {
-      const extra = [r.skippedExisting ? `${r.skippedExisting} já alocado(s) — duplicidade evitada` : '', r.skippedInvalid ? `${r.skippedInvalid} inativo(s)/inválido(s) ignorado(s)` : ''].filter(Boolean).join(' · ');
+      const extra = [r.skippedExisting ? `${r.skippedExisting} já alocado(s), duplicidade evitada` : '', r.skippedInvalid ? `${r.skippedInvalid} inativo(s)/inválido(s) ignorado(s)` : ''].filter(Boolean).join(' · ');
       toast.success(`${r.created} alocação(ões) criada(s)`, { description: extra || undefined });
       qc.invalidateQueries({ queryKey: ['enrollments'] });
       qc.invalidateQueries({ queryKey: ['cohorts'] });
@@ -79,7 +79,7 @@ export function EnrollmentDialog({
       <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle>Nova alocação</DialogTitle>
-          <DialogDescription>A alocação usa a versão publicada mais recente do curso. Participantes já alocados nessa versão são ignorados.</DialogDescription>
+          <DialogDescription>Usa a versão publicada mais recente do curso.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <Field label="Curso publicado">

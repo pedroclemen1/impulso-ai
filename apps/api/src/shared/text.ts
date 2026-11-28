@@ -53,3 +53,21 @@ const INJECTION_PATTERNS = [
 
 /** Detecta tentativas de manipular o tutor/avaliador por meio do texto do estudante. */
 export const looksLikePromptInjection = (text: string) => INJECTION_PATTERNS.some((r) => r.test(text));
+
+/** Padroniza a pontuação de textos exibidos: sem travessões nem ponto e vírgula (apenas vírgulas e pontos). */
+export function tidyPunctuation(text: string): string {
+  return text
+    .replace(/\s+[--]\s+/g, ', ')
+    .replace(/[--]/g, '-')
+    .replace(/;\s*$/gm, '')
+    .replace(/;\s+/g, ', ')
+    .replace(/;/g, ',');
+}
+
+/** Aplica tidyPunctuation a todas as strings de um objeto (saídas estruturadas da IA). */
+export function tidyDeep<T>(value: T): T {
+  if (typeof value === 'string') return tidyPunctuation(value) as T;
+  if (Array.isArray(value)) return value.map(tidyDeep) as T;
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tidyDeep(v)])) as T;
+  return value;
+}

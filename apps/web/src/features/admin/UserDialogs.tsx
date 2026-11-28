@@ -50,9 +50,9 @@ export function CreateUserDialog({ open, onOpenChange }: { open: boolean; onOpen
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>Cadastrar usuário</DialogTitle>
-          <DialogDescription>Não há cadastro público: participantes são cadastrados pela administração.</DialogDescription>
+          <DialogDescription>Preencha os dados do novo usuário.</DialogDescription>
         </DialogHeader>
-        <form onSubmit={submit} className="space-y-3">
+        <form noValidate onSubmit={submit} className="space-y-3">
           <Field label="Nome completo" error={e.name?.message}>
             <Input {...form.register('name')} />
           </Field>
@@ -197,7 +197,7 @@ interface ImportResult {
   errors: { line: number; email?: string; message: string }[];
 }
 
-const EXAMPLE_CSV = 'nome,email,cargo,departamento,empresa,turma\nMaria Exemplo,maria.exemplo@empresa.com,Analista de Recrutamento,Recrutamento e Seleção,Empresa Fictícia,';
+const EXAMPLE_CSV = 'nome,email,cargo,departamento,empresa,turma\nMaria Exemplo,maria.exemplo@empresa.com,Analista de Recrutamento,Recrutamento e Seleção,Empresa Exemplo,';
 
 export function ImportUsersDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const qc = useQueryClient();
@@ -232,7 +232,7 @@ export function ImportUsersDialog({ open, onOpenChange }: { open: boolean; onOpe
         <DialogHeader>
           <DialogTitle>Importar participantes (CSV)</DialogTitle>
           <DialogDescription>
-            Colunas aceitas: <code>nome, email, cargo, departamento, empresa, turma, senha</code>. Sem senha, uma senha temporária é gerada. A turma deve existir previamente.
+            Colunas: <code>nome, email, cargo, departamento, empresa, turma, senha</code>. Sem senha, uma senha temporária é gerada.
           </DialogDescription>
         </DialogHeader>
         {!result || result.dryRun ? (
@@ -268,7 +268,7 @@ export function ImportUsersDialog({ open, onOpenChange }: { open: boolean; onOpe
                 {result.created.length} {result.dryRun ? 'válida(s)' : 'importada(s)'}
               </Badge>
               <Badge variant={result.errors.length ? 'destructive' : 'muted'}>{result.errors.length} erro(s)</Badge>
-              {result.dryRun && <Badge variant="outline">Validação — nada foi gravado ainda</Badge>}
+              {result.dryRun && <Badge variant="outline">Validação, nada foi gravado ainda</Badge>}
             </div>
             {result.errors.length > 0 && (
               <div className="max-h-48 overflow-y-auto rounded-md border">
@@ -284,7 +284,7 @@ export function ImportUsersDialog({ open, onOpenChange }: { open: boolean; onOpe
                     {result.errors.map((er, i) => (
                       <TableRow key={i}>
                         <TableCell>{er.line}</TableCell>
-                        <TableCell>{er.email ?? '—'}</TableCell>
+                        <TableCell>{er.email ?? '-'}</TableCell>
                         <TableCell className="text-destructive">{er.message}</TableCell>
                       </TableRow>
                     ))}
@@ -294,7 +294,7 @@ export function ImportUsersDialog({ open, onOpenChange }: { open: boolean; onOpe
             )}
             {!result.dryRun && result.created.some((c) => c.temporaryPassword) && (
               <div className="max-h-56 overflow-y-auto rounded-md border">
-                <p className="border-b bg-warning/5 px-3 py-2 text-xs text-warning">Senhas temporárias — copie agora e compartilhe por canal seguro. Elas não serão exibidas novamente.</p>
+                <p className="border-b bg-warning/5 px-3 py-2 text-xs text-warning">Senhas temporárias. Copie agora e compartilhe por canal seguro. Elas não serão exibidas novamente.</p>
                 <Table>
                   <TableHeader>
                     <TableRow>

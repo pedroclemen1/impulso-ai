@@ -31,7 +31,7 @@ function ReportPreview({ report, filters }: { report: string; filters: Record<st
   return (
     <div className="space-y-2">
       <p className="text-xs text-muted-foreground">
-        Prévia de {Math.min(rows.length, 50)} de {rows.length} linha(s). Colunas com sufixo “autodeclarada” vêm de respostas de percepção dos participantes.
+        Prévia de {Math.min(rows.length, 50)} de {rows.length} linha(s).
       </p>
       <div className="max-h-[420px] overflow-auto rounded-md border">
         <Table>
@@ -47,7 +47,7 @@ function ReportPreview({ report, filters }: { report: string; filters: Record<st
               <TableRow key={i}>
                 {cols.map((c) => (
                   <TableCell key={c} className="whitespace-nowrap text-xs">
-                    {r[c] === null || r[c] === '' ? '—' : typeof r[c] === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(r[c] as string) ? new Date(r[c] as string).toLocaleString('pt-BR') : String(r[c])}
+                    {r[c] === null || r[c] === '' ? '-' : typeof r[c] === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(r[c] as string) ? new Date(r[c] as string).toLocaleString('pt-BR') : String(r[c])}
                   </TableCell>
                 ))}
               </TableRow>
@@ -65,7 +65,7 @@ export default function ReportsPage() {
   const params = Object.fromEntries(Object.entries(query).filter(([, v]) => v)) as Record<string, string>;
   return (
     <div className="space-y-6">
-      <PageHeader title="Relatórios" description="Exporte indicadores em CSV (UTF-8, compatível com Excel). As exportações são registradas na auditoria." />
+      <PageHeader title="Relatórios" description="Exporte indicadores em CSV." />
       <FiltersBar value={filters} onChange={setFilters} />
       <Tabs defaultValue="enrollments">
         <TabsList>
@@ -99,7 +99,7 @@ export default function ReportsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Glossário de indicadores</CardTitle>
-          <CardDescription>Definições transparentes usadas no painel e nos relatórios. Dados autodeclarados são diferenciados de resultados objetivos.</CardDescription>
+          <CardDescription>Definições usadas no painel e nos relatórios.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 md:grid-cols-2">
           {Object.entries(KPI_DEFINITIONS).map(([key, d]) => (

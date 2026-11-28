@@ -1,4 +1,4 @@
-import { Award, BookOpen, History, LayoutDashboard, ShieldCheck, Target, User } from 'lucide-react';
+import { Award, BookOpen, History, LayoutDashboard, Target, User } from 'lucide-react';
 import { Outlet } from 'react-router-dom';
 import { useHeartbeat } from '@/hooks/useHeartbeat';
 import { AppShell, type NavItem } from './AppShell';
@@ -18,12 +18,6 @@ export default function StudentLayout() {
     <AppShell
       items={items}
       roleLabel="Participante"
-      sidebarFooter={
-        <div className="flex items-start gap-2 text-xs text-muted-foreground">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" />
-          Use apenas dados fictícios ou anonimizados nas atividades.
-        </div>
-      }
     >
       <Outlet />
     </AppShell>

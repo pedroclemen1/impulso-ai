@@ -62,7 +62,6 @@ function MessageBubble({ m, userName }: { m: TutorMessage; userName?: string }) 
           </p>
         )}
         <Markdown className="text-sm leading-6 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{m.content}</Markdown>
-        {m.metadata?.fallback === true && <p className="mt-1 text-[11px] text-muted-foreground">Resposta do tutor demonstrativo (provedor de IA indisponível).</p>}
         <p className="mt-1 text-[10px] text-muted-foreground">{formatDateTime(m.createdAt)}</p>
       </div>
     </div>

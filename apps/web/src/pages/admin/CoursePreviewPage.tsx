@@ -40,7 +40,7 @@ export default function CoursePreviewPage() {
     <div className="mx-auto max-w-4xl">
       <PageHeader
         title="Visualizar como estudante"
-        description="Veja como a aula é apresentada para cada nível de conhecimento. As regras de adaptação são determinísticas."
+        description="Veja como a aula aparece para cada nível de conhecimento."
         breadcrumbs={[{ label: 'Cursos', to: '/admin/courses' }, { label: 'Editor', to: `/admin/courses/${courseId}/edit` }, { label: 'Pré-visualização' }]}
         actions={
           <Button variant="outline" asChild>
@@ -76,12 +76,12 @@ export default function CoursePreviewPage() {
               <Markdown>{lesson.learnContent}</Markdown>
             </Section>
             {presentation.showBeginnerSupport && lesson.beginnerSupport && (
-              <Section icon={Lightbulb} title="Explicação introdutória (níveis 1–2)" tone="border-success/30 bg-success/5">
+              <Section icon={Lightbulb} title="Explicação introdutória (níveis 1-2)" tone="border-success/30 bg-success/5">
                 <Markdown>{lesson.beginnerSupport}</Markdown>
               </Section>
             )}
             {presentation.showAdvancedDeepDive && lesson.advancedDeepDive && (
-              <Section icon={Rocket} title="Aprofundamento (níveis 3–4)" tone="border-violet-300/50 bg-violet-50/50">
+              <Section icon={Rocket} title="Aprofundamento (níveis 3-4)" tone="border-violet-300/50 bg-violet-50/50">
                 <Markdown>{lesson.advancedDeepDive}</Markdown>
               </Section>
             )}
@@ -92,7 +92,7 @@ export default function CoursePreviewPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <ListChecks className="h-4 w-4 text-primary" /> 3. Praticar — {lesson.activity.title}
+                    <ListChecks className="h-4 w-4 text-primary" /> 3. Praticar: {lesson.activity.title}
                   </CardTitle>
                   <CardDescription>
                     <Badge variant="secondary">{ACTIVITY_TYPE_LABELS[lesson.activity.type as ActivityType] ?? lesson.activity.type}</Badge> · até {lesson.activity.maxAttempts} tentativas · domínio a partir de {lesson.activity.passingScore}%
@@ -138,11 +138,11 @@ export default function CoursePreviewPage() {
                       </ul>
                     </div>
                   )}
-                  <p className="text-xs text-muted-foreground">Etapas 4–6 (Refletir, Aprimorar e Consolidar) ocorrem com o tutor socrático após a primeira resposta do participante.</p>
+                  <p className="text-xs text-muted-foreground">Etapas 4-6 (Refletir, Aprimorar e Consolidar) ocorrem com o tutor socrático após a primeira resposta do participante.</p>
                 </CardContent>
               </Card>
             ) : (
-              <Card className="p-4 text-sm text-muted-foreground">Esta aula não possui atividade prática; o participante conclui com a reflexão.</Card>
+              <Card className="p-4 text-sm text-muted-foreground">Esta aula não possui atividade prática.</Card>
             )}
             {lesson.reflectionPrompt && (
               <Section icon={Lightbulb} title="4. Refletir">
@@ -150,7 +150,7 @@ export default function CoursePreviewPage() {
               </Section>
             )}
             {lesson.keyTakeaways.length > 0 && (
-              <Section icon={GraduationCap} title="6. Consolidar — aprendizados-chave">
+              <Section icon={GraduationCap} title="6. Consolidar: aprendizados-chave">
                 <ul className="list-disc space-y-1 pl-5 text-sm">
                   {lesson.keyTakeaways.map((k, i) => (
                     <li key={i}>{k}</li>

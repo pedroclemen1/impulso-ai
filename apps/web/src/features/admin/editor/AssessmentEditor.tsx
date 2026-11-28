@@ -20,10 +20,10 @@ type Kind = AssessmentInput['kind'];
 const LIKERT_DEFAULT = ['Discordo totalmente', 'Discordo', 'Neutro', 'Concordo', 'Concordo totalmente'];
 
 const KIND_HELP: Record<Kind, string> = {
-  DIAGNOSTIC: 'Avalia conhecimentos prévios e contexto profissional. Combine questões objetivas (com competência) e autodeclaradas. A classificação usa 75% desempenho objetivo + 25% autopercepção.',
-  MODULE_QUIZ: 'Verifica a aprendizagem do módulo. Liberada após a conclusão das aulas do módulo.',
-  FINAL: 'Avaliação somativa. Use competências e dificuldade comparáveis às questões objetivas do diagnóstico para medir a evolução.',
-  SATISFACTION: 'Pesquisa pós-curso (dados autodeclarados). Use o texto de apoio SATISFACAO ou APLICABILIDADE para que as respostas Likert alimentem os indicadores.',
+  DIAGNOSTIC: 'Avalia conhecimentos prévios e contexto profissional.',
+  MODULE_QUIZ: 'Liberada após as aulas do módulo.',
+  FINAL: 'Use competências comparáveis às do diagnóstico.',
+  SATISFACTION: 'Use o marcador SATISFACAO ou APLICABILIDADE nas questões Likert.',
 };
 
 const newQuestion = (kind: Kind): QuestionInput => ({
@@ -143,7 +143,7 @@ function QuestionCard({ q, index, kind, onChange, onRemove, onMove, disabled, to
 
         {q.type !== 'LIKERT' && q.type !== 'OPEN' && (
           <div className="space-y-2">
-            <Label>Alternativas {single ? '(marque a correta)' : '(marque todas as corretas)'} — pontuação parcial opcional (0–100)</Label>
+            <Label>Alternativas {single ? '(marque a correta)' : '(marque todas as corretas)'}. Pontuação parcial opcional (0-100)</Label>
             {q.options.map((o, i) => (
               <div key={i} className="flex items-center gap-2">
                 <Checkbox

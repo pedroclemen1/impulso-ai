@@ -2,8 +2,6 @@ import { DIFFICULTY_LABELS } from '@impulso/shared';
 import type { CourseAssessmentsInput, CourseOutlineInput, ModuleContentInput } from '../../inputs';
 import type { CourseAssessments, CourseOutline, GeneratedQuestion, ModuleContent } from '../../schemas';
 
-const DEMO_TAG = '> Conteúdo gerado pelo **provedor demonstrativo** (determinístico). Revise e edite antes de publicar.';
-
 const splitList = (s: string) =>
   s
     .split(/[\n;,]|\s+e\s+/)
@@ -11,6 +9,8 @@ const splitList = (s: string) =>
     .filter((x) => x.length > 3);
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Minúscula apenas na primeira letra, preservando siglas como IA, LGPD e RH. */
+const lower = (s: string) => (/^[A-Z]{2,}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 const slugKey = (s: string) =>
   s
@@ -33,16 +33,16 @@ export function demoCourseOutline({ params }: CourseOutlineInput): CourseOutline
     : ['Fundamentos do tema', 'Aplicação no contexto profissional', 'Uso responsável de IA'];
   return {
     title: capitalize(params.topic),
-    description: `Curso voltado a ${params.targetAudience.toLowerCase()} com foco em ${params.topic.toLowerCase()}, contextualizado em ${params.professionalContext.toLowerCase()}. Estruturado segundo ${params.methodology}.`,
-    objectives: themes.map((t) => `Compreender e aplicar ${t.toLowerCase()} no contexto de ${params.professionalContext.toLowerCase()}.`),
+    description: `Curso voltado a ${lower(params.targetAudience)} com foco em ${lower(params.topic)}, contextualizado em ${lower(params.professionalContext)}. Estruturado segundo ${params.methodology}.`,
+    objectives: themes.map((t) => `Compreender e aplicar ${lower(t)} no contexto de ${lower(params.professionalContext)}.`),
     targetAudience: params.targetAudience,
     prerequisites: params.expectedLevel === 'BEGINNER' ? 'Nenhum pré-requisito técnico.' : 'Familiaridade básica com ferramentas de IA generativa.',
     difficulty: params.expectedLevel,
-    competencies: competencyNames.slice(0, 5).map((name) => ({ key: slugKey(name), name: capitalize(name), description: `Competência relacionada a ${name.toLowerCase()}.` })),
+    competencies: competencyNames.slice(0, 5).map((name) => ({ key: slugKey(name), name: capitalize(name), description: `Competência relacionada a ${lower(name)}.` })),
     modules: moduleTitles.map((title, i) => ({
       title,
-      description: `Módulo ${i + 1} — ${title}. Apresenta conceitos, exemplos contextualizados e uma atividade prática.`,
-      objectives: [`Explicar os conceitos centrais de ${title.toLowerCase()}.`, `Aplicar ${title.toLowerCase()} em uma situação realista.`],
+      description: `Módulo ${i + 1}, ${title}. Apresenta conceitos, exemplos contextualizados e uma atividade prática.`,
+      objectives: [`Explicar os conceitos centrais de ${lower(title)}.`, `Aplicar ${lower(title)} em uma situação realista.`],
       lessonTitles: [`Conceitos essenciais: ${title}`, `Na prática: ${title}`],
     })),
     completionCriteria: { finalAssessmentPassingScore: 70, requireModuleQuizzes: true },
@@ -60,7 +60,7 @@ function demoQuiz(topic: string, competencyKey: string | undefined, n: number, s
   const bank: GeneratedQuestion[] = [
     {
       type: 'SINGLE_CHOICE',
-      prompt: `Ao utilizar IA generativa em atividades de ${topic.toLowerCase()}, qual é a postura mais adequada?`,
+      prompt: `Ao utilizar IA generativa em atividades de ${lower(topic)}, qual é a postura mais adequada?`,
       competencyKey,
       selfReported: false,
       isScored: true,
@@ -106,7 +106,7 @@ function demoQuiz(topic: string, competencyKey: string | undefined, n: number, s
       competencyKey,
       selfReported: false,
       isScored: true,
-      explanation: 'A LGPD exige minimização e proteção de dados pessoais; use dados anonimizados.',
+      explanation: 'A LGPD exige minimização e proteção de dados pessoais, use dados anonimizados.',
       likertLabels: [],
       options: [
         { label: 'Anonimizar ou remover dados pessoais.', isCorrect: true },
@@ -125,13 +125,13 @@ export function demoModuleContent(input: ModuleContentInput): ModuleContent {
     const isLast = i === module.lessonTitles.length - 1;
     return {
       title,
-      summary: `${title} — fundamentos e aplicação em ${params.professionalContext.toLowerCase()}.`,
+      summary: `${title}, fundamentos e aplicação em ${lower(params.professionalContext)}.`,
       estimatedMinutes: input.minutesPerLesson,
-      learnContent: `${DEMO_TAG}\n\n## ${title}\n\nNesta aula você vai compreender os conceitos centrais de **${module.title.toLowerCase()}** e por que eles são relevantes para ${params.targetAudience.toLowerCase()}.\n\n### Ideias principais\n\n- O que é ${module.title.toLowerCase()} e qual problema resolve.\n- Como a IA generativa pode apoiar essa atividade, sem substituir o julgamento profissional.\n- Quais cuidados são necessários: validação, privacidade e vieses.\n\n### Por que isso importa\n\nAo dominar este tema, você ganha eficiência em tarefas repetitivas e mais tempo para atividades estratégicas, mantendo a supervisão humana sobre decisões que afetam pessoas.`,
-      beginnerSupport: `Pense na IA como um assistente muito rápido, mas que ainda não conhece a sua empresa. Quanto mais contexto você der, melhor será a ajuda — e você sempre deve revisar o que ele entregar.`,
+      learnContent: `## ${title}\n\nNesta aula você vai compreender os conceitos centrais de **${lower(module.title)}** e por que eles são relevantes para ${lower(params.targetAudience)}.\n\n### Ideias principais\n\n- O que é ${lower(module.title)} e qual problema resolve.\n- Como a IA generativa pode apoiar essa atividade, sem substituir o julgamento profissional.\n- Quais cuidados são necessários: validação, privacidade e vieses.\n\n### Por que isso importa\n\nAo dominar este tema, você ganha eficiência em tarefas repetitivas e mais tempo para atividades estratégicas, mantendo a supervisão humana sobre decisões que afetam pessoas.`,
+      beginnerSupport: `Pense na IA como um assistente muito rápido, mas que ainda não conhece a sua empresa. Quanto mais contexto você der, melhor será a ajuda, e você sempre deve revisar o que ele entregar.`,
       advancedDeepDive: `Explore como pequenas variações de contexto e restrições alteram o resultado. Compare duas versões de prompt para a mesma tarefa e registre quais critérios de qualidade mudaram.`,
-      contextContent: `### Exemplo em ${params.professionalContext}\n\nUma analista precisa aplicar ${module.title.toLowerCase()} em uma vaga fictícia de **Analista Administrativo**. Ela descreve o contexto da empresa (fictícia), define o objetivo e pede um formato de saída em tópicos. Em seguida, revisa o resultado, remove generalizações e confere se nenhum critério discriminatório foi sugerido.`,
-      reflectionPrompt: `Em qual situação do seu trabalho você aplicaria ${module.title.toLowerCase()} nesta semana? Que cuidado você tomaria?`,
+      contextContent: `### Exemplo em ${params.professionalContext}\n\nUma analista precisa aplicar ${lower(module.title)} em uma vaga fictícia de **Analista Administrativo**. Ela descreve o contexto da empresa (fictícia), define o objetivo e pede um formato de saída em tópicos. Em seguida, revisa o resultado, remove generalizações e confere se nenhum critério discriminatório foi sugerido.`,
+      reflectionPrompt: `Em qual situação do seu trabalho você aplicaria ${lower(module.title)} nesta semana? Que cuidado você tomaria?`,
       keyTakeaways: [
         `${module.title} pode ser apoiado por IA quando há contexto claro.`,
         'Todo resultado de IA precisa de revisão humana.',
@@ -143,7 +143,7 @@ export function demoModuleContent(input: ModuleContentInput): ModuleContent {
           ? {
               type: 'OPEN_RESPONSE' as const,
               title: `Atividade prática: ${module.title}`,
-              instructions: `Descreva como você aplicaria ${module.title.toLowerCase()} em um processo seletivo fictício. Inclua o contexto, o objetivo, como usaria a IA e como validaria o resultado.`,
+              instructions: `Descreva como você aplicaria ${lower(module.title)} em um processo seletivo fictício. Inclua o contexto, o objetivo, como usaria a IA e como validaria o resultado.`,
               scenario: 'A empresa fictícia **Aurora Serviços** abriu uma vaga de Analista Administrativo Júnior e precisa reduzir o tempo de triagem sem perder qualidade.',
               guidedSteps: ['Descreva o contexto da vaga.', 'Defina o objetivo do uso da IA.', 'Explique como validará o resultado.', 'Indique cuidados com dados e vieses.'],
               advancedChallenge: 'Proponha um indicador para medir se o uso de IA melhorou o processo.',
@@ -156,7 +156,7 @@ export function demoModuleContent(input: ModuleContentInput): ModuleContent {
               modelAnswer: 'Uma boa resposta descreve o contexto da vaga, define o objetivo e o formato esperado, indica como validar o resultado e destaca cuidados com LGPD e vieses, preservando a decisão humana.',
               expectedKeywords: ['contexto', 'objetivo', 'formato', 'validar', 'revisar', 'anonim', 'vies', 'humana'],
               rubric: {
-                title: `Rubrica — ${module.title}`,
+                title: `Rubrica, ${module.title}`,
                 description: 'Critérios de avaliação da atividade prática.',
                 criteria: [
                   { key: 'contextualizacao', name: 'Contextualização profissional', description: 'Relaciona a solução ao contexto da vaga.', weight: 2, indicators: ['Descreve empresa, vaga e objetivo'] },

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip as RTooltip, XAxis, YAxis } from 'recharts';
 import { Link, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { DemoBadge, EnrollmentStatusBadge, LevelBadge, MasteryBadge } from '@/components/common/Badges';
+import { EnrollmentStatusBadge, LevelBadge, MasteryBadge } from '@/components/common/Badges';
 import { ChartCard, CHART_COLORS } from '@/components/common/ChartCard';
 import { PageHeader } from '@/components/common/PageHeader';
 import { StatCard } from '@/components/common/StatCard';
@@ -83,6 +83,8 @@ interface Insights {
   generatedAt: string;
 }
 
+const SOURCE_LABEL: Record<string, string> = { AI: 'IA', DEMO: 'Motor local Impulso', FALLBACK: 'Motor local Impulso', HUMAN: 'Revisão humana' };
+
 const SUFFICIENCY = { INSUFFICIENT: { label: 'Dados insuficientes', variant: 'destructive' }, PARTIAL: { label: 'Dados parciais', variant: 'warning' }, SUFFICIENT: { label: 'Dados suficientes', variant: 'success' } } as const;
 
 function InsightsCard({ userId }: { userId: string }) {
@@ -108,7 +110,7 @@ function InsightsCard({ userId }: { userId: string }) {
           <CardTitle className="flex items-center gap-2 text-base">
             <BrainCircuit className="h-4 w-4 text-primary" /> Insights pedagógicos (IA)
           </CardTitle>
-          <CardDescription>Gerados a partir das evidências registradas. São apoio pedagógico — não decisões.</CardDescription>
+          <CardDescription>Gerados a partir das evidências registradas.</CardDescription>
         </div>
         <Button size="sm" onClick={() => m.mutate()} loading={m.isPending}>
           <Sparkles /> {r ? 'Gerar novamente' : 'Gerar insights'}
@@ -120,8 +122,7 @@ function InsightsCard({ userId }: { userId: string }) {
             <Badge variant={SUFFICIENCY[r.dataSufficiency].variant}>{SUFFICIENCY[r.dataSufficiency].label}</Badge>
             <Badge variant="outline">{r.evidenceCount} evidência(s)</Badge>
             <Badge variant="muted">
-              {r.provider === 'demo' ? 'Provedor demonstrativo' : r.provider}
-              {r.fallback ? ' (fallback)' : ''}
+              {r.provider === 'demo' ? 'Motor local Impulso' : r.provider}
             </Badge>
           </div>
           <p className="text-sm leading-6">{r.summary}</p>
@@ -186,19 +187,18 @@ export default function UserDetailPage() {
                   </p>
                   <div className="mt-1 flex flex-wrap gap-1">
                     <Badge variant={d.user.status === 'ACTIVE' ? 'success' : 'muted'}>{d.user.status === 'ACTIVE' ? 'Ativo' : 'Inativo'}</Badge>
-                    {d.user.email.endsWith('@demo.impulso.ai') && <DemoBadge />}
                   </div>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Cargo e área</p>
-                  <p>{d.user.profile?.jobTitle ?? '—'}</p>
+                  <p>{d.user.profile?.jobTitle ?? '-'}</p>
                   <p className="text-muted-foreground">
-                    {[d.user.profile?.department, d.user.profile?.company].filter(Boolean).join(' · ') || '—'}
+                    {[d.user.profile?.department, d.user.profile?.company].filter(Boolean).join(' · ') || '-'}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Turmas</p>
-                  <div className="flex flex-wrap gap-1">{d.user.cohorts.length ? d.user.cohorts.map((c) => <Badge key={c.id} variant="outline">{c.name}</Badge>) : '—'}</div>
+                  <div className="flex flex-wrap gap-1">{d.user.cohorts.length ? d.user.cohorts.map((c) => <Badge key={c.id} variant="outline">{c.name}</Badge>) : '-'}</div>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Nível de conhecimento</p>
@@ -315,7 +315,7 @@ export default function UserDetailPage() {
                 ) : (
                   <>
                     <div className="grid gap-4 sm:grid-cols-3">
-                      <StatCard label="Nível inicial" value={`${d.diagnostic.level ?? '—'} · ${d.diagnostic.levelLabel}`} hint={`Respondido em ${formatDate(d.diagnostic.submittedAt)}`} />
+                      <StatCard label="Nível inicial" value={`${d.diagnostic.level ?? '-'} · ${d.diagnostic.levelLabel}`} hint={`Respondido em ${formatDate(d.diagnostic.submittedAt)}`} />
                       <StatCard label="Desempenho objetivo" value={formatPct(d.diagnostic.objectiveScore, 1)} definition="Questões com gabarito, cenários práticos e conhecimento (75% da classificação)." />
                       <StatCard label="Autopercepção" value={formatPct(d.diagnostic.selfReportScore, 1)} footer={<Badge variant="outline">autodeclarado</Badge>} definition="Familiaridade, frequência e confiança declaradas (25% da classificação, nunca eleva o nível além do desempenho objetivo)." />
                     </div>
@@ -330,14 +330,14 @@ export default function UserDetailPage() {
                             {d.diagnostic.profile.knowledgeIdentified?.length ? (
                               d.diagnostic.profile.knowledgeIdentified.map((k) => (
                                 <p key={k.name}>
-                                  {k.name} — {k.score}%
+                                  {k.name}: {k.score}%
                                 </p>
                               ))
                             ) : (
                               <p className="text-muted-foreground">Nenhum acima de 70%.</p>
                             )}
                             <p className="mb-1 mt-3 font-medium">Lacunas</p>
-                            {d.diagnostic.profile.gaps?.length ? d.diagnostic.profile.gaps.map((k) => <p key={k.name}>{k.name} — {k.score}%</p>) : <p className="text-muted-foreground">Nenhuma abaixo de 50%.</p>}
+                            {d.diagnostic.profile.gaps?.length ? d.diagnostic.profile.gaps.map((k) => <p key={k.name}>{k.name}: {k.score}%</p>) : <p className="text-muted-foreground">Nenhuma abaixo de 50%.</p>}
                           </div>
                           <div>
                             <p className="mb-1 font-medium">Justificativa da classificação</p>
@@ -367,7 +367,7 @@ export default function UserDetailPage() {
                               {a.score !== null && <span className="text-xs text-muted-foreground">{Math.round(a.score)} pts</span>}
                             </div>
                             <p className="font-medium">{a.question}</p>
-                            <p className="text-muted-foreground">{a.answer || '—'}</p>
+                            <p className="text-muted-foreground">{a.answer || '-'}</p>
                           </div>
                         ))}
                       </CardContent>
@@ -444,7 +444,7 @@ export default function UserDetailPage() {
                                 <>
                                   <Badge variant={t.evaluation.weightedScore >= a.passingScore ? 'success' : 'warning'}>{Math.round(t.evaluation.weightedScore)}%</Badge>
                                   <MasteryBadge level={t.evaluation.masteryLevel} />
-                                  <Badge variant="muted">{t.evaluation.source}</Badge>
+                                  <Badge variant="muted">{SOURCE_LABEL[t.evaluation.source] ?? t.evaluation.source}</Badge>
                                   {t.evaluation.requiresHumanReview && <Badge variant="destructive">revisão humana pendente</Badge>}
                                   {t.history > 1 && <Badge variant="outline">{t.history} avaliações (histórico)</Badge>}
                                 </>

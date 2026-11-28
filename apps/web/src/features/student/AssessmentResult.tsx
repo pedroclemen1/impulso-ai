@@ -22,7 +22,7 @@ export function ResultHeader({ result, onRetry, children }: { result: SubmitResu
           <p className="text-sm text-muted-foreground">
             Sua nota: <strong className="text-foreground">{formatPct(score)}</strong> · mínimo {result.passingScore}% · tentativa {result.attempt.attemptNumber}
           </p>
-          {!passed && result.attemptsRemaining > 0 && <p className="text-sm">Revise as explicações abaixo e tente novamente — você ainda tem {result.attemptsRemaining} tentativa(s).</p>}
+          {!passed && result.attemptsRemaining > 0 && <p className="text-sm">Revise as explicações abaixo e tente novamente, você ainda tem {result.attemptsRemaining} tentativa(s).</p>}
           {children}
         </div>
         {onRetry && result.attemptsRemaining > 0 && (

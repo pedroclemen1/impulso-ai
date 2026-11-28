@@ -74,9 +74,8 @@ export const ActivitiesService = {
     await recalculateEnrollment(enrollment.id);
 
     const warnings: string[] = [];
-    if (found.length) warnings.push(`Removemos dados pessoais da sua resposta (${found.join(', ')}). Use sempre dados fictícios ou anonimizados.`);
-    if (looksLikePromptInjection(rawContent)) warnings.push('Sua resposta contém instruções direcionadas ao avaliador; ela foi encaminhada para revisão humana.');
-    if (fallback) warnings.push('O provedor de IA está indisponível: esta avaliação foi feita pelo avaliador demonstrativo e será revisada.');
+    if (found.length) warnings.push(`Removemos dados pessoais da sua resposta (${found.join(', ')}). Use apenas dados anonimizados.`);
+    if (looksLikePromptInjection(rawContent)) warnings.push('Sua resposta contém instruções direcionadas ao avaliador, ela foi encaminhada para revisão humana.');
 
     return {
       submission: { ...submission, evaluation },

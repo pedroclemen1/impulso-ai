@@ -1,5 +1,5 @@
 // Inicia um PostgreSQL local embutido (sem Docker) para desenvolvimento e testes.
-// Uso: pnpm db:local  — mantém o processo em execução; Ctrl+C para encerrar.
+// Uso: pnpm db:local , mantém o processo em execução; Ctrl+C para encerrar.
 import EmbeddedPostgres from 'embedded-postgres';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';

@@ -46,7 +46,7 @@ async function main() {
     if (withDemo) {
       for (const c of others) {
         await loadCourse(c, { createdById: admin.id, isDemo: true });
-        console.log(`  • ${c.title} (demonstrativo)`);
+        console.log(`  • ${c.title}`);
       }
       console.log('▶ Participantes, turmas e jornadas demonstrativas');
       await seedDemoData(admin.id);
@@ -58,7 +58,7 @@ async function main() {
 
   console.log('\n✔ Seed concluído.');
   console.log(`  Administrador: ${adminEmail} / ${isProduction ? '(senha definida em SEED_ADMIN_PASSWORD)' : adminPassword}`);
-  if (withDemo) console.log(`  Participantes demonstrativos: ana.moura@demo.impulso.ai (e outros 14) / ${DEMO_STUDENT_PASSWORD}`);
+  if (withDemo) console.log(`  Participantes demonstrativos: ana.moura@impulso.ai (e outros 14) / ${DEMO_STUDENT_PASSWORD}`);
 }
 
 main()

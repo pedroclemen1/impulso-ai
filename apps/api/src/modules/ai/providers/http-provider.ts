@@ -43,7 +43,7 @@ export function parseStructured<T>(text: string, schema: ZodType<T, ZodTypeDef, 
     const issues = parsed.error.issues
       .slice(0, 8)
       .map((i) => `${i.path.join('.')}: ${i.message}`)
-      .join('; ');
+      .join('.');
     throw new AIProviderError(`Estrutura inválida: ${issues}`, 'INVALID_OUTPUT', true);
   }
   return parsed.data;

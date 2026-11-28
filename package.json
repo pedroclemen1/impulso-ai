@@ -2,7 +2,7 @@
   "name": "impulso-ai",
   "private": true,
   "version": "1.0.0",
-  "description": "Impulso AI — plataforma de capacitação em IA para profissionais de recrutamento e seleção",
+  "description": "Impulso AI, plataforma de capacitação em IA para profissionais de recrutamento e seleção",
   "packageManager": "pnpm@10.13.1",
   "engines": {
     "node": ">=20"

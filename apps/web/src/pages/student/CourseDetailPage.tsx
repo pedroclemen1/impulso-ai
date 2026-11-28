@@ -198,7 +198,7 @@ export default function CourseDetailPage() {
                   <div className="flex-1">
                     <p className="font-semibold">Comece pelo diagnóstico inicial</p>
                     <p className="text-sm text-muted-foreground">
-                      Em cerca de 10 minutos, entendemos sua familiaridade com IA e seu contexto profissional para personalizar explicações, exemplos e desafios. O diagnóstico não é usado para excluir ninguém — todo o conteúdo continua disponível.
+                      Leva cerca de 10 minutos e serve para adaptar a trilha ao seu momento.
                     </p>
                   </div>
                   <Button asChild size="lg">
@@ -251,7 +251,7 @@ export default function CourseDetailPage() {
                   <div className="flex-1">
                     <p className="font-semibold">Avaliação final</p>
                     <p className="text-xs text-muted-foreground">
-                      {d.finalAssessment.passed ? 'Aprovado(a)! Confira sua evolução.' : d.finalAssessment.unlocked ? 'Liberada — demonstre o que você aprendeu.' : 'Liberada após concluir as aulas e as avaliações de módulo.'}
+                      {d.finalAssessment.passed ? 'Aprovado(a)! Confira sua evolução.' : d.finalAssessment.unlocked ? 'Liberada, demonstre o que você aprendeu.' : 'Liberada após concluir as aulas e as avaliações de módulo.'}
                     </p>
                   </div>
                   {d.finalAssessment.unlocked && (

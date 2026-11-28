@@ -12,7 +12,7 @@ export interface SeedCompetency {
 export interface SeedOption {
   label: string;
   isCorrect?: boolean;
-  /** Pontuação parcial 0–100 (opcional). Usada em cenários e questões autodeclaradas. */
+  /** Pontuação parcial 0-100 (opcional). Usada em cenários e questões autodeclaradas. */
   score?: number;
   feedback?: string;
 }
@@ -56,14 +56,14 @@ export interface SeedActivity {
   title: string;
   instructions: string;
   scenario: string;
-  /** Passos guiados exibidos para níveis 1–2. */
+  /** Passos guiados exibidos para níveis 1-2. */
   guidedSteps: string[];
-  /** Desafio extra exibido para níveis 3–4. */
+  /** Desafio extra exibido para níveis 3-4. */
   advancedChallenge?: string;
   socraticQuestions: string[];
   /** Pistas progressivas (da mais sutil à mais direta). */
   hints: string[];
-  /** Solução comentada — só revelada após tentativas ou na consolidação. */
+  /** Solução comentada, só revelada após tentativas ou na consolidação. */
   modelAnswer: string;
   maxAttempts?: number;
   passingScore?: number;
@@ -77,9 +77,9 @@ export interface SeedLesson {
   summary: string;
   estimatedMinutes: number;
   learnContent: string;
-  /** Explicação introdutória extra para níveis 1–2. */
+  /** Explicação introdutória extra para níveis 1-2. */
   beginnerSupport?: string;
-  /** Aprofundamento para níveis 3–4. */
+  /** Aprofundamento para níveis 3-4. */
   advancedDeepDive?: string;
   contextContent: string;
   videoUrl?: string;

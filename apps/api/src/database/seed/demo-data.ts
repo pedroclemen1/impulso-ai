@@ -35,9 +35,9 @@ interface Persona {
   department: string;
   /** Probabilidade de acerto em questões objetivas no diagnóstico (conhecimento prévio). */
   skill: number;
-  /** Autopercepção 1–5. */
+  /** Autopercepção 1-5. */
   confidence: number;
-  /** 0 alocado · 1 diagnóstico · 2 módulo 1 · 3 módulos 1–3 · 4 todas as aulas · 5 concluído */
+  /** 0 alocado · 1 diagnóstico · 2 módulo 1 · 3 módulos 1-3 · 4 todas as aulas · 5 concluído */
   stage: 0 | 1 | 2 | 3 | 4 | 5;
   cohort: number;
 }
@@ -61,9 +61,9 @@ const PERSONAS: Persona[] = [
 ];
 
 const COHORTS = [
-  { name: 'Recrutamento e Seleção — Turma Piloto', description: 'Turma piloto com analistas de recrutamento e seleção.' },
+  { name: 'Turma Piloto Recrutamento e Seleção', description: 'Turma piloto com analistas de recrutamento e seleção.' },
   { name: 'Talent Acquisition', description: 'Equipe de atração de talentos e tech recruiting.' },
-  { name: 'Capacitação em IA 2026 — RH', description: 'Profissionais de RH generalista participantes do programa de capacitação em IA 2026.' },
+  { name: 'Capacitação em IA 2026', description: 'Profissionais de RH generalista participantes do programa de capacitação em IA 2026.' },
 ];
 
 type Q = { id: string; type: string; selfReported: boolean; isScored: boolean; dimension: string | null; likertLabels: unknown; options: { id: string; isCorrect: boolean; score: number | null }[] };
@@ -122,7 +122,7 @@ function activityAnswer(activity: { guidedSteps: unknown; expectedKeywords: unkn
 
 export async function seedDemoData(adminId: string) {
   if (await prisma.user.count({ where: { isDemo: true, role: 'STUDENT' } })) {
-    console.log('  • Participantes demonstrativos já existem — simulação ignorada.');
+    console.log('  • Participantes demonstrativos já existem, simulação ignorada.');
     return;
   }
   const passwordHash = await hashPassword(DEMO_STUDENT_PASSWORD);
@@ -138,11 +138,11 @@ export async function seedDemoData(adminId: string) {
     const user = await prisma.user.create({
       data: {
         name: persona.name,
-        email: `${persona.email}@demo.impulso.ai`,
+        email: `${persona.email}@impulso.ai`,
         passwordHash,
         role: 'STUDENT',
         isDemo: true,
-        profile: { create: { jobTitle: persona.jobTitle, department: persona.department, company: 'Empresa Demonstrativa S.A. (fictícia)' } },
+        profile: { create: { jobTitle: persona.jobTitle, department: persona.department, company: 'Veridia Logística' } },
         cohortMemberships: { create: { cohortId: cohorts[persona.cohort].id } },
       },
     });

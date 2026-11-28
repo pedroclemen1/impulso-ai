@@ -114,12 +114,12 @@ export function LessonEditor({ courseId, lesson, disabled, onDeleted }: { course
             <Field label="Resumo">
               <Textarea rows={2} value={v.summary} onChange={(e) => set({ summary: e.target.value })} />
             </Field>
-            <MarkdownField label="1. Aprender — conteúdo teórico" value={v.learnContent} onChange={(x) => set({ learnContent: x })} rows={14} disabled={disabled} />
+            <MarkdownField label="1. Aprender: conteúdo teórico" value={v.learnContent} onChange={(x) => set({ learnContent: x })} rows={14} disabled={disabled} />
             <div className="grid gap-4 lg:grid-cols-2">
-              <MarkdownField label="Apoio introdutório (níveis 1–2)" value={v.beginnerSupport ?? ''} onChange={(x) => set({ beginnerSupport: x })} rows={6} disabled={disabled} />
-              <MarkdownField label="Aprofundamento (níveis 3–4)" value={v.advancedDeepDive ?? ''} onChange={(x) => set({ advancedDeepDive: x })} rows={6} disabled={disabled} />
+              <MarkdownField label="Apoio introdutório (níveis 1-2)" value={v.beginnerSupport ?? ''} onChange={(x) => set({ beginnerSupport: x })} rows={6} disabled={disabled} />
+              <MarkdownField label="Aprofundamento (níveis 3-4)" value={v.advancedDeepDive ?? ''} onChange={(x) => set({ advancedDeepDive: x })} rows={6} disabled={disabled} />
             </div>
-            <MarkdownField label="2. Contextualizar — exemplo em recrutamento e seleção" value={v.contextContent} onChange={(x) => set({ contextContent: x })} rows={8} disabled={disabled} />
+            <MarkdownField label="2. Contextualizar: exemplo em recrutamento e seleção" value={v.contextContent} onChange={(x) => set({ contextContent: x })} rows={8} disabled={disabled} />
             <Field label="Vídeo (URL opcional)">
               <Input value={v.videoUrl ?? ''} onChange={(e) => set({ videoUrl: e.target.value })} placeholder="https://www.youtube.com/watch?v=..." />
             </Field>
@@ -142,11 +142,11 @@ export function LessonEditor({ courseId, lesson, disabled, onDeleted }: { course
                 </Button>
               )}
             </div>
-            <Field label="4. Refletir — pergunta de reflexão">
+            <Field label="4. Refletir: pergunta de reflexão">
               <Textarea rows={2} value={v.reflectionPrompt} onChange={(e) => set({ reflectionPrompt: e.target.value })} />
             </Field>
             <div className="space-y-1.5">
-              <Label>6. Consolidar — aprendizados-chave</Label>
+              <Label>6. Consolidar: aprendizados-chave</Label>
               <ListEditor value={v.keyTakeaways} onChange={(x) => set({ keyTakeaways: x })} addLabel="Adicionar aprendizado" disabled={disabled} />
             </div>
             <div className="space-y-1.5">

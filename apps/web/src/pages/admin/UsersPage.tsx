@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowUpDown, FileUp, Pencil, Plus, Search, Users } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DemoBadge } from '@/components/common/Badges';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Pagination } from '@/components/common/Pagination';
 import { EmptyState, ErrorState } from '@/components/common/States';
@@ -115,7 +114,7 @@ export default function UsersPage() {
                     </div>
                   </TableCell>
                   <TableCell className="text-sm">
-                    <div>{u.profile?.jobTitle ?? '—'}</div>
+                    <div>{u.profile?.jobTitle ?? '-'}</div>
                     <div className="text-xs text-muted-foreground">{u.profile?.department}</div>
                   </TableCell>
                   <TableCell>
@@ -127,12 +126,11 @@ export default function UsersPage() {
                       ))}
                     </div>
                   </TableCell>
-                  <TableCell className="text-sm">{u.role === 'STUDENT' ? levelLabel(u.profile?.knowledgeLevel) : '—'}</TableCell>
+                  <TableCell className="text-sm">{u.role === 'STUDENT' ? levelLabel(u.profile?.knowledgeLevel) : '-'}</TableCell>
                   <TableCell>{u.enrollmentCount}</TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-1">
                       <Badge variant={u.status === 'ACTIVE' ? 'success' : 'muted'}>{u.status === 'ACTIVE' ? 'Ativo' : 'Inativo'}</Badge>
-                      {u.isDemo && <DemoBadge />}
                     </div>
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-xs text-muted-foreground">{u.lastLoginAt ? formatRelative(u.lastLoginAt) : 'Nunca'}</TableCell>

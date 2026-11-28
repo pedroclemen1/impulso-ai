@@ -34,7 +34,7 @@ export function GenerateModuleDialog({ courseId, open, onOpenChange, onCreated }
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>Gerar módulo com IA</DialogTitle>
-          <DialogDescription>A IA cria aulas, exemplos, atividade com rubrica e avaliação do módulo. O conteúdo entra no rascunho para revisão.</DialogDescription>
+          <DialogDescription>A IA cria aulas, atividade com rubrica e avaliação do módulo no rascunho.</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <Field label="Título do módulo">

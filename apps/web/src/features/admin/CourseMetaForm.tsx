@@ -35,6 +35,7 @@ export function CourseMetaForm({ defaultValues, onSubmit, submitLabel, disabled 
 
   return (
     <form
+      noValidate
       onSubmit={form.handleSubmit(async (v) => {
         await onSubmit({ ...v, objectives: v.objectives.filter((o) => o.trim()) });
         form.reset(v);
@@ -67,7 +68,7 @@ export function CourseMetaForm({ defaultValues, onSubmit, submitLabel, disabled 
                 <Controller control={control} name="difficulty" render={({ field }) => <SimpleSelect value={field.value} onChange={(v) => field.onChange(v)} options={DIFFICULTIES.map((d) => ({ value: d, label: DIFFICULTY_LABELS[d] }))} disabled={disabled} />} />
               </Field>
               <Field label="Carga horária (horas)" error={e.estimatedHours?.message}>
-                <Input type="number" step="0.5" min="0.25" {...register('estimatedHours', { valueAsNumber: true })} />
+                <Input type="number" step="0.25" min="0.25" {...register('estimatedHours', { valueAsNumber: true })} />
               </Field>
               <Field label="Cor de capa">
                 <Controller

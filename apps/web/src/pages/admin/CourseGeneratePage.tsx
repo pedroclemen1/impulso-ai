@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { courseGenerationSchema, DIFFICULTIES, DIFFICULTY_LABELS, type CourseGenerationInput } from '@impulso/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, CheckCircle2, Circle, Info, Loader2, RotateCcw, Sparkles } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Circle, Loader2, RotateCcw, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
@@ -49,7 +49,7 @@ function JobProgress({ job, onRetry, retrying }: { job: Job; onRetry: () => void
           {job.status === 'COMPLETED' ? <CheckCircle2 className="h-5 w-5 text-success" /> : job.status === 'FAILED' ? <AlertTriangle className="h-5 w-5 text-destructive" /> : <Loader2 className="h-5 w-5 animate-spin text-primary" />}
           {job.status === 'COMPLETED' ? 'Curso gerado' : job.status === 'FAILED' ? 'A geração foi interrompida' : 'Gerando curso por etapas...'}
         </CardTitle>
-        <CardDescription>Cada etapa é salva; uma nova tentativa continua do ponto de falha sem duplicar o curso.</CardDescription>
+        <CardDescription>Cada etapa é salva. Uma nova tentativa continua de onde parou.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <Progress value={pct} />
@@ -76,7 +76,7 @@ function JobProgress({ job, onRetry, retrying }: { job: Job; onRetry: () => void
         {job.status === 'COMPLETED' && job.courseId && (
           <div className="space-y-3 rounded-lg border border-success/30 bg-success/5 p-4">
             <p className="text-sm">
-              <strong>O curso foi criado como rascunho</strong> e precisa ser revisado e publicado explicitamente. Revise conteúdos, rubricas e questões antes de publicar.
+              <strong>O curso foi criado como rascunho.</strong> Revise e publique quando estiver pronto.
             </p>
             <Button asChild>
               <Link to={`/admin/courses/${job.courseId}/edit`}>Revisar no editor</Link>
@@ -92,7 +92,6 @@ export default function CourseGeneratePage() {
   const qc = useQueryClient();
   const idempotencyKey = useMemo(() => crypto.randomUUID(), []);
   const [jobId, setJobId] = useState<string | null>(null);
-  const settings = useQuery({ queryKey: ['ai', 'settings'], queryFn: () => api.get<{ settings: { activeProvider: string } }>('/ai/settings') });
   const recent = useQuery({ queryKey: ['ai', 'generations'], queryFn: () => api.get<Job[]>('/ai/course-generations') });
   const job = useQuery({
     queryKey: ['ai', 'generation', jobId],
@@ -136,33 +135,19 @@ export default function CourseGeneratePage() {
     onError: (err) => toast.error(errorMessage(err)),
   });
 
-  const isDemo = settings.data?.settings.activeProvider === 'demo';
-
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader
         title="Criar curso com IA"
-        description="A IA gera uma primeira versão estruturada (módulos, aulas, exemplos, atividades, rubricas, diagnóstico e avaliação final). O resultado é sempre um rascunho — nunca é publicado automaticamente."
+        description="A IA gera um rascunho completo do curso para você revisar e publicar."
         breadcrumbs={[{ label: 'Cursos', to: '/admin/courses' }, { label: 'Criar com IA' }]}
       />
-      {isDemo && (
-        <div className="mb-4 flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/5 p-3 text-sm">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
-          <span>
-            O provedor ativo é o <strong>demonstrativo</strong> (determinístico, sem chave de API). O conteúdo gerado será genérico e identificado como demonstrativo. Configure um provedor real em{' '}
-            <Link to="/admin/settings/ai" className="font-medium text-primary underline">
-              Configurações de IA
-            </Link>
-            .
-          </span>
-        </div>
-      )}
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
           {job.data ? (
             <JobProgress job={job.data} onRetry={() => retry.mutate(job.data!.id)} retrying={retry.isPending} />
           ) : (
-            <form onSubmit={form.handleSubmit((v) => start.mutate(v))}>
+            <form noValidate onSubmit={form.handleSubmit((v) => start.mutate(v))}>
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">Parâmetros do curso</CardTitle>
@@ -199,7 +184,7 @@ export default function CourseGeneratePage() {
                     <Input {...form.register('methodology')} />
                   </Field>
                   <Field label="Instruções adicionais">
-                    <Textarea rows={3} {...form.register('additionalInstructions')} placeholder="Ex.: usar exemplos de vagas de tecnologia e varejo; enfatizar LGPD." />
+                    <Textarea rows={3} {...form.register('additionalInstructions')} placeholder="Ex.: usar exemplos de vagas de tecnologia e varejo, enfatizar LGPD." />
                   </Field>
                   <div className="flex justify-end">
                     <Button type="submit" loading={start.isPending}>

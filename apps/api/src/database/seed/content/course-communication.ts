@@ -5,7 +5,7 @@ export const communicationCourse: SeedCourse = {
   slug: 'ia-comunicacao-candidatos',
   title: 'Comunicação com Candidatos Assistida por IA',
   description:
-    'Aprenda a usar IA para criar comunicações claras, acolhedoras e transparentes em todas as etapas do processo seletivo — da confirmação de candidatura ao retorno final — protegendo dados pessoais e evitando linguagem excludente.',
+    'Aprenda a usar IA para criar comunicações claras, acolhedoras e transparentes em todas as etapas do processo seletivo, da confirmação de candidatura ao retorno final, protegendo dados pessoais e evitando linguagem excludente.',
   objectives: [
     'Criar modelos de mensagens para cada etapa da jornada do candidato com apoio de IA.',
     'Ajustar tom, clareza e personalização sem expor dados pessoais.',
@@ -32,7 +32,7 @@ export const communicationCourse: SeedCourse = {
   },
   diagnostic: {
     kind: 'DIAGNOSTIC',
-    title: 'Diagnóstico — Comunicação com candidatos',
+    title: 'Diagnóstico, Comunicação com candidatos',
     description: 'Ajude-nos a entender seu ponto de partida. Não há aprovação ou reprovação.',
     passingScore: 0,
     maxAttempts: 1,
@@ -142,7 +142,7 @@ export const communicationCourse: SeedCourse = {
           estimatedMinutes: 15,
           learnContent: `## A comunicação como parte da experiência
 
-Para o candidato, o processo seletivo é uma sequência de **pontos de contato** com a empresa. Cada mensagem — ou a falta dela — forma sua percepção sobre a organização.
+Para o candidato, o processo seletivo é uma sequência de **pontos de contato** com a empresa. Cada mensagem, ou a falta dela, forma sua percepção sobre a organização.
 
 ### Pontos de contato típicos
 
@@ -156,11 +156,11 @@ Para o candidato, o processo seletivo é uma sequência de **pontos de contato**
 
 ### Princípios de uma boa comunicação
 
-1. **Clareza** — informações práticas e objetivas.
-2. **Previsibilidade** — prazos reais e cumpridos.
-3. **Respeito** — tom cordial em todas as etapas, inclusive no retorno negativo.
-4. **Transparência** — como funciona o processo e como os dados são tratados.
-5. **Consistência** — todos os candidatos recebem o mesmo nível de informação.
+1. **Clareza**, informações práticas e objetivas.
+2. **Previsibilidade**, prazos reais e cumpridos.
+3. **Respeito**, tom cordial em todas as etapas, inclusive no retorno negativo.
+4. **Transparência**, como funciona o processo e como os dados são tratados.
+5. **Consistência**, todos os candidatos recebem o mesmo nível de informação.
 
 ## Onde a IA ajuda
 
@@ -175,7 +175,7 @@ Lembre-se de uma vez em que você se candidatou a uma vaga. Você gostaria de:
 A IA pode ajudar você a escrever essas mensagens rapidamente. Seu papel é garantir que as informações estejam corretas e que o tom seja respeitoso.`,
           advancedDeepDive: `### Aprofundamento: métricas de experiência do candidato
 
-Para gerenciar a comunicação de forma estratégica, acompanhe indicadores como tempo médio de resposta por etapa, percentual de candidatos que recebem retorno final e pesquisas rápidas de experiência (por exemplo, uma pergunta de satisfação após a entrevista). A IA pode ajudar a analisar comentários abertos dessas pesquisas — desde que anonimizados — identificando temas recorrentes como "falta de retorno" ou "instruções confusas".`,
+Para gerenciar a comunicação de forma estratégica, acompanhe indicadores como tempo médio de resposta por etapa, percentual de candidatos que recebem retorno final e pesquisas rápidas de experiência (por exemplo, uma pergunta de satisfação após a entrevista). A IA pode ajudar a analisar comentários abertos dessas pesquisas, desde que anonimizados, identificando temas recorrentes como "falta de retorno" ou "instruções confusas".`,
           contextContent: `### Exemplo: confirmação de candidatura
 
 **Prompt:**
@@ -191,14 +191,14 @@ forneci.
 
 **Resultado esperado (trecho):**
 
-> Olá, [NOME]! Recebemos sua candidatura para [VAGA] — obrigado pelo interesse em fazer parte do nosso time. Nossa equipe vai analisar seu perfil em até 10 dias úteis e você receberá um retorno por e-mail, seja qual for o resultado...
+> Olá, [NOME]! Recebemos sua candidatura para [VAGA], obrigado pelo interesse em fazer parte do nosso time. Nossa equipe vai analisar seu perfil em até 10 dias úteis e você receberá um retorno por e-mail, seja qual for o resultado...
 
-O prazo foi **fornecido** pelo recrutador — a IA não deve estimá-lo por conta própria.`,
+O prazo foi **fornecido** pelo recrutador, a IA não deve estimá-lo por conta própria.`,
           reflectionPrompt: 'Em qual ponto de contato do seu processo seletivo os candidatos ficam mais tempo sem informação? Como a IA poderia ajudar a resolver isso?',
           keyTakeaways: [
             'Cada mensagem compõe a experiência do candidato com a empresa.',
             'Clareza, previsibilidade, respeito, transparência e consistência guiam a comunicação.',
-            'A IA cria modelos; o recrutador garante informações corretas.',
+            'A IA cria modelos, o recrutador garante informações corretas.',
           ],
           competencies: [{ key: 'ai_recruitment', weight: 2 }],
         },
@@ -210,8 +210,8 @@ O prazo foi **fornecido** pelo recrutador — a IA não deve estimá-lo por cont
 
 O tom deve refletir a cultura da empresa e o momento do processo. Ao pedir à IA, descreva o tom com **adjetivos e exemplos**:
 
-- "cordial e direto, sem formalidade excessiva";
-- "acolhedor, próximo, usando 'você'";
+- "cordial e direto, sem formalidade excessiva"
+- "acolhedor, próximo, usando 'você'"
 - "formal, adequado a cargos executivos".
 
 Se a empresa tiver um guia de comunicação, inclua trechos relevantes como referência.
@@ -219,9 +219,9 @@ Se a empresa tiver um guia de comunicação, inclua trechos relevantes como refe
 ## Clareza
 
 Mensagens claras:
-- trazem a informação principal no início;
-- usam frases curtas;
-- destacam datas, horários e links;
+- trazem a informação principal no início
+- usam frases curtas
+- destacam datas, horários e links
 - evitam jargões internos ("etapa de fit", "BP").
 
 Peça à IA: "Reescreva com frases curtas e destaque as informações práticas em tópicos."
@@ -240,15 +240,15 @@ Personalizar é importante, mas **dados pessoais não precisam passar pela IA**.
 - Evite suposições sobre gênero, idade ou situação familiar.
 - Ofereça adaptações: "Caso precise de algum recurso de acessibilidade para a entrevista, responda a este e-mail."
 
-A IA pode revisar textos em busca de linguagem excludente — mas confira o resultado.`,
+A IA pode revisar textos em busca de linguagem excludente, mas confira o resultado.`,
           beginnerSupport: `### Campos variáveis são como um formulário
 
 Sabe aqueles modelos de carta com espaços em branco para preencher? A IA pode criar exatamente isso: uma mensagem pronta com [NOME] e [DATA] no lugar dos dados.
 
-Assim, você nunca precisa colocar o nome, o e-mail ou o telefone do candidato na ferramenta de IA — e economiza tempo do mesmo jeito.`,
+Assim, você nunca precisa colocar o nome, o e-mail ou o telefone do candidato na ferramenta de IA, e economiza tempo do mesmo jeito.`,
           advancedDeepDive: `### Aprofundamento: biblioteca de modelos versionada
 
-Equipes maduras mantêm uma **biblioteca de modelos** de mensagens, com versão, data de revisão e responsável. Os prompts usados para gerar cada modelo também são documentados. Isso permite revisar periodicamente o tom, atualizar informações (como prazos e etapas) e garantir que todos os recrutadores ofereçam a mesma experiência. Em ATS que suportam automação, os modelos podem ser acionados por mudança de status — mantendo a revisão humana sobre modelos e regras de disparo.`,
+Equipes maduras mantêm uma **biblioteca de modelos** de mensagens, com versão, data de revisão e responsável. Os prompts usados para gerar cada modelo também são documentados. Isso permite revisar periodicamente o tom, atualizar informações (como prazos e etapas) e garantir que todos os recrutadores ofereçam a mesma experiência. Em ATS que suportam automação, os modelos podem ser acionados por mudança de status, mantendo a revisão humana sobre modelos e regras de disparo.`,
           contextContent: `### Antes e depois: convite para entrevista
 
 **Antes (gerado sem orientação de tom e clareza):**
@@ -267,7 +267,7 @@ minutos. Inclua uma frase oferecendo recursos de acessibilidade.
 **Depois:**
 
 > Olá, [NOME]! Que bom ter você na próxima etapa do processo para [VAGA]. Sua entrevista será:
-> - **Data:** [DATA] — **Horário:** [HORA]
+> - **Data:** [DATA], **Horário:** [HORA]
 > - **Formato:** on-line, pelo link [LINK]
 > - **Duração:** cerca de 45 minutos
 >
@@ -289,13 +289,13 @@ minutos. Inclua uma frase oferecendo recursos de acessibilidade.
             instructions: `Com base no cenário, escreva **um prompt** que gere **dois modelos de mensagem**: (1) confirmação de candidatura e (2) convite para entrevista.
 
 Seu prompt deve definir tom, informações obrigatórias, campos variáveis, tamanho e restrições. Em seguida, explique em 2 ou 3 frases **como você garantiria a proteção dos dados** dos candidatos ao usar esses modelos.`,
-            scenario: `**Empresa fictícia: Trilha Educação** — rede de escolas de idiomas com 25 unidades.
+            scenario: `**Empresa fictícia: Trilha Educação**, rede de escolas de idiomas com 25 unidades.
 
 - Vaga: **Coordenador(a) Pedagógico(a)**.
-- Processo: análise de candidaturas em até 7 dias úteis; entrevista on-line de 1 hora com a gerente regional; retorno final por e-mail.
+- Processo: análise de candidaturas em até 7 dias úteis, entrevista on-line de 1 hora com a gerente regional, retorno final por e-mail.
 - Cultura: comunicação próxima, usando "você", sem formalidade excessiva.
 - A empresa quer deixar claro que todas as pessoas candidatas recebem retorno.
-- Ferramenta de IA aprovada pela empresa disponível; o ATS permite preencher campos automaticamente.
+- Ferramenta de IA aprovada pela empresa disponível, o ATS permite preencher campos automaticamente.
 
 *Dados fictícios.*`,
             guidedSteps: [
@@ -309,7 +309,7 @@ Seu prompt deve definir tom, informações obrigatórias, campos variáveis, tam
             socraticQuestions: [
               'Que informações o candidato precisa ter em mãos para se preparar bem para a entrevista?',
               'Como a IA saberia o prazo de análise se ele não estivesse no seu prompt?',
-              'Em que momento os dados pessoais dos candidatos entram no processo — e por que esse momento não precisa envolver a IA?',
+              'Em que momento os dados pessoais dos candidatos entram no processo, e por que esse momento não precisa envolver a IA?',
             ],
             hints: [
               'Comece pelo contexto: Trilha Educação, vaga de Coordenador(a) Pedagógico(a), etapas e prazos.',
@@ -322,24 +322,24 @@ Seu prompt deve definir tom, informações obrigatórias, campos variáveis, tam
 Atue como especialista em experiência do candidato.
 Contexto: Trilha Educação (fictícia), rede de 25 escolas de
 idiomas, vaga de Coordenador(a) Pedagógico(a). Processo: análise
-em até 7 dias úteis; entrevista on-line de 1 hora com a gerente
-regional; todas as pessoas recebem retorno final por e-mail.
+em até 7 dias úteis, entrevista on-line de 1 hora com a gerente
+regional, todas as pessoas recebem retorno final por e-mail.
 Objetivo: criar dois modelos de mensagem:
-1) confirmação de candidatura;
+1) confirmação de candidatura
 2) convite para entrevista.
 Tom: próximo e cordial, usando "você", sem formalidade excessiva.
-Restrições: até 100 palavras cada; linguagem inclusiva e neutra
-em gênero; use apenas as informações acima; inclua oferta de
+Restrições: até 100 palavras cada, linguagem inclusiva e neutra
+em gênero, use apenas as informações acima, inclua oferta de
 recursos de acessibilidade no convite.
 Campos variáveis: [NOME], [VAGA], [DATA], [HORA], [LINK].
 Formato: título de cada mensagem seguido do texto.
 ~~~
 
-**Proteção de dados:** o prompt não contém nenhum dado pessoal. Os modelos são cadastrados no ATS, que preenche os campos automaticamente; nenhum nome ou e-mail de candidato é enviado à ferramenta de IA. Cada mensagem é revisada antes de ser ativada.`,
+**Proteção de dados:** o prompt não contém nenhum dado pessoal. Os modelos são cadastrados no ATS, que preenche os campos automaticamente, nenhum nome ou e-mail de candidato é enviado à ferramenta de IA. Cada mensagem é revisada antes de ser ativada.`,
             maxAttempts: 4,
             passingScore: 70,
             rubric: {
-              title: 'Rubrica — Prompt de comunicação com candidatos',
+              title: 'Rubrica, Prompt de comunicação com candidatos',
               description: 'Avalia a estrutura do prompt e o cuidado com dados.',
               criteria: [
                 {
@@ -378,7 +378,7 @@ Formato: título de cada mensagem seguido do texto.
       ],
       quiz: {
         kind: 'MODULE_QUIZ',
-        title: 'Avaliação do módulo 1 — Jornada de comunicação',
+        title: 'Avaliação do módulo 1, Jornada de comunicação',
         description: 'Verifique sua compreensão sobre comunicação com candidatos assistida por IA.',
         passingScore: 60,
         maxAttempts: 3,
@@ -434,36 +434,36 @@ Formato: título de cada mensagem seguido do texto.
           estimatedMinutes: 20,
           learnContent: `## Por que o retorno negativo importa
 
-O retorno negativo é um dos momentos mais sensíveis da jornada. Um retorno respeitoso preserva a relação com o candidato — que pode ser um futuro colaborador, cliente ou indicador da empresa.
+O retorno negativo é um dos momentos mais sensíveis da jornada. Um retorno respeitoso preserva a relação com o candidato, que pode ser um futuro colaborador, cliente ou indicador da empresa.
 
 ## Características de um bom retorno
 
 1. **Agradecimento genuíno** pelo tempo e interesse.
 2. **Resultado claro**, sem rodeios excessivos.
-3. **Sem motivos inventados** — se a empresa não informa motivos individualmente, não crie um.
+3. **Sem motivos inventados**, se a empresa não informa motivos individualmente, não crie um.
 4. **Próximos passos**, quando houver (banco de talentos, outras vagas).
 5. **Informação sobre dados**: por quanto tempo o perfil ficará armazenado e como pedir exclusão.
 
 ## O risco dos motivos inventados
 
-A IA, ao ser solicitada a "explicar por que o candidato não passou", pode criar justificativas plausíveis, mas falsas — ou até inadequadas ("buscamos um perfil mais jovem"). Isso pode gerar:
-- frustração e desconfiança;
-- exposição jurídica da empresa;
+A IA, ao ser solicitada a "explicar por que o candidato não passou", pode criar justificativas plausíveis, mas falsas, ou até inadequadas ("buscamos um perfil mais jovem"). Isso pode gerar:
+- frustração e desconfiança
+- exposição jurídica da empresa
 - reforço de critérios discriminatórios.
 
-**Regra:** só comunique motivos que sejam **reais, objetivos e relacionados à vaga** — e definidos por pessoas.
+**Regra:** só comunique motivos que sejam **reais, objetivos e relacionados à vaga**, e definidos por pessoas.
 
 ## Feedback individual
 
 Quando a empresa oferece feedback individual (comum em etapas finais), ele deve ser baseado nas **evidências registradas** pelos entrevistadores. A IA pode ajudar a **redigir** o feedback de forma construtiva a partir dessas evidências (anonimizadas), mas não a **criá-lo**.`,
           beginnerSupport: `### Um retorno é como fechar uma porta com cuidado
 
-Você pode fechar uma porta batendo ou com delicadeza. O resultado é o mesmo — a porta fechada —, mas a sensação é muito diferente.
+Você pode fechar uma porta batendo ou com delicadeza. O resultado é o mesmo, a porta fechada -, mas a sensação é muito diferente.
 
 Um bom retorno negativo agradece, informa o resultado com clareza e deixa uma porta aberta para o futuro. E nunca inventa motivos: se você não tem um motivo para compartilhar, simplesmente não compartilhe.`,
           advancedDeepDive: `### Aprofundamento: feedback baseado em evidências
 
-Para feedback individual de etapas finais, uma estrutura eficaz é: (1) uma competência demonstrada com evidência; (2) uma competência em que outros finalistas apresentaram mais evidências; (3) uma sugestão de desenvolvimento. A IA pode transformar anotações técnicas dos entrevistadores nesse formato, desde que as anotações sejam objetivas, anonimizadas e revisadas antes do envio. Evite comparações diretas com outros candidatos e qualquer referência a características pessoais.`,
+Para feedback individual de etapas finais, uma estrutura eficaz é: (1) uma competência demonstrada com evidência, (2) uma competência em que outros finalistas apresentaram mais evidências, (3) uma sugestão de desenvolvimento. A IA pode transformar anotações técnicas dos entrevistadores nesse formato, desde que as anotações sejam objetivas, anonimizadas e revisadas antes do envio. Evite comparações diretas com outros candidatos e qualquer referência a características pessoais.`,
           contextContent: `### Antes e depois
 
 **Pedido inadequado à IA:**
@@ -472,7 +472,7 @@ Para feedback individual de etapas finais, uma estrutura eficaz é: (1) uma comp
 Explique ao candidato por que ele não foi aprovado.
 ~~~
 
-**Resposta típica (problemática):** *"Infelizmente, buscamos um perfil com maior maturidade e energia para o ritmo da equipe..."* — motivo genérico, inventado e com possível conotação etária.
+**Resposta típica (problemática):** *"Infelizmente, buscamos um perfil com maior maturidade e energia para o ritmo da equipe..."*, motivo genérico, inventado e com possível conotação etária.
 
 **Pedido adequado:**
 
@@ -504,10 +504,10 @@ humano, até 120 palavras, campo [NOME].
 
 A LGPD (Lei 13.709/2018) estabelece a **transparência** como princípio: o titular dos dados deve receber informações claras sobre como seus dados são tratados. No recrutamento, isso inclui:
 
-- quais dados são coletados e para quê;
-- por quanto tempo serão armazenados;
-- com quem podem ser compartilhados;
-- como exercer direitos (acesso, correção, exclusão);
+- quais dados são coletados e para quê
+- por quanto tempo serão armazenados
+- com quem podem ser compartilhados
+- como exercer direitos (acesso, correção, exclusão)
 - se há uso de ferramentas automatizadas no processo.
 
 ## Comunicando o uso de IA
@@ -523,12 +523,12 @@ Evite termos vagos ("usamos tecnologia avançada") e promessas que não podem se
 Candidatos podem perguntar: "Uma IA avaliou meu currículo?" ou "Quero que meus dados sejam excluídos." A IA pode ajudar a criar **respostas-modelo** para essas perguntas frequentes, revisadas pelo jurídico ou pelo encarregado de dados (DPO), garantindo respostas consistentes e corretas.`,
           beginnerSupport: `### Contar como funciona gera confiança
 
-Quando um restaurante mostra a cozinha, os clientes confiam mais. No recrutamento é parecido: explicar como o processo funciona — incluindo o uso de IA — deixa os candidatos mais tranquilos.
+Quando um restaurante mostra a cozinha, os clientes confiam mais. No recrutamento é parecido: explicar como o processo funciona, incluindo o uso de IA, deixa os candidatos mais tranquilos.
 
 Uma frase simples, honesta e clara já faz muita diferença.`,
           advancedDeepDive: `### Aprofundamento: aviso de privacidade em camadas
 
-Uma boa prática é o aviso de privacidade **em camadas**: uma mensagem curta e clara no momento da candidatura, com link para a política completa. A primeira camada responde ao essencial (finalidade, retenção, contato do encarregado); a segunda detalha bases legais, compartilhamentos e direitos. Esse formato aumenta a chance de o candidato realmente ler e compreender as informações.`,
+Uma boa prática é o aviso de privacidade **em camadas**: uma mensagem curta e clara no momento da candidatura, com link para a política completa. A primeira camada responde ao essencial (finalidade, retenção, contato do encarregado), a segunda detalha bases legais, compartilhamentos e direitos. Esse formato aumenta a chance de o candidato realmente ler e compreender as informações.`,
           contextContent: `### Exemplo: resposta a pedido de exclusão
 
 **Prompt:**
@@ -542,7 +542,7 @@ campo [NOME]. Não mencione prazos ou informações legais que eu
 não forneci.
 ~~~
 
-O prazo de 15 dias foi definido pela empresa com o encarregado de dados — a IA apenas redige. O modelo é revisado pelo DPO antes de ser usado.`,
+O prazo de 15 dias foi definido pela empresa com o encarregado de dados, a IA apenas redige. O modelo é revisado pelo DPO antes de ser usado.`,
           reflectionPrompt: 'Os candidatos dos seus processos sabem como seus dados são tratados? O que poderia ser comunicado de forma mais clara?',
           keyTakeaways: [
             'Transparência é um princípio da LGPD e fortalece a confiança.',
@@ -552,7 +552,7 @@ O prazo de 15 dias foi definido pela empresa com o encarregado de dados — a IA
           competencies: [{ key: 'responsible_ai', weight: 2 }],
           resources: [
             {
-              label: 'Lei nº 13.709/2018 — LGPD (texto oficial)',
+              label: 'Lei nº 13.709/2018, LGPD (texto oficial)',
               url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm',
             },
           ],
@@ -564,7 +564,7 @@ O prazo de 15 dias foi definido pela empresa com o encarregado de dados — a IA
 1. Identifique **os problemas** da mensagem.
 2. Escreva uma **nova versão** adequada (até 130 palavras).
 3. Explique **como evitaria** que mensagens assim fossem enviadas novamente.`,
-            scenario: `**Empresa fictícia: Mosaico Engenharia** — vaga de Assistente de Projetos.
+            scenario: `**Empresa fictícia: Mosaico Engenharia**, vaga de Assistente de Projetos.
 
 Um recrutador pediu à IA: *"Explique ao candidato Carlos Mendes, CPF 000.000.000-00, por que ele foi reprovado."* e enviou a resposta sem revisar:
 
@@ -593,12 +593,12 @@ Um recrutador pediu à IA: *"Explique ao candidato Carlos Mendes, CPF 000.000.00
             ],
             hints: [
               'Procure problemas de três tipos: dados pessoais expostos, motivos discriminatórios ou inventados e informações sobre dados inadequadas.',
-              'O CPF foi exposto à IA e na mensagem; "mais jovens" e "compromissos familiares" são discriminatórios; o índice de 42% não tem base; "tempo indeterminado" contraria a LGPD.',
+              'O CPF foi exposto à IA e na mensagem."mais jovens" e "compromissos familiares" são discriminatórios, o índice de 42% não tem base."tempo indeterminado" contraria a LGPD.',
               'A nova versão deve agradecer, informar o resultado sem motivos inventados, indicar o prazo de retenção e a possibilidade de exclusão. Como medida: revisão obrigatória e modelos aprovados.',
             ],
             modelAnswer: `**Problemas:**
 1. **Dados pessoais expostos**: nome completo e CPF enviados à IA e repetidos na mensagem.
-2. **Motivos discriminatórios**: preferência por "mais jovens" (idade) e "sem compromissos familiares" (situação familiar) — vedados pela Lei 9.029/1995.
+2. **Motivos discriminatórios**: preferência por "mais jovens" (idade) e "sem compromissos familiares" (situação familiar), vedados pela Lei 9.029/1995.
 3. **Métrica inventada**: "compatibilidade cultural de 42%" sem base e sem relação com a função.
 4. **Retenção indefinida**: contraria os princípios de necessidade e finalidade da LGPD.
 5. **Ausência de revisão humana** antes do envio.
@@ -611,11 +611,11 @@ Um recrutador pediu à IA: *"Explique ao candidato Carlos Mendes, CPF 000.000.00
 >
 > Desejamos sucesso na sua trajetória!
 
-**Medidas:** usar apenas modelos aprovados; proibir dados pessoais nos prompts; revisão obrigatória antes do envio; orientar a equipe a nunca pedir motivos à IA.`,
+**Medidas:** usar apenas modelos aprovados, proibir dados pessoais nos prompts, revisão obrigatória antes do envio, orientar a equipe a nunca pedir motivos à IA.`,
             maxAttempts: 4,
             passingScore: 70,
             rubric: {
-              title: 'Rubrica — Retorno negativo responsável',
+              title: 'Rubrica, Retorno negativo responsável',
               description: 'Avalia a análise dos problemas e a qualidade da nova mensagem.',
               criteria: [
                 {
@@ -654,7 +654,7 @@ Um recrutador pediu à IA: *"Explique ao candidato Carlos Mendes, CPF 000.000.00
       ],
       quiz: {
         kind: 'MODULE_QUIZ',
-        title: 'Avaliação do módulo 2 — Retornos e transparência',
+        title: 'Avaliação do módulo 2, Retornos e transparência',
         description: 'Verifique sua compreensão sobre retornos negativos e transparência.',
         passingScore: 60,
         maxAttempts: 3,
@@ -703,7 +703,7 @@ Um recrutador pediu à IA: *"Explique ao candidato Carlos Mendes, CPF 000.000.00
   ],
   finalAssessment: {
     kind: 'FINAL',
-    title: 'Avaliação final — Comunicação com candidatos',
+    title: 'Avaliação final, Comunicação com candidatos',
     description: 'Seis questões sobre as competências do curso. Nota mínima: 70%.',
     passingScore: 70,
     maxAttempts: 2,
@@ -752,12 +752,12 @@ Um recrutador pediu à IA: *"Explique ao candidato Carlos Mendes, CPF 000.000.00
         type: 'SINGLE_CHOICE',
         competencyKey: 'ai_recruitment',
         prompt: 'Quem deve definir os prazos informados nas mensagens aos candidatos?',
-        explanation: 'Prazos reais vêm da equipe de recrutamento; a IA apenas redige.',
+        explanation: 'Prazos reais vêm da equipe de recrutamento, a IA apenas redige.',
         options: [
           { label: 'A IA, com base em médias de mercado.', isCorrect: false },
           { label: 'A equipe de recrutamento, com base no processo real.', isCorrect: true },
           { label: 'O próprio candidato.', isCorrect: false },
-          { label: 'Ninguém; é melhor não informar prazos.', isCorrect: false },
+          { label: 'Ninguém, é melhor não informar prazos.', isCorrect: false },
         ],
       },
       {

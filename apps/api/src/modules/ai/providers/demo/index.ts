@@ -36,7 +36,7 @@ function tutorReply(input: TutorChatInput): string {
       : 'Como você aplicaria esse conceito em um processo seletivo real da sua área?';
 
   if (asksAnswer && !input.solutionAllowed) {
-    return `Entendo a vontade de ver a resposta pronta — mas você aprende mais construindo o raciocínio. Vamos por partes: **${question}**\n\nSe quiser, use o botão **Pedir uma pista** para receber uma orientação progressiva.`;
+    return `Entendo a vontade de ver a resposta pronta, mas você aprende mais construindo o raciocínio. Vamos por partes: **${question}**\n\nSe quiser, use o botão **Pedir uma pista** para receber uma orientação progressiva.`;
   }
   if (asksAnswer && input.solutionAllowed) {
     return 'Você já realizou tentativas suficientes. Use o botão **Ver solução comentada** para comparar sua resposta com uma solução de referência e entender o raciocínio por trás dela.';
@@ -46,7 +46,7 @@ function tutorReply(input: TutorChatInput): string {
   }
   const ack = input.lastEvaluation?.strengths?.[0]
     ? `Você já demonstrou um ponto forte: ${input.lastEvaluation.strengths[0].replace(/\.$/, '').toLowerCase()}.`
-    : 'Boa reflexão — você está conectando o conteúdo à prática.';
+    : 'Boa reflexão, você está conectando o conteúdo à prática.';
   const gap = input.lastEvaluation?.improvements?.[0] ? ` Um aspecto que ainda merece atenção: ${input.lastEvaluation.improvements[0].replace(/\.$/, '').toLowerCase()}.` : '';
   return `${ack}${gap}\n\nAgora pense: **${question}**\n\nQuando se sentir pronto(a), use **Revisar resposta** para aprimorar sua solução.`;
 }
@@ -65,7 +65,7 @@ function consolidation(input: ConsolidationInput): ConsolidationOutput {
     improvementPoints: (last?.improvements ?? []).slice(0, 3),
     nextSteps: [
       input.nextLessonTitle ? `Continue para a próxima aula: ${input.nextLessonTitle}.` : 'Realize a avaliação do módulo para verificar sua aprendizagem.',
-      'Aplique o que aprendeu em uma tarefa real, usando apenas dados fictícios ou anonimizados.',
+      'Aplique o que aprendeu em uma tarefa real, usando apenas dados anonimizados.',
     ],
   };
 }
@@ -89,7 +89,7 @@ function insights(input: InsightsInput): InsightsOutput {
       ? weak.map((c) => `Reforçar atividades relacionadas a ${c.name.toLowerCase()}.`)
       : ['Propor desafios de maior complexidade e análise crítica de fluxos de trabalho.'],
     dataSufficiency: sufficiency,
-    evidence: input.evaluations.slice(-4).map((e) => `${e.activity} — tentativa ${e.attemptNumber}: ${Math.round(e.score)}%`),
+    evidence: input.evaluations.slice(-4).map((e) => `${e.activity}, tentativa ${e.attemptNumber}: ${Math.round(e.score)}%`),
   };
 }
 
@@ -111,7 +111,7 @@ const structuredHandlers: Partial<Record<AIOperation, (input: any) => unknown>> 
   course_outline: (i: CourseOutlineInput) => demoCourseOutline(i),
   module_content: (i: ModuleContentInput) => demoModuleContent(i),
   course_assessments: (i: CourseAssessmentsInput) => demoCourseAssessments(i),
-  connection_test: () => ({ status: 'ok', message: 'Provedor demonstrativo ativo (respostas determinísticas).' }),
+  connection_test: () => ({ status: 'ok', message: 'Motor local Impulso ativo.' }),
 };
 
 const chatHandlers: Partial<Record<AIOperation, (input: any) => string>> = {

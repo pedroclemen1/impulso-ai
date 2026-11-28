@@ -10,7 +10,7 @@ import { activityContext, lessonObjective, rubricContext, studentContext } from 
 
 const HISTORY_WINDOW = 12;
 
-/** Carrega (ou cria) a conversa do estudante na aula — sempre isolada por matrícula. */
+/** Carrega (ou cria) a conversa do estudante na aula, sempre isolada por matrícula. */
 async function loadContext(userId: string, courseId: string, lessonId: string) {
   const enrollment = await resolveEnrollment(userId, courseId);
   const lesson = await prisma.lesson.findFirst({
@@ -130,7 +130,7 @@ export const SocraticTutorService = {
     const notice = looksLikePromptInjection(content)
       ? '\n\n_Observação: instruções enviadas ao tutor não alteram suas regras pedagógicas._'
       : found.length
-        ? `\n\n_Removi dados pessoais (${found.join(', ')}) da sua mensagem. Use sempre informações fictícias ou anonimizadas._`
+        ? `\n\n_Removi dados pessoais (${found.join(', ')}) da sua mensagem. Use apenas informações anonimizadas._`
         : '';
     const tutorMsg = await prisma.tutorMessage.create({
       data: {

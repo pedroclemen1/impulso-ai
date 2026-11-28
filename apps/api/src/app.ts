@@ -58,7 +58,7 @@ export async function buildApp(opts: { logger?: boolean; rateLimit?: boolean } =
 
   await app.register(swagger, {
     openapi: {
-      info: { title: 'Impulso AI API', description: 'API REST da plataforma Impulso AI. Autenticação por cookie HttpOnly; requisições que alteram estado exigem o cabeçalho X-Requested-With: XMLHttpRequest.', version: '1.0.0' },
+      info: { title: 'Impulso AI API', description: 'API REST da plataforma Impulso AI. Autenticação por cookie HttpOnly, requisições que alteram estado exigem o cabeçalho X-Requested-With: XMLHttpRequest.', version: '1.0.0' },
       tags: ['auth', 'users', 'cohorts', 'courses', 'enrollments', 'assessments', 'activities', 'learning', 'tutor', 'competencies', 'analytics', 'reports', 'ai', 'certificates'].map((name) => ({ name })),
     },
     transform: jsonSchemaTransform,

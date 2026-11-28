@@ -8,10 +8,15 @@ export const Label = React.forwardRef<React.ElementRef<typeof LabelPrimitive.Roo
 Label.displayName = 'Label';
 
 export function Field({ label, error, hint, htmlFor, children, className }: { label: React.ReactNode; error?: string; hint?: React.ReactNode; htmlFor?: string; children: React.ReactNode; className?: string }) {
+  // Vincula o rótulo ao campo (acessibilidade): usa o id informado, o id do filho ou um id gerado.
+  const autoId = React.useId();
+  const child = React.isValidElement<{ id?: string }>(children) ? children : null;
+  const id = htmlFor ?? child?.props.id ?? autoId;
+  const content = !htmlFor && child && !child.props.id ? React.cloneElement(child, { id }) : children;
   return (
     <div className={cn('space-y-1.5', className)}>
-      <Label htmlFor={htmlFor}>{label}</Label>
-      {children}
+      <Label htmlFor={id}>{label}</Label>
+      {content}
       {error ? <p className="text-xs font-medium text-destructive">{error}</p> : hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );

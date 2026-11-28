@@ -27,7 +27,7 @@ export interface AnswerInput {
 }
 
 export interface QuestionScore {
-  /** 0–100, ou null quando a questão não é pontuável (ex.: aberta de contexto). */
+  /** 0-100, ou null quando a questão não é pontuável (ex.: aberta de contexto). */
   score: number | null;
   isCorrect: boolean | null;
 }
@@ -125,7 +125,7 @@ export interface DiagnosticClassification {
 }
 
 /**
- * Classificação diagnóstica determinística (níveis 1–4).
+ * Classificação diagnóstica determinística (níveis 1-4).
  * Combina 75% desempenho objetivo + 25% autopercepção. A autopercepção nunca eleva o nível
  * acima do que o desempenho objetivo sustenta, e o desempenho em cenários práticos limita o nível máximo.
  */

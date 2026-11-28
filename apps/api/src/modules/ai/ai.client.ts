@@ -3,6 +3,7 @@ import { AI_PROVIDERS, type AIProviderName } from '@impulso/shared';
 import { env } from '../../config/env';
 import { prisma } from '../../database/prisma';
 import { serviceUnavailable } from '../../shared/errors';
+import { tidyDeep, tidyPunctuation } from '../../shared/text';
 import { AnthropicProvider } from './providers/anthropic';
 import { DemoProvider } from './providers/demo';
 import { GeminiProvider } from './providers/gemini';
@@ -187,7 +188,7 @@ export const ai = {
       (p, o) => p.generateStructured({ ...request, ...o }),
       { maxTokens: request.maxTokens, temperature: request.temperature },
     );
-    return { data: result.data, ...meta };
+    return { data: tidyDeep(result.data), ...meta };
   },
   async generateChat(request: ChatGenerationRequest, ctx: AICallContext = {}) {
     const { result, meta } = await execute(
@@ -196,6 +197,6 @@ export const ai = {
       (p, o) => p.generateChat({ ...request, ...o }),
       { maxTokens: request.maxTokens, temperature: request.temperature },
     );
-    return { content: result.content, ...meta };
+    return { content: tidyPunctuation(result.content), ...meta };
   },
 };

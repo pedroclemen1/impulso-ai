@@ -13,8 +13,8 @@ export interface CriterionScoreInput {
 }
 
 /**
- * Calcula a nota ponderada (0–100) a partir da rubrica configurada pelo administrador.
- * Pesos e critérios vêm SEMPRE do banco — a LLM apenas sugere a pontuação de cada critério.
+ * Calcula a nota ponderada (0-100) a partir da rubrica configurada pelo administrador.
+ * Pesos e critérios vêm SEMPRE do banco, a LLM apenas sugere a pontuação de cada critério.
  * Critérios ausentes recebem 0; critérios desconhecidos são ignorados.
  */
 export function computeWeightedScore(criteria: CriterionDef[], scores: CriterionScoreInput[]) {

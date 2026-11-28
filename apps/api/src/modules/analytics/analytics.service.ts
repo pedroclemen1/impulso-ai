@@ -168,7 +168,7 @@ function charts(d: Data) {
     compMap.set(s.competencyId, c);
   }
 
-  const buckets = ['0–39', '40–59', '60–69', '70–84', '85–100'];
+  const buckets = ['0-39', '40-59', '60-69', '70-84', '85-100'];
   const bucketOf = (v: number) => (v < 40 ? 0 : v < 60 ? 1 : v < 70 ? 2 : v < 85 ? 3 : 4);
   const finals = e.map((x) => x.finalScore).filter((v): v is number => v !== null);
   const activityScores = d.submissions.map((s) => s.evaluations[0]?.weightedScore).filter((v): v is number => v !== undefined);
@@ -405,7 +405,7 @@ export const AnalyticsService = {
               selfReported: a.question.selfReported,
               answer:
                 a.textAnswer ??
-                (a.likertValue ? `${a.likertValue}/5` : a.question.options.filter((o) => a.selectedOptionIds.includes(o.id)).map((o) => o.label).join('; ')),
+                (a.likertValue ? `${a.likertValue}/5` : a.question.options.filter((o) => a.selectedOptionIds.includes(o.id)).map((o) => o.label).join('.')),
               score: a.score,
               isCorrect: a.isCorrect,
             })),

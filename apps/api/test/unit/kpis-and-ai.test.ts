@@ -33,7 +33,7 @@ describe('indicadores educacionais', () => {
     const beats = [0, 60, 120, 1200, 1260].map((s) => new Date(t0 + s * 1000));
     expect(activeSecondsFromHeartbeats(beats)).toBe(180);
   });
-  it('converte Likert para 0–100', () => {
+  it('converte Likert para 0-100', () => {
     expect(likertTo100(5)).toBe(100);
     expect(likertTo100(3)).toBe(50);
   });

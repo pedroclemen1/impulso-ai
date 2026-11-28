@@ -14,7 +14,7 @@ import { FullPageLoader } from '@/routes/guards';
 
 const pillars = [
   { icon: BrainCircuit, title: 'Diagnóstico e trilha personalizada', text: 'Identificamos seu nível e adaptamos explicações, exemplos e desafios.' },
-  { icon: MessageCircleQuestion, title: 'Tutor socrático', text: 'Perguntas e pistas que desenvolvem seu raciocínio — sem entregar respostas prontas.' },
+  { icon: MessageCircleQuestion, title: 'Tutor socrático', text: 'Perguntas e pistas que desenvolvem seu raciocínio, sem entregar respostas prontas.' },
   { icon: LineChart, title: 'Evolução mensurável', text: 'Acompanhe competências do diagnóstico à avaliação final.' },
   { icon: ShieldCheck, title: 'IA responsável', text: 'LGPD, vieses e supervisão humana em cada atividade.' },
 ];
@@ -61,7 +61,7 @@ export default function LoginPage() {
             ))}
           </ul>
         </div>
-        <p className="text-xs text-indigo-200">Plataforma educacional — não realiza decisões automatizadas de contratação.</p>
+        <p className="text-xs text-indigo-200">Plataforma educacional, não realiza decisões automatizadas de contratação.</p>
       </section>
 
       <section className="flex items-center justify-center p-6 sm:p-12">
@@ -94,7 +94,7 @@ export default function LoginPage() {
               Entrar
             </Button>
           </form>
-          <p className="text-center text-xs text-muted-foreground">Não há cadastro público. Participantes são cadastrados ou convidados pela administração.</p>
+          <p className="text-center text-xs text-muted-foreground">O acesso é liberado pela administração da plataforma.</p>
         </div>
       </section>
     </div>

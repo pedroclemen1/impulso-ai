@@ -157,7 +157,7 @@ export async function publishCourse(courseId: string) {
 
 /**
  * Copia integralmente o conteúdo de uma versão para outra (módulos, aulas, atividades, rubricas,
- * avaliações e questões). Usado para nova versão e duplicação — nunca altera a versão de origem.
+ * avaliações e questões). Usado para nova versão e duplicação, nunca altera a versão de origem.
  */
 export async function copyVersionContent(tx: Tx, source: VersionTree, targetVersionId: string) {
   const moduleIdMap = new Map<string, string>();

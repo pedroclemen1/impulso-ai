@@ -80,7 +80,7 @@ export default function DiagnosticPage() {
                   <li className="flex gap-3">
                     <HeartHandshake className="h-5 w-5 shrink-0 text-primary" />
                     <span>
-                      Não é uma prova eliminatória: o resultado personaliza a trilha e <strong>nunca</strong> bloqueia conteúdos. Nas perguntas de autopercepção não há resposta certa — seja sincero(a).
+                      Não é uma prova eliminatória: o resultado personaliza a trilha e <strong>nunca</strong> bloqueia conteúdos. Nas perguntas de autopercepção não há resposta certa, seja sincero(a).
                     </span>
                   </li>
                   <li className="flex gap-3">

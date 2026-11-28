@@ -281,7 +281,7 @@ export function QuizReview({ assessment, review, answers }: { assessment: Studen
                         {o.label}
                         {correct && <span className="ml-2 text-xs font-medium text-success">(resposta correta)</span>}
                         {chosen && !correct && <span className="ml-2 text-xs font-medium text-destructive">(sua resposta)</span>}
-                        {chosen && correct && <span className="ml-1 text-xs font-medium text-success">— sua resposta</span>}
+                        {chosen && correct && <span className="ml-1 text-xs font-medium text-success">- sua resposta</span>}
                       </li>
                     );
                   })}

@@ -76,7 +76,7 @@ export const aiRoutes: FastifyPluginAsyncZod = async (app) => {
   // ─── Gerador de cursos com IA ───
   app.post(
     '/course-generations',
-    { schema: { tags: ['ai'], summary: 'Inicia a geração de um curso (rascunho) com IA — idempotente', body: courseGenerationSchema }, config: { rateLimit: { max: 5, timeWindow: '1 minute' } } },
+    { schema: { tags: ['ai'], summary: 'Inicia a geração de um curso (rascunho) com IA, idempotente', body: courseGenerationSchema }, config: { rateLimit: { max: 5, timeWindow: '1 minute' } } },
     async (req, reply) => {
       const job = await CourseGenerationService.start(req.body, currentUser(req).id);
       await audit(req, 'ai.course_generation.start', 'CourseGenerationJob', job.id, { topic: req.body.topic });

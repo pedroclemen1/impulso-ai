@@ -25,7 +25,7 @@ export function LearningProfileView({ profile }: { profile: LearningProfile }) {
           <div>
             <p className="text-sm text-indigo-100">Seu nível atual</p>
             <p className="text-3xl font-semibold">
-              Nível {profile.level} — {profile.levelLabel}
+              Nível {profile.level}, {profile.levelLabel}
             </p>
             <p className="mt-1 max-w-xl text-sm text-indigo-100">O nível ajusta explicações, exemplos e desafios. Todos os conteúdos fundamentais continuam disponíveis para você.</p>
           </div>
@@ -48,7 +48,7 @@ export function LearningProfileView({ profile }: { profile: LearningProfile }) {
                 </div>
               ))
             ) : (
-              <p className="text-sm text-muted-foreground">Ainda não identificamos domínio consolidado — ótimo ponto de partida para evoluir!</p>
+              <p className="text-sm text-muted-foreground">Ainda não identificamos domínio consolidado, ótimo ponto de partida para evoluir!</p>
             )}
           </CardContent>
         </Card>
@@ -84,7 +84,7 @@ export function LearningProfileView({ profile }: { profile: LearningProfile }) {
             <div key={c.id} className="space-y-1">
               <div className="flex justify-between text-sm">
                 <span>{c.name}</span>
-                <span className="text-muted-foreground">{c.score == null ? '—' : `${Math.round(c.score)}%`}</span>
+                <span className="text-muted-foreground">{c.score == null ? '-' : `${Math.round(c.score)}%`}</span>
               </div>
               <Progress value={c.score ?? 0} className="h-1.5" />
             </div>

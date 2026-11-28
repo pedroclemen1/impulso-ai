@@ -4,7 +4,7 @@ import { Archive, ArchiveRestore, BarChart3, BookOpen, Copy, MoreHorizontal, Pen
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { CourseStatusBadge, DemoBadge } from '@/components/common/Badges';
+import { CourseStatusBadge } from '@/components/common/Badges';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Pagination } from '@/components/common/Pagination';
@@ -53,7 +53,7 @@ export default function AdminCoursesPage() {
     <div>
       <PageHeader
         title="Cursos"
-        description="Crie, edite, versione e publique cursos. Cursos publicados são imutáveis: alterações geram uma nova versão."
+        description="Crie, edite, versione e publique cursos."
         actions={
           <>
             <Button variant="outline" asChild>
@@ -129,7 +129,6 @@ export default function AdminCoursesPage() {
                         <Sparkles /> IA
                       </Badge>
                     )}
-                    {c.isDemo && <DemoBadge />}
                   </div>
                   <div className="flex items-start justify-between gap-2">
                     <Link to={`/admin/courses/${c.id}/edit`} className="font-semibold leading-snug hover:text-primary">
@@ -181,7 +180,7 @@ export default function AdminCoursesPage() {
                       <span className="text-muted-foreground">
                         {c.enrollmentCount} alocação(ões) · {c.completedCount} concluída(s)
                       </span>
-                      <span className="font-medium">{c.averageProgress === null ? '—' : `${Math.round(c.averageProgress)}%`}</span>
+                      <span className="font-medium">{c.averageProgress === null ? '-' : `${Math.round(c.averageProgress)}%`}</span>
                     </div>
                     <Progress value={c.averageProgress ?? 0} />
                   </div>

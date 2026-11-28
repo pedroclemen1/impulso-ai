@@ -1,6 +1,6 @@
 /**
  * Cálculo dos indicadores educacionais (seção 21). Funções puras e testáveis.
- * Todas retornam null quando não há dados suficientes — a interface exibe estado vazio.
+ * Todas retornam null quando não há dados suficientes, a interface exibe estado vazio.
  */
 
 export const ratio = (num: number, den: number): number | null => (den > 0 ? Math.round((num / den) * 1000) / 10 : null);
@@ -24,7 +24,7 @@ export function activationRate(enrollments: { userId: string; status: string; st
   return ratio(started.size, allocated.size);
 }
 
-/** Diferença em pontos percentuais entre final e inicial (mesma escala 0–100). */
+/** Diferença em pontos percentuais entre final e inicial (mesma escala 0-100). */
 export function knowledgeGain(initial: number | null | undefined, final: number | null | undefined): number | null {
   if (initial === null || initial === undefined || final === null || final === undefined) return null;
   return Math.round((final - initial) * 10) / 10;
@@ -57,7 +57,7 @@ export function competencyMastery(evidence: { score: number; weight: number }[])
   return w > 0 ? Math.round((evidence.reduce((s, e) => s + e.score * e.weight, 0) / w) * 10) / 10 : null;
 }
 
-/** Converte uma média Likert (1–5) para 0–100. */
+/** Converte uma média Likert (1-5) para 0-100. */
 export const likertTo100 = (avg: number | null) => (avg === null ? null : Math.round(((avg - 1) / 4) * 1000) / 10);
 
 export const IDLE_GAP_SECONDS = 5 * 60;
@@ -76,7 +76,7 @@ export function activeSecondsFromHeartbeats(timestamps: Date[], maxGapSeconds = 
 }
 
 /**
- * Índice de engajamento (0–100) com pesos transparentes:
+ * Índice de engajamento (0-100) com pesos transparentes:
  * dias ativos 30%, aulas concluídas 25%, atividades submetidas 20%, interações com o tutor 15%, retornos 10%.
  */
 export function engagementIndex(m: { activeDays: number; lessonsCompleted: number; totalLessons: number; submissions: number; tutorInteractions: number; returns: number }) {

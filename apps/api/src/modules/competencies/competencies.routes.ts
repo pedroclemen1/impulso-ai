@@ -51,7 +51,7 @@ export const competenciesRoutes: FastifyPluginAsyncZod = async (app) => {
       where: { id: req.params.competencyId },
       include: { _count: { select: { lessons: true, courseVersions: true } } },
     });
-    if (used && (used._count.lessons || used._count.courseVersions)) throw conflict('Competência em uso por cursos; não pode ser excluída.');
+    if (used && (used._count.lessons || used._count.courseVersions)) throw conflict('Competência em uso por cursos, não pode ser excluída.');
     await prisma.competency.delete({ where: { id: req.params.competencyId } });
     await audit(req, 'competency.delete', 'Competency', req.params.competencyId);
     return ok({ success: true });

@@ -19,15 +19,15 @@ export const recruitmentModule3: SeedModule = {
 
 O levantamento de perfil (*intake*) com o gestor costuma gerar anotações soltas. A IA ajuda a transformar esse material em:
 
-1. uma **descrição de vaga** clara e atrativa;
-2. uma **lista de competências** priorizadas;
+1. uma **descrição de vaga** clara e atrativa
+2. uma **lista de competências** priorizadas
 3. um **roteiro de entrevista** coerente com essas competências.
 
 Fazer essas três peças a partir da mesma base garante **coerência**: o que é anunciado é o que será avaliado.
 
 ## Boas práticas para descrições de vagas
 
-- Separe **requisitos obrigatórios** de **desejáveis** — listas longas de exigências afastam bons candidatos, especialmente de grupos sub-representados.
+- Separe **requisitos obrigatórios** de **desejáveis**, listas longas de exigências afastam bons candidatos, especialmente de grupos sub-representados.
 - Descreva o **dia a dia** do cargo, não apenas qualificações.
 - Use **linguagem inclusiva** e evite termos como "jovem", "boa aparência" ou "disponibilidade total".
 - Seja transparente sobre modelo de trabalho e etapas do processo.
@@ -53,20 +53,20 @@ Perguntas sobre idade, estado civil, filhos ou planos de gravidez, religião, or
 
 Para cada vaga, você pode montar com a IA um pequeno kit:
 
-1. **Anúncio** — o que o candidato vai ler.
-2. **Competências** — o que realmente importa para o cargo.
-3. **Roteiro de entrevista** — perguntas iguais para todos, ligadas às competências.
+1. **Anúncio**, o que o candidato vai ler.
+2. **Competências**, o que realmente importa para o cargo.
+3. **Roteiro de entrevista**, perguntas iguais para todos, ligadas às competências.
 
 A IA escreve rápido os rascunhos. Você confere com o gestor se está tudo certo e se nada de inadequado entrou no texto.
 
 **Dica:** guarde o prompt que funcionou bem. Na próxima vaga, basta trocar as informações.`,
       advancedDeepDive: `### Aprofundamento: âncoras comportamentais
 
-Escalas de avaliação com **âncoras comportamentais** (BARS — *Behaviorally Anchored Rating Scales*) descrevem, para cada nota, um comportamento observável. Exemplo para "resolução de problemas":
+Escalas de avaliação com **âncoras comportamentais** (BARS, *Behaviorally Anchored Rating Scales*) descrevem, para cada nota, um comportamento observável. Exemplo para "resolução de problemas":
 
-- **1** — descreve o problema, mas não apresenta ação própria;
-- **3** — apresenta ação estruturada, com resultado parcial;
-- **5** — apresenta diagnóstico, alternativas, ação e aprendizado mensurável.
+- **1**, descreve o problema, mas não apresenta ação própria
+- **3**, apresenta ação estruturada, com resultado parcial
+- **5**, apresenta diagnóstico, alternativas, ação e aprendizado mensurável.
 
 A IA pode gerar uma primeira versão dessas âncoras, mas elas precisam ser **calibradas** com entrevistadores experientes e revisadas para evitar critérios subjetivos como "postura" ou "presença" sem definição clara. Considere também a consistência entre entrevistadores: treinar o time no uso do roteiro é tão importante quanto o roteiro em si.`,
       contextContent: `### Exemplo: do briefing ao roteiro
@@ -93,34 +93,34 @@ Excel, manter a calma com atrasos de caminhão.
 
 **Competências que a IA tende a sugerir:** gestão de equipe, organização de estoque, uso de planilhas, resolução de problemas sob pressão, comunicação.
 
-**Revisão do recrutador:** confirmar com o gestor o nível de Excel exigido e se "turno noturno" tem horário definido — informação que a IA não tinha e não deve inventar.`,
+**Revisão do recrutador:** confirmar com o gestor o nível de Excel exigido e se "turno noturno" tem horário definido, informação que a IA não tinha e não deve inventar.`,
       reflectionPrompt:
         'Nos processos que você conduz, as perguntas de entrevista estão ligadas às competências anunciadas na vaga? Como a IA poderia ajudar a fortalecer essa coerência?',
       keyTakeaways: [
         'Descrição de vaga, competências e roteiro devem nascer da mesma base.',
         'Entrevistas estruturadas tendem a ser mais justas e consistentes.',
-        'A IA rascunha perguntas e critérios; o gestor e o recrutador validam.',
+        'A IA rascunha perguntas e critérios, o gestor e o recrutador validam.',
         'Proíba explicitamente perguntas discriminatórias no prompt.',
       ],
       competencies: [{ key: 'ai_recruitment', weight: 2 }, { key: 'prompt_engineering', weight: 1 }],
     },
     {
       title: 'Organização de informações e comunicação com candidatos',
-      summary: 'Resumos, quadros comparativos e mensagens a candidatos — com privacidade e empatia.',
+      summary: 'Resumos, quadros comparativos e mensagens a candidatos, com privacidade e empatia.',
       estimatedMinutes: 20,
       learnContent: `## Organizando informações profissionais
 
 Recrutadores lidam com grande volume de informação: anotações de entrevistas, requisitos, feedback de gestores, status de vagas. A IA pode ajudar a **estruturar** esse material, por exemplo:
 
-- resumir anotações de entrevista em tópicos por competência;
-- consolidar o feedback de vários entrevistadores;
+- resumir anotações de entrevista em tópicos por competência
+- consolidar o feedback de vários entrevistadores
 - transformar o status de várias vagas em um relatório semanal.
 
 ### Cuidados indispensáveis
 
 1. **Anonimize antes de enviar**: substitua nomes por códigos (Candidato A, B, C) e remova CPF, endereço, telefone, data de nascimento, fotos e qualquer dado sensível.
 2. **Use ferramentas aprovadas pela empresa**: ferramentas públicas podem armazenar ou usar os dados enviados conforme seus termos de uso.
-3. **Resumo não é avaliação**: o resumo organiza evidências; a avaliação continua sendo feita por pessoas com base em critérios definidos.
+3. **Resumo não é avaliação**: o resumo organiza evidências, a avaliação continua sendo feita por pessoas com base em critérios definidos.
 4. **Confira com o original**: resumos podem omitir pontos importantes ou distorcer falas.
 
 ## Comunicação com candidatos
@@ -149,7 +149,7 @@ Antes de pedir à IA para resumir anotações, "tire as etiquetas" que identific
 - **Telefone, e-mail, CPF, endereço** → remova
 - **Idade, estado civil, filhos, saúde** → remova (e reflita se isso deveria estar nas anotações)
 
-O que sobra são as **evidências profissionais**: experiências, exemplos dados na entrevista, competências observadas. É isso que importa para o resumo — e é isso que pode ser processado com mais segurança.`,
+O que sobra são as **evidências profissionais**: experiências, exemplos dados na entrevista, competências observadas. É isso que importa para o resumo, e é isso que pode ser processado com mais segurança.`,
       advancedDeepDive: `### Aprofundamento: minimização e retenção
 
 Dois princípios da LGPD são centrais aqui:
@@ -215,26 +215,26 @@ Critérios claros tornam o processo mais justo, transparente e defensável. A IA
 
 ### Matriz de avaliação
 
-Uma matriz relaciona **competências**, **peso** de cada uma e **escala** com descritores. A IA pode rascunhar a matriz, mas **pesos e critérios são decisões do negócio** — devem ser definidos com o gestor antes das entrevistas, e não ajustados depois para favorecer alguém.
+Uma matriz relaciona **competências**, **peso** de cada uma e **escala** com descritores. A IA pode rascunhar a matriz, mas **pesos e critérios são decisões do negócio**, devem ser definidos com o gestor antes das entrevistas, e não ajustados depois para favorecer alguém.
 
 ## Otimizando tarefas administrativas
 
 Boa parte do tempo do recrutador vai para tarefas repetitivas. Exemplos de apoio da IA:
 
-- gerar a **agenda semanal** de entrevistas a partir de uma lista de disponibilidade (sem dados pessoais desnecessários);
-- criar **checklists** de abertura de vaga;
-- padronizar o **relatório de status** das vagas;
+- gerar a **agenda semanal** de entrevistas a partir de uma lista de disponibilidade (sem dados pessoais desnecessários)
+- criar **checklists** de abertura de vaga
+- padronizar o **relatório de status** das vagas
 - redigir **atas** de alinhamento com gestores.
 
 ## Desenhando um fluxo de trabalho assistido por IA
 
 Um fluxo bem desenhado define, para cada etapa:
 
-1. **Entrada** — que informação é usada.
-2. **Papel da IA** — o que ela produz.
-3. **Ponto de controle humano** — quem revisa e aprova.
-4. **Saída** — o que segue para a próxima etapa.
-5. **Riscos e cuidados** — privacidade, vieses, erros.
+1. **Entrada**, que informação é usada.
+2. **Papel da IA**, o que ela produz.
+3. **Ponto de controle humano**, quem revisa e aprova.
+4. **Saída**, o que segue para a próxima etapa.
+5. **Riscos e cuidados**, privacidade, vieses, erros.
 
 ### Exemplo resumido
 
@@ -242,21 +242,21 @@ Um fluxo bem desenhado define, para cada etapa:
 |---|---|---|
 | Intake | Organiza anotações em perfil da vaga | Gestor valida |
 | Anúncio | Rascunha descrição | Recrutador revisa linguagem e requisitos |
-| Triagem | **Não decide**; pode resumir requisitos atendidos a partir de dados anonimizados | Recrutador avalia com critérios definidos |
+| Triagem | **Não decide**, pode resumir requisitos atendidos a partir de dados anonimizados | Recrutador avalia com critérios definidos |
 | Entrevista | Sugere roteiro e escala | Entrevistadores conduzem e avaliam |
-| Decisão | — | Gestor e RH decidem |
+| Decisão |, | Gestor e RH decidem |
 | Retorno | Rascunha mensagens | Recrutador revisa e envia |
 
 ## Medindo o resultado
 
-Para saber se a IA está ajudando, acompanhe indicadores como tempo de abertura de vaga, tempo de resposta a candidatos e qualidade percebida pelos gestores — e monitore riscos, como reclamações de candidatos ou sinais de viés.`,
+Para saber se a IA está ajudando, acompanhe indicadores como tempo de abertura de vaga, tempo de resposta a candidatos e qualidade percebida pelos gestores, e monitore riscos, como reclamações de candidatos ou sinais de viés.`,
       beginnerSupport: `### Um fluxo é como uma linha de montagem com inspeções
 
 Em uma fábrica, cada estação faz uma parte do trabalho, e há pontos de inspeção para garantir a qualidade.
 
 No recrutamento com IA:
-- a **IA** é uma estação rápida que produz rascunhos;
-- o **recrutador** e o **gestor** são os inspetores que aprovam ou corrigem;
+- a **IA** é uma estação rápida que produz rascunhos
+- o **recrutador** e o **gestor** são os inspetores que aprovam ou corrigem
 - a **decisão final** sobre pessoas fica sempre com os humanos.
 
 Ao desenhar seu fluxo, pergunte em cada etapa: **"Quem confere isso antes de seguir?"**`,
@@ -277,8 +277,8 @@ Esses elementos transformam o uso pontual de IA em uma prática **auditável e s
 
 ~~~
 Transforme a tabela abaixo em um relatório executivo semanal com:
-(1) resumo geral em 3 linhas; (2) vagas em risco de atraso e
-motivo informado; (3) próximos passos por vaga. Use apenas os
+(1) resumo geral em 3 linhas, (2) vagas em risco de atraso e
+motivo informado, (3) próximos passos por vaga. Use apenas os
 dados fornecidos. Não inclua nomes de candidatos.
 
 ### STATUS DAS VAGAS ###
@@ -287,7 +287,7 @@ Assistente Administrativo | aberta há 8 dias | triagem | sem bloqueio
 Coordenador de Qualidade | aberta há 45 dias | 0 finalistas | perfil revisado
 ~~~
 
-**Por que funciona:** o recrutador fornece os dados, define a estrutura e proíbe informações extras. A IA economiza tempo de redação; o recrutador confere se o texto reflete a realidade antes de enviar à diretoria.
+**Por que funciona:** o recrutador fornece os dados, define a estrutura e proíbe informações extras. A IA economiza tempo de redação, o recrutador confere se o texto reflete a realidade antes de enviar à diretoria.
 
 ### Exemplo: critérios a partir de competências
 
@@ -316,12 +316,12 @@ a aparência, sotaque ou características pessoais.
         instructions: `Construa um **fluxo de trabalho assistido por IA** para conduzir o processo seletivo da vaga descrita no cenário.
 
 Seu fluxo deve ter **pelo menos 4 etapas**. Para cada uma, indique:
-1. o que a IA faz (e um exemplo de prompt resumido);
-2. qual é o **ponto de controle humano** (quem revisa ou decide);
+1. o que a IA faz (e um exemplo de prompt resumido)
+2. qual é o **ponto de controle humano** (quem revisa ou decide)
 3. um **risco ou cuidado** (privacidade, vieses, erros).
 
 Termine indicando **qual etapa a IA não deve executar** e por quê.`,
-        scenario: `**Vaga fictícia: Analista de Dados Pleno — Veridia Logística**
+        scenario: `**Vaga fictícia: Analista de Dados Pleno, Veridia Logística**
 
 - **Empresa:** Veridia Logística (fictícia), transportadora regional com 1.200 colaboradores e sede em Campinas (SP).
 - **Área:** Inteligência Operacional, time de 5 pessoas que apoia o planejamento de rotas e a redução de custos de frete.
@@ -329,7 +329,7 @@ Termine indicando **qual etapa a IA não deve executar** e por quê.`,
 - **Requisitos levantados pelo gestor:** SQL intermediário, Power BI ou ferramenta similar, Python desejável, boa comunicação com áreas não técnicas, experiência com dados operacionais (desejável).
 - **Modelo:** híbrido (3 dias presenciais).
 - **Prazo:** o gestor quer a pessoa contratada em até 45 dias.
-- **Contexto do RH:** o time de recrutamento tem 2 pessoas e outras 10 vagas abertas; a empresa possui uma ferramenta corporativa de IA aprovada pelo jurídico, configurada para não usar os dados para treinamento.
+- **Contexto do RH:** o time de recrutamento tem 2 pessoas e outras 10 vagas abertas, a empresa possui uma ferramenta corporativa de IA aprovada pelo jurídico, configurada para não usar os dados para treinamento.
 - **Volume esperado:** cerca de 250 candidaturas.
 
 *Todos os dados são fictícios. Em situações reais, anonimize as informações dos candidatos antes de qualquer uso de IA.*`,
@@ -351,28 +351,28 @@ Termine indicando **qual etapa a IA não deve executar** e por quê.`,
         hints: [
           'Comece pelo fim: qual decisão precisa ser tomada e por quem? Depois organize as etapas que levam até ela.',
           'Bons usos de IA aqui: organizar o perfil da vaga, rascunhar o anúncio, sugerir roteiro de entrevista estruturada e rascunhar retornos. A triagem exige cuidado redobrado.',
-          'Para cada etapa, use o padrão "IA faz X → pessoa Y revisa → cuidado Z". Na triagem, a IA pode, no máximo, organizar evidências a partir de dados anonimizados e critérios definidos previamente; a decisão é do recrutador.',
+          'Para cada etapa, use o padrão "IA faz X → pessoa Y revisa → cuidado Z". Na triagem, a IA pode, no máximo, organizar evidências a partir de dados anonimizados e critérios definidos previamente, a decisão é do recrutador.',
         ],
         modelAnswer: `**Fluxo de referência**
 
 | Etapa | O que a IA faz | Controle humano | Risco / cuidado |
 |---|---|---|---|
 | 1. Perfil da vaga | Organiza as anotações do gestor em competências e critérios observáveis ("Organize estas anotações em até 5 competências com critérios observáveis") | Gestor valida competências e pesos **antes** da abertura | Requisitos excessivos ou irrelevantes |
-| 2. Anúncio | Rascunha a descrição (prompt com contexto da Veridia, senioridade, stack, modelo híbrido, linguagem inclusiva, sem inventar benefícios) | Recrutador revisa linguagem e fidelidade; gestor aprova | Benefícios inventados, linguagem excludente |
-| 3. Triagem | Resume, a partir de candidaturas **anonimizadas**, evidências relacionadas aos critérios definidos (ex.: experiência com SQL) | Recrutador analisa cada candidatura e decide quem avança | Viés, exclusão indevida, dados pessoais; a IA **não** ranqueia nem reprova |
-| 4. Entrevistas | Sugere roteiro estruturado e escala com âncoras comportamentais | Recrutador e gestor calibram e conduzem; cada entrevistador avalia individualmente | Perguntas inadequadas sobre vida pessoal |
-| 5. Decisão | — | Gestor e RH decidem com base na matriz | Não delegar à IA |
+| 2. Anúncio | Rascunha a descrição (prompt com contexto da Veridia, senioridade, stack, modelo híbrido, linguagem inclusiva, sem inventar benefícios) | Recrutador revisa linguagem e fidelidade, gestor aprova | Benefícios inventados, linguagem excludente |
+| 3. Triagem | Resume, a partir de candidaturas **anonimizadas**, evidências relacionadas aos critérios definidos (ex.: experiência com SQL) | Recrutador analisa cada candidatura e decide quem avança | Viés, exclusão indevida, dados pessoais, a IA **não** ranqueia nem reprova |
+| 4. Entrevistas | Sugere roteiro estruturado e escala com âncoras comportamentais | Recrutador e gestor calibram e conduzem, cada entrevistador avalia individualmente | Perguntas inadequadas sobre vida pessoal |
+| 5. Decisão |, | Gestor e RH decidem com base na matriz | Não delegar à IA |
 | 6. Retorno | Rascunha modelos de mensagem com campos variáveis | Recrutador revisa e personaliza fora da ferramenta | Motivos genéricos ou inventados |
 
 **Etapa que a IA não deve executar:** a decisão sobre aprovação ou reprovação (triagem final e escolha do finalista). Ela envolve julgamento sobre pessoas, responsabilidade legal e risco de discriminação.
 
-**Indicadores (desafio):** tempo médio por etapa e satisfação do gestor com os finalistas; para vieses, comparar de forma agregada as taxas de avanço entre etapas e revisar critérios se houver disparidades.
+**Indicadores (desafio):** tempo médio por etapa e satisfação do gestor com os finalistas, para vieses, comparar de forma agregada as taxas de avanço entre etapas e revisar critérios se houver disparidades.
 
 *Por que é uma boa resposta:* cada etapa tem papel da IA, responsável humano e risco explícito, e a decisão permanece humana.`,
         maxAttempts: 4,
         passingScore: 70,
         rubric: {
-          title: 'Rubrica — Fluxo de trabalho assistido por IA',
+          title: 'Rubrica, Fluxo de trabalho assistido por IA',
           description: 'Avalia a qualidade do desenho do fluxo e a preservação da supervisão humana.',
           criteria: [
             {
@@ -442,7 +442,7 @@ Termine indicando **qual etapa a IA não deve executar** e por quê.`,
   ],
   quiz: {
     kind: 'MODULE_QUIZ',
-    title: 'Avaliação do módulo 3 — IA aplicada ao recrutamento',
+    title: 'Avaliação do módulo 3, IA aplicada ao recrutamento',
     description: 'Verifique sua capacidade de aplicar IA em atividades de recrutamento com responsabilidade.',
     passingScore: 60,
     maxAttempts: 3,
@@ -479,7 +479,7 @@ Termine indicando **qual etapa a IA não deve executar** e por quê.`,
         type: 'TRUE_FALSE',
         prompt: 'Em um fluxo bem desenhado, a IA pode reprovar automaticamente candidatos na triagem, desde que o prompt seja bom.',
         competencyKey: 'workflow_design',
-        explanation: 'Decisões sobre candidatos devem permanecer com pessoas; a IA pode, no máximo, organizar evidências.',
+        explanation: 'Decisões sobre candidatos devem permanecer com pessoas, a IA pode, no máximo, organizar evidências.',
         options: [
           { label: 'Verdadeiro', isCorrect: false },
           { label: 'Falso', isCorrect: true },

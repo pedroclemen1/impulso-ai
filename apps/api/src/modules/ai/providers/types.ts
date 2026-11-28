@@ -30,7 +30,7 @@ export interface StructuredGenerationRequest<T> extends GenerationOptions {
   system: string;
   prompt: string;
   schema: ZodType<T, ZodTypeDef, unknown>;
-  /** Entrada estruturada da operação — usada por provedores determinísticos (demo). */
+  /** Entrada estruturada da operação, usada por provedores determinísticos (demo). */
   input: unknown;
 }
 

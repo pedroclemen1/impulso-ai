@@ -32,7 +32,7 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
       const date = new Date().toISOString().slice(0, 10);
       return reply
         .header('content-type', 'text/csv; charset=utf-8')
-        .header('content-disposition', `attachment; filename="${r.file}-${date}.csv"`)
+        .header('content-disposition', `attachment, filename="${r.file}-${date}.csv"`)
         .send(`\uFEFF${toCsv(rows as Record<string, unknown>[])}`);
     },
   );

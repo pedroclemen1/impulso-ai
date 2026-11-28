@@ -51,7 +51,7 @@ function CompetencyDialog({ value, open, onOpenChange }: { value: Competency | n
         <DialogHeader>
           <DialogTitle>{value ? 'Editar competência' : 'Nova competência'}</DialogTitle>
         </DialogHeader>
-        <form onSubmit={submit} className="space-y-3">
+        <form noValidate onSubmit={submit} className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Nome" error={e.name?.message}>
               <Input {...form.register('name')} />
@@ -96,7 +96,7 @@ export default function CompetenciesPage() {
     <div>
       <PageHeader
         title="Competências"
-        description="Catálogo de competências e domínio médio dos participantes (média ponderada das evidências de atividades e avaliações)."
+        description="Catálogo de competências e domínio médio dos participantes."
         actions={
           <Button onClick={() => setDialog({ open: true, value: null })}>
             <Plus /> Nova competência

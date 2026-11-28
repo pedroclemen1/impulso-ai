@@ -21,7 +21,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Visão geral" description="Indicadores de aprendizagem calculados a partir dos registros reais da plataforma. Passe o cursor sobre o ícone ⓘ para ver a definição de cada indicador." />
+      <PageHeader title="Visão geral" description="Indicadores calculados a partir dos registros da plataforma." />
       <FiltersBar value={filters} onChange={setFilters} />
       <QueryState query={overview}>
         {(d) => {
@@ -36,7 +36,6 @@ export default function AdminDashboardPage() {
                 final={k.averageFinal}
                 gain={k.knowledgeGain}
                 normalized={k.normalizedGain}
-                note={`Evolução e ganho normalizado calculados com ${k.comparableParticipants} participante(s) que possuem diagnóstico e avaliação final em escalas comparáveis.`}
               />
 
               <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -48,15 +47,15 @@ export default function AdminDashboardPage() {
                 <StatCard label="Taxa de ativação" value={formatPct(k.activationRate, 1)} icon={GraduationCap} definition={def('activationRate')} />
                 <StatCard label="Taxa de participação" value={formatPct(k.participationRate, 1)} icon={Activity} definition="Participantes alocados com atividade no período ÷ participantes alocados." />
                 <StatCard label="Taxa de aprovação" value={formatPct(k.approvalRate, 1)} icon={BookCheck} tone="success" definition={def('approvalRate')} />
-                <StatCard label="Média do diagnóstico inicial" value={formatPct(k.averageDiagnostic, 1)} icon={Target} definition="Média da parte objetiva do diagnóstico (0–100)." />
-                <StatCard label="Média da avaliação final" value={formatPct(k.averageFinal, 1)} icon={Target} tone="success" definition="Média da melhor tentativa objetiva na avaliação final (0–100)." />
+                <StatCard label="Média do diagnóstico inicial" value={formatPct(k.averageDiagnostic, 1)} icon={Target} definition="Média da parte objetiva do diagnóstico (0-100)." />
+                <StatCard label="Média da avaliação final" value={formatPct(k.averageFinal, 1)} icon={Target} tone="success" definition="Média da melhor tentativa objetiva na avaliação final (0-100)." />
                 <StatCard label="Evolução de conhecimento" value={formatPp(k.knowledgeGain)} icon={TrendingUp} tone="success" definition={def('knowledgeGain')} hint={`Ganho normalizado: ${formatPct(k.normalizedGain, 1)}`} />
                 <StatCard
                   label="Evolução após feedback"
                   value={formatPp(k.feedbackImprovement)}
                   icon={Repeat}
                   definition={def('feedbackImprovement')}
-                  hint={`${k.feedbackImprovementSample} atividade(s) com revisão · não indica causalidade`}
+                  hint={`${k.feedbackImprovementSample} atividade(s) com revisão`}
                 />
                 <StatCard label="Tempo médio de aprendizagem" value={formatMinutes(k.averageLearningMinutes)} icon={Clock} definition={def('learningTime')} hint={`${k.totalLearningHours} h no total`} />
                 <StatCard label="Atividades realizadas" value={k.totalActivities} icon={Sparkles} hint={`${k.lessonsCompleted} aula(s) concluída(s)`} />
@@ -96,9 +95,6 @@ export default function AdminDashboardPage() {
                 <CompetencyChart data={d.charts.competencyPerformance} />
                 <DifficultiesCard data={d.charts.topDifficulties} />
               </div>
-              <p className="text-xs text-muted-foreground">
-                Dados objetivos (avaliações e atividades) e autodeclarados (satisfação e aplicabilidade) são apresentados separadamente. A evolução após feedback descreve o progresso observado durante o ciclo de feedback socrático, sem comprovar causalidade.
-              </p>
             </div>
           );
         }}

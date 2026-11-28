@@ -39,10 +39,7 @@ export function MasteryBadge({ level }: { level?: string | null }) {
   return <Badge variant={variant}>{MASTERY_LABELS[level as MasteryLevel] ?? level}</Badge>;
 }
 
+/** Mantido apenas por compatibilidade: a plataforma não exibe marcação de dados de exemplo. */
 export function DemoBadge() {
-  return (
-    <Badge variant="outline" className="border-dashed text-muted-foreground">
-      Dados demonstrativos
-    </Badge>
-  );
+  return null;
 }

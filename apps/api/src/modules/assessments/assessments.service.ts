@@ -140,7 +140,7 @@ async function buildLearningProfile(courseVersionId: string, level: KnowledgeLev
   const presentation = lessonPresentation(level);
   const recommendations = [
     presentation.explanation,
-    ...gaps.map((g) => `Dedique atenção extra a "${g.name}" — use as pistas do tutor e revise suas respostas após o feedback.`),
+    ...gaps.map((g) => `Dedique atenção extra a "${g.name}", use as pistas do tutor e revise suas respostas após o feedback.`),
     level <= 2 ? 'Avance no seu ritmo: cada aula tem passos guiados e o tutor está disponível para dúvidas.' : 'Aproveite os desafios avançados para aplicar a IA em fluxos de trabalho completos.',
   ];
   return {
@@ -240,8 +240,13 @@ export async function submitAttempt(actor: Actor, assessmentId: string, input: A
           lastActivityAt: new Date(),
         },
       });
+      // Objetivos de aprendizagem (seleção múltipla): guardamos os rótulos escolhidos no perfil.
+      const goalsQuestion = assessment.questions.find((x) => x.dimension === 'GOALS');
+      const goalIds = goalsQuestion ? input.answers.find((a) => a.questionId === goalsQuestion.id)?.selectedOptionIds ?? [] : [];
+      const goals = goalsQuestion?.options.filter((o) => goalIds.includes(o.id)).map((o) => o.label) ?? [];
       const profileData = {
         knowledgeLevel: classification.level,
+        ...(goals.length ? { learningGoals: goals.join('. ') } : {}),
         ...(openByDim('ACTIVITIES') ? { professionalContext: openByDim('ACTIVITIES') } : {}),
         ...(openByDim('CHALLENGES') ? { challenges: openByDim('CHALLENGES') } : {}),
       };

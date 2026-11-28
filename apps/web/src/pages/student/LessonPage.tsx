@@ -111,7 +111,6 @@ function ContextStage({ data, courseId }: { data: LessonView; courseId: string }
     mutationFn: (regenerate: boolean) => api.post<{ content: string; fallback: boolean }>(`/learning/courses/${courseId}/lessons/${data.lesson.id}/personalized-example`, { regenerate }),
     onSuccess: (r) => {
       qc.setQueryData<LessonView>(studentKeys.lesson(courseId, data.lesson.id), (old) => (old ? { ...old, progress: { ...old.progress, personalizedExample: r.content } } : old));
-      if (r.fallback) toast.info('Exemplo gerado pelo tutor demonstrativo (provedor de IA indisponível).');
     },
     onError: (e) => toast.error(errorMessage(e)),
   });
@@ -130,7 +129,7 @@ function ContextStage({ data, courseId }: { data: LessonView; courseId: string }
             <p className="flex items-center gap-2 font-semibold">
               <Wand2 className="h-4 w-4 text-primary" /> Exemplo para o meu contexto
             </p>
-            <p className="text-sm text-muted-foreground">O tutor cria um exemplo considerando seu cargo e seu nível — sempre com dados fictícios.</p>
+            <p className="text-sm text-muted-foreground">O tutor cria um exemplo a partir do seu cargo e do seu nível.</p>
           </div>
           <Button variant={ex ? 'outline' : 'default'} onClick={() => example.mutate(!!ex)} loading={example.isPending}>
             {ex ? (
@@ -170,7 +169,7 @@ function ActivityBrief({ data }: { data: LessonView }) {
       <Markdown>{a.instructions}</Markdown>
       {a.scenario && (
         <div className="rounded-xl border bg-muted/30 p-4">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Cenário (fictício)</p>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Cenário</p>
           <Markdown className="text-sm">{a.scenario}</Markdown>
         </div>
       )}
@@ -237,7 +236,7 @@ function LgpdBanner() {
   return (
     <div className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
       <ShieldAlert className="h-4 w-4 shrink-0" />
-      Use apenas dados fictícios ou anonimizados. Não insira nomes reais, CPF, e-mails, telefones ou currículos de candidatos — dados pessoais detectados serão removidos.
+      Não insira dados reais de candidatos, como nome, CPF, e-mail ou telefone.
     </div>
   );
 }
@@ -448,7 +447,7 @@ function ConsolidationView({ c, takeaways }: { c: Consolidation; takeaways: stri
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-muted-foreground">—</p>
+                <p className="text-sm text-muted-foreground">-</p>
               )}
             </CardContent>
           </Card>

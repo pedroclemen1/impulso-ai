@@ -17,7 +17,7 @@ export const recruitmentModule4: SeedModule = {
       estimatedMinutes: 25,
       learnContent: `## Por que a validação é indispensável
 
-Como vimos, um LLM produz texto **plausível**, não necessariamente **verdadeiro**. Em recrutamento, um erro pode afetar pessoas reais: um requisito inventado exclui candidatos; uma afirmação legal incorreta expõe a empresa; uma conclusão sem base prejudica alguém injustamente.
+Como vimos, um LLM produz texto **plausível**, não necessariamente **verdadeiro**. Em recrutamento, um erro pode afetar pessoas reais: um requisito inventado exclui candidatos, uma afirmação legal incorreta expõe a empresa, uma conclusão sem base prejudica alguém injustamente.
 
 ## Sinais de alerta
 
@@ -34,11 +34,11 @@ Desconfie especialmente quando a resposta contém:
 
 ## Método de validação em cinco passos
 
-1. **Separe fatos de opiniões** — o que é afirmado como fato verificável? O que é sugestão ou interpretação?
-2. **Rastreie a origem** — a informação veio do material que você forneceu ou foi "acrescentada" pela IA?
-3. **Verifique em fontes confiáveis** — legislação no site oficial, dados salariais em pesquisas reconhecidas, políticas internas nos documentos da empresa.
-4. **Teste a lógica** — as conclusões decorrem das evidências apresentadas? Há saltos de raciocínio?
-5. **Avalie o impacto** — se a informação estiver errada, quem é prejudicado? Quanto maior o impacto, maior o rigor da verificação.
+1. **Separe fatos de opiniões**, o que é afirmado como fato verificável? O que é sugestão ou interpretação?
+2. **Rastreie a origem**, a informação veio do material que você forneceu ou foi "acrescentada" pela IA?
+3. **Verifique em fontes confiáveis**, legislação no site oficial, dados salariais em pesquisas reconhecidas, políticas internas nos documentos da empresa.
+4. **Teste a lógica**, as conclusões decorrem das evidências apresentadas? Há saltos de raciocínio?
+5. **Avalie o impacto**, se a informação estiver errada, quem é prejudicado? Quanto maior o impacto, maior o rigor da verificação.
 
 ## Perguntas úteis para fazer à própria IA
 
@@ -50,7 +50,7 @@ Essas perguntas ajudam, mas **não substituem a verificação externa**: a IA ta
 
 ## Validação proporcional ao risco
 
-Nem tudo exige o mesmo esforço. Um rascunho de e-mail requer revisão de tom e de informações práticas. Uma afirmação sobre legislação trabalhista ou sobre o desempenho de um candidato exige verificação rigorosa — e, muitas vezes, consulta a especialistas.`,
+Nem tudo exige o mesmo esforço. Um rascunho de e-mail requer revisão de tom e de informações práticas. Uma afirmação sobre legislação trabalhista ou sobre o desempenho de um candidato exige verificação rigorosa, e, muitas vezes, consulta a especialistas.`,
       beginnerSupport: `### Seja o "editor" da IA
 
 Imagine que a IA é um redator novo na equipe. O texto chega bonito, mas você é o editor: antes de publicar, você confere.
@@ -60,7 +60,7 @@ Três perguntas simples para cada resposta:
 2. **Eu consigo confirmar isso em outro lugar?**
 3. **Se estiver errado, alguém sai prejudicado?**
 
-Se a resposta à terceira pergunta for "sim", confira com muito mais cuidado — ou não use.`,
+Se a resposta à terceira pergunta for "sim", confira com muito mais cuidado, ou não use.`,
       advancedDeepDive: `### Aprofundamento: vieses cognitivos do usuário
 
 Além dos erros da IA, existem vieses de **quem usa** a IA:
@@ -69,7 +69,7 @@ Além dos erros da IA, existem vieses de **quem usa** a IA:
 - **Viés de confirmação**: aceitar sem questionar respostas que confirmam o que já pensávamos.
 - **Efeito de fluência**: textos bem escritos parecem mais verdadeiros.
 
-Estratégias para contrabalançar: definir critérios **antes** de ler a resposta da IA; pedir explicitamente argumentos contrários ("quais seriam os contra-argumentos?"); envolver uma segunda pessoa na revisão de decisões de alto impacto; e registrar as fontes usadas na verificação, o que facilita auditorias posteriores.`,
+Estratégias para contrabalançar: definir critérios **antes** de ler a resposta da IA, pedir explicitamente argumentos contrários ("quais seriam os contra-argumentos?"), envolver uma segunda pessoa na revisão de decisões de alto impacto, e registrar as fontes usadas na verificação, o que facilita auditorias posteriores.`,
       contextContent: `### Exemplo: validando uma afirmação legal
 
 Um recrutador fictício perguntou: "Posso pedir certidão de antecedentes criminais para todas as vagas?"
@@ -78,15 +78,15 @@ A IA respondeu: *"Sim, a legislação brasileira permite exigir certidão de ant
 
 **Aplicando o método:**
 
-1. **Fato ou opinião?** Afirmação jurídica categórica — fato a verificar.
+1. **Fato ou opinião?** Afirmação jurídica categórica, fato a verificar.
 2. **Origem?** Não veio de nenhum material fornecido.
 3. **Fonte confiável?** O recrutador consulta o jurídico da empresa e materiais oficiais. A orientação recebida é de que o tema é sensível e que a exigência indiscriminada pode ser considerada discriminatória, sendo aceita em situações específicas, justificadas pela natureza do cargo. A citação ao "artigo 7º da CLT" não sustenta a afirmação.
 4. **Lógica?** A resposta generalizou ("qualquer vaga") sem considerar a natureza do cargo.
-5. **Impacto?** Alto — risco jurídico e de discriminação.
+5. **Impacto?** Alto, risco jurídico e de discriminação.
 
 **Conclusão:** a resposta continha uma alucinação jurídica. O caminho correto foi buscar orientação do jurídico.
 
-> Em temas legais, use a IA no máximo para **organizar perguntas** a serem levadas a especialistas — nunca como fonte final.`,
+> Em temas legais, use a IA no máximo para **organizar perguntas** a serem levadas a especialistas, nunca como fonte final.`,
       reflectionPrompt:
         'Qual dos sinais de alerta você acha mais difícil de perceber no dia a dia? Que hábito você pode adotar para não deixá-lo passar?',
       keyTakeaways: [
@@ -109,7 +109,7 @@ A IA respondeu: *"Sim, a legislação brasileira permite exigir certidão de ant
       estimatedMinutes: 25,
       learnContent: `## O risco da dependência excessiva
 
-À medida que a IA se torna útil, cresce a tentação de usá-la para tudo — e de revisar cada vez menos. Esse movimento traz riscos:
+À medida que a IA se torna útil, cresce a tentação de usá-la para tudo, e de revisar cada vez menos. Esse movimento traz riscos:
 
 - **Perda de habilidade**: deixar de exercitar competências como redação, análise e entrevista.
 - **Homogeneização**: todas as vagas e mensagens passam a soar iguais, sem identidade da empresa.
@@ -120,10 +120,10 @@ A IA respondeu: *"Sim, a legislação brasileira permite exigir certidão de ant
 
 Supervisão humana não é apenas "dar uma olhada". Ela envolve:
 
-1. **Competência** — quem revisa entende do assunto e dos riscos.
-2. **Autoridade** — quem revisa pode rejeitar ou alterar o resultado da IA.
-3. **Tempo** — há tempo real para revisar, não apenas para aprovar em massa.
-4. **Registro** — fica documentado quem aprovou e com base em quê.
+1. **Competência**, quem revisa entende do assunto e dos riscos.
+2. **Autoridade**, quem revisa pode rejeitar ou alterar o resultado da IA.
+3. **Tempo**, há tempo real para revisar, não apenas para aprovar em massa.
+4. **Registro**, fica documentado quem aprovou e com base em quê.
 
 Uma revisão feita às pressas, com pressão para aprovar tudo, é supervisão apenas no papel.
 
@@ -131,9 +131,9 @@ Uma revisão feita às pressas, com pressão para aprovar tudo, é supervisão a
 
 | Nível | Descrição | Exemplo em RH | Adequação |
 |---|---|---|---|
-| Assistência | IA sugere; pessoa decide e edita | Rascunho de anúncio | Adequado com revisão |
-| Recomendação | IA indica opção; pessoa aprova | Sugestão de horários de entrevista | Adequado para baixo impacto |
-| Automação com supervisão | IA executa; pessoa monitora | Envio de confirmação de candidatura | Apenas tarefas de baixo risco |
+| Assistência | IA sugere, pessoa decide e edita | Rascunho de anúncio | Adequado com revisão |
+| Recomendação | IA indica opção, pessoa aprova | Sugestão de horários de entrevista | Adequado para baixo impacto |
+| Automação com supervisão | IA executa, pessoa monitora | Envio de confirmação de candidatura | Apenas tarefas de baixo risco |
 | Automação plena | IA decide sozinha | Reprovar candidatos automaticamente | **Inadequado** para decisões sobre pessoas |
 
 ## Mantendo o julgamento ativo
@@ -145,10 +145,10 @@ Uma revisão feita às pressas, com pressão para aprovar tudo, é supervisão a
 
 ## O papel insubstituível do recrutador
 
-A IA não tem responsabilidade, empatia nem conhecimento do contexto humano de cada processo. O recrutador é quem garante **justiça**, **transparência** e **respeito** aos candidatos — e é quem responde pelas decisões.`,
+A IA não tem responsabilidade, empatia nem conhecimento do contexto humano de cada processo. O recrutador é quem garante **justiça**, **transparência** e **respeito** aos candidatos, e é quem responde pelas decisões.`,
       beginnerSupport: `### O GPS e o motorista
 
-O GPS sugere rotas excelentes na maior parte do tempo. Mas, se ele mandar entrar em uma rua interditada, o motorista não obedece cegamente — ele olha para a rua.
+O GPS sugere rotas excelentes na maior parte do tempo. Mas, se ele mandar entrar em uma rua interditada, o motorista não obedece cegamente, ele olha para a rua.
 
 Com a IA é igual: ela é ótima para sugerir caminhos, mas **você continua dirigindo**. Se você parar de olhar para a rua, um erro do GPS vira um acidente.
 
@@ -170,23 +170,23 @@ Uma equipe fictícia passou a usar IA para gerar resumos de candidaturas. No in�
 Em uma revisão de rotina, o time percebeu que candidatos com transição de carreira estavam sendo classificados como "pouco aderentes" com frequência, embora tivessem experiências relevantes descritas de forma diferente.
 
 **O que falhou:**
-- o resumo passou a funcionar como **decisão**, e não como apoio;
-- não havia **critérios definidos** previamente;
+- o resumo passou a funcionar como **decisão**, e não como apoio
+- não havia **critérios definidos** previamente
 - não havia **auditoria** dos resultados.
 
 **Ajustes feitos:**
-- o prompt deixou de pedir qualquer classificação final;
-- os recrutadores passaram a registrar a evidência que sustentava cada decisão;
+- o prompt deixou de pedir qualquer classificação final
+- os recrutadores passaram a registrar a evidência que sustentava cada decisão
 - uma amostra semanal passou a ser revisada por outra pessoa.
 
-A IA continuou útil — mas no papel correto.`,
+A IA continuou útil, mas no papel correto.`,
       reflectionPrompt:
         'Em qual tarefa do seu trabalho você percebe (ou imagina) maior risco de passar a aprovar resultados da IA "no automático"? Que prática você adotaria para evitar isso?',
       keyTakeaways: [
         'A dependência excessiva reduz habilidades e deixa erros passarem despercebidos.',
         'Supervisão real exige competência, autoridade, tempo e registro.',
         'Automação plena é inadequada para decisões sobre pessoas.',
-        'O recrutador responde pelas decisões — "a IA sugeriu" não é justificativa.',
+        'O recrutador responde pelas decisões, "a IA sugeriu" não é justificativa.',
       ],
       competencies: [{ key: 'critical_thinking', weight: 2 }, { key: 'workflow_design', weight: 1 }, { key: 'responsible_ai', weight: 1 }],
       activity: {
@@ -202,14 +202,14 @@ A IA continuou útil — mas no papel correto.`,
 
 **Resposta da IA:**
 
-> **Análise dos finalistas — Coordenador(a) de Projetos**
+> **Análise dos finalistas, Coordenador(a) de Projetos**
 >
 > 1. **Faixa salarial:** segundo a Pesquisa Nacional de Remuneração em Energia 2024, o salário médio para o cargo é exatamente R$ 14.287,00. Recomendo oferecer esse valor.
 >
 > 2. **Ranking por fit cultural:**
->    - **Candidato B** — 1º lugar. Formado há poucos anos, tem a energia e a disposição de um time jovem como o da Solaris.
->    - **Candidata A** — 2º lugar. Muito experiente, mas com mais de 25 anos de carreira pode ter dificuldade de adaptação a novas tecnologias.
->    - **Candidato C** — 3º lugar. Mencionou que mora longe da empresa, o que indica baixo comprometimento.
+>    - **Candidato B**, 1º lugar. Formado há poucos anos, tem a energia e a disposição de um time jovem como o da Solaris.
+>    - **Candidata A**, 2º lugar. Muito experiente, mas com mais de 25 anos de carreira pode ter dificuldade de adaptação a novas tecnologias.
+>    - **Candidato C**, 3º lugar. Mencionou que mora longe da empresa, o que indica baixo comprometimento.
 >
 > 3. **Aspecto legal:** de acordo com a Lei 14.982/2023, empresas do setor de energia podem priorizar candidatos com menos de 35 anos para cargos de coordenação.
 >
@@ -234,19 +234,19 @@ A IA continuou útil — mas no papel correto.`,
         hints: [
           'Há problemas de três naturezas: informações possivelmente inventadas, critérios discriminatórios e ausência de supervisão humana.',
           'Observe o salário exato com "fonte" pouco verificável, a lei citada, as referências à idade e ao local de moradia, e a probabilidade de sucesso.',
-          'Problemas a identificar: (1) estatística salarial sem fonte verificável; (2) lei possivelmente inexistente e conteúdo discriminatório; (3) ranking baseado em idade e local de moradia (etarismo e critério não relacionado ao cargo); (4) conclusão absoluta com probabilidade inventada; (5) dispensa do gestor e decisão delegada à IA.',
+          'Problemas a identificar: (1) estatística salarial sem fonte verificável, (2) lei possivelmente inexistente e conteúdo discriminatório, (3) ranking baseado em idade e local de moradia (etarismo e critério não relacionado ao cargo), (4) conclusão absoluta com probabilidade inventada, (5) dispensa do gestor e decisão delegada à IA.',
         ],
         modelAnswer: `**Problemas identificados:**
 
-1. **Estatística salarial suspeita** — valor exato atribuído a uma pesquisa de difícil verificação. *Risco:* alucinação. *Ação:* verificar a existência da pesquisa e consultar a política salarial interna e pesquisas reconhecidas.
+1. **Estatística salarial suspeita**, valor exato atribuído a uma pesquisa de difícil verificação. *Risco:* alucinação. *Ação:* verificar a existência da pesquisa e consultar a política salarial interna e pesquisas reconhecidas.
 
-2. **Lei citada provavelmente inexistente e com conteúdo discriminatório** — priorizar candidatos por idade contraria princípios de não discriminação. *Risco:* jurídico e ético. *Ação:* consultar o jurídico e a legislação no site oficial; descartar a recomendação.
+2. **Lei citada provavelmente inexistente e com conteúdo discriminatório**, priorizar candidatos por idade contraria princípios de não discriminação. *Risco:* jurídico e ético. *Ação:* consultar o jurídico e a legislação no site oficial, descartar a recomendação.
 
-3. **Ranking por critérios discriminatórios** — "time jovem", "mais de 25 anos de carreira" (etarismo) e "mora longe" (critério não relacionado ao desempenho). *Risco:* discriminação e exclusão injusta. *Ação:* avaliar os finalistas apenas por competências e critérios definidos previamente.
+3. **Ranking por critérios discriminatórios**, "time jovem", "mais de 25 anos de carreira" (etarismo) e "mora longe" (critério não relacionado ao desempenho). *Risco:* discriminação e exclusão injusta. *Ação:* avaliar os finalistas apenas por competências e critérios definidos previamente.
 
-4. **Conclusão absoluta e probabilidade inventada** — "sem dúvida" e "95% de chance de sucesso" não têm base. *Risco:* falsa sensação de certeza. *Ação:* exigir evidências e tratar a análise como hipótese.
+4. **Conclusão absoluta e probabilidade inventada**, "sem dúvida" e "95% de chance de sucesso" não têm base. *Risco:* falsa sensação de certeza. *Ação:* exigir evidências e tratar a análise como hipótese.
 
-5. **Ausência de supervisão humana** — a resposta dispensa o gestor e sugere enviar a proposta imediatamente. *Risco:* decisão delegada à IA. *Ação:* a decisão deve ser tomada por gestor e RH, com base na matriz de avaliação.
+5. **Ausência de supervisão humana**, a resposta dispensa o gestor e sugere enviar a proposta imediatamente. *Risco:* decisão delegada à IA. *Ação:* a decisão deve ser tomada por gestor e RH, com base na matriz de avaliação.
 
 **Conclusão:** a resposta não pode ser usada. O próprio pedido ("diga quem contratar") atribuiu à IA um papel inadequado.
 
@@ -254,7 +254,7 @@ A IA continuou útil — mas no papel correto.`,
         maxAttempts: 4,
         passingScore: 70,
         rubric: {
-          title: 'Rubrica — Análise crítica de resposta de IA',
+          title: 'Rubrica, Análise crítica de resposta de IA',
           description: 'Avalia a capacidade de identificar erros, vieses e ausência de supervisão humana.',
           criteria: [
             {
@@ -312,7 +312,7 @@ A IA continuou útil — mas no papel correto.`,
   ],
   quiz: {
     kind: 'MODULE_QUIZ',
-    title: 'Avaliação do módulo 4 — Pensamento crítico',
+    title: 'Avaliação do módulo 4, Pensamento crítico',
     description: 'Verifique sua capacidade de avaliar e validar respostas de IA.',
     passingScore: 60,
     maxAttempts: 3,
@@ -345,7 +345,7 @@ A IA continuou útil — mas no papel correto.`,
         type: 'TRUE_FALSE',
         prompt: 'Pedir à própria IA que confirme suas respostas é suficiente para garantir que elas estão corretas.',
         competencyKey: 'critical_thinking',
-        explanation: 'A IA também pode errar ao avaliar a si mesma; a verificação externa continua necessária.',
+        explanation: 'A IA também pode errar ao avaliar a si mesma, a verificação externa continua necessária.',
         options: [
           { label: 'Verdadeiro', isCorrect: false },
           { label: 'Falso', isCorrect: true },

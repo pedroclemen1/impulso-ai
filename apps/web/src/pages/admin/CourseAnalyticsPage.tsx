@@ -58,7 +58,7 @@ const Notes = ({ text }: { text: string }) => (
   <Card className="bg-muted/30">
     <CardContent className="p-4 text-sm">
       <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">Planejamento registrado</p>
-      {text ? <p className="whitespace-pre-line">{text}</p> : <p className="text-muted-foreground">Nenhuma nota registrada para esta etapa. Adicione no editor do curso (Metodologia ADDIE).</p>}
+      {text ? <p className="whitespace-pre-line">{text}</p> : <p className="text-muted-foreground">Nenhuma nota registrada.</p>}
     </CardContent>
   </Card>
 );
@@ -78,7 +78,7 @@ export default function CourseAnalyticsPage() {
           <div className="space-y-6">
             <PageHeader
               title={d.course.title}
-              description="Acompanhamento do curso pelas etapas da metodologia ADDIE, com indicadores calculados a partir dos registros reais."
+              description="Indicadores do curso organizados pelas etapas ADDIE."
               breadcrumbs={[{ label: 'Cursos', to: '/admin/courses' }, { label: d.course.title }, { label: 'Analytics' }]}
               actions={
                 <>
@@ -116,7 +116,7 @@ export default function CourseAnalyticsPage() {
                 <Notes text={analysis.notes} />
                 <div className="grid gap-4 sm:grid-cols-3">
                   <StatCard label="Participantes analisados" value={analysis.participants} icon={Users} />
-                  <StatCard label="Média do diagnóstico" value={formatPct(analysis.averageDiagnostic, 1)} definition="Parte objetiva do diagnóstico inicial (0–100)." />
+                  <StatCard label="Média do diagnóstico" value={formatPct(analysis.averageDiagnostic, 1)} definition="Parte objetiva do diagnóstico inicial (0-100)." />
                   <StatCard label="Competências com lacuna" value={analysis.competencyGaps.length} hint="Domínio inicial médio abaixo de 50%" />
                 </div>
                 <div className="grid gap-4 lg:grid-cols-2">
@@ -218,7 +218,7 @@ export default function CourseAnalyticsPage() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <StatCard label="Evolução de conhecimento" value={formatPp(evaluation.knowledgeGain)} definition={d.definitions.knowledgeGain?.definition} tone="success" />
                   <StatCard label="Ganho normalizado" value={formatPct(evaluation.normalizedGain, 1)} definition={d.definitions.normalizedGain?.definition} tone="success" />
-                  <StatCard label="Evolução após feedback" value={formatPp(evaluation.feedbackImprovement)} definition={d.definitions.feedbackImprovement?.definition} hint="Não indica causalidade" />
+                  <StatCard label="Evolução após feedback" value={formatPp(evaluation.feedbackImprovement)} definition={d.definitions.feedbackImprovement?.definition} />
                   <StatCard label="Taxa de aprovação" value={formatPct(evaluation.approvalRate, 1)} definition={d.definitions.approvalRate?.definition} hint={`Conclusão: ${formatPct(evaluation.completionRate, 1)}`} />
                   <StatCard label="Satisfação" value={formatPct(evaluation.satisfaction)} definition={d.definitions.satisfaction?.definition} footer={<Badge variant="outline">autodeclarado</Badge>} />
                   <StatCard label="Aplicabilidade profissional" value={formatPct(evaluation.applicability)} definition={d.definitions.applicability?.definition} footer={<Badge variant="outline">autodeclarado</Badge>} />

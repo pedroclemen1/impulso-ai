@@ -30,13 +30,13 @@ Ao longo do curso, você desenvolveu seis competências. Neste desafio, elas se 
 
 Antes de enviar sua resposta, confira se ela contempla:
 
-- [ ] **Etapas do processo** — do levantamento do perfil ao retorno aos candidatos.
-- [ ] **Prompts** — pelo menos dois prompts completos (papel, contexto, objetivo, restrições, formato).
-- [ ] **Validação** — como você verificará os resultados da IA e quais informações exigem fontes externas.
-- [ ] **Privacidade** — quais dados serão (ou não) enviados à IA e como serão anonimizados.
-- [ ] **Prevenção de vieses** — restrições e revisões para evitar critérios discriminatórios.
-- [ ] **Supervisão humana** — quem decide em cada etapa e onde a IA não atua.
-- [ ] **Indicadores** — como saber se o processo funcionou bem.
+- [ ] **Etapas do processo**, do levantamento do perfil ao retorno aos candidatos.
+- [ ] **Prompts**, pelo menos dois prompts completos (papel, contexto, objetivo, restrições, formato).
+- [ ] **Validação**, como você verificará os resultados da IA e quais informações exigem fontes externas.
+- [ ] **Privacidade**, quais dados serão (ou não) enviados à IA e como serão anonimizados.
+- [ ] **Prevenção de vieses**, restrições e revisões para evitar critérios discriminatórios.
+- [ ] **Supervisão humana**, quem decide em cada etapa e onde a IA não atua.
+- [ ] **Indicadores**, como saber se o processo funcionou bem.
 
 ## Dicas para uma boa resposta
 
@@ -55,7 +55,7 @@ Se o desafio parecer grande, divida-o em partes:
 3. **Escolha duas etapas** e escreva um prompt completo para cada uma, usando a fórmula Papel + Contexto + Objetivo + Restrições + Formato.
 4. **Revise** com o checklist da aula.
 
-Não precisa ser perfeito na primeira tentativa — o tutor vai ajudar você a melhorar.`,
+Não precisa ser perfeito na primeira tentativa, o tutor vai ajudar você a melhorar.`,
       advancedDeepDive: `### Para ir além
 
 Se você já domina os fundamentos, eleve a qualidade da sua proposta com:
@@ -79,12 +79,12 @@ Exemplo de prompt bem construído para a etapa de entrevista:
 ~~~
 Atue como especialista em seleção por competências.
 Contexto: vaga fictícia de Analista de Customer Success Pleno em
-uma empresa de software para clínicas; foco em retenção de
+uma empresa de software para clínicas, foco em retenção de
 clientes, treinamentos e análise de indicadores de uso.
 Objetivo: criar roteiro de entrevista estruturada.
 Restrições: 6 perguntas comportamentais (1 por competência
-fornecida); nada sobre vida pessoal, idade, família, saúde ou
-religião; linguagem acessível.
+fornecida), nada sobre vida pessoal, idade, família, saúde ou
+religião, linguagem acessível.
 Formato: tabela Competência | Pergunta | Sinais de boa resposta |
 Escala 1-5 resumida.
 ~~~`,
@@ -92,7 +92,7 @@ Escala 1-5 resumida.
         'Olhando para o seu processo seletivo final, qual decisão você considera mais importante manter sob responsabilidade humana? Como você garantiria isso na prática?',
       keyTakeaways: [
         'Um bom processo com IA integra prompts claros, validação, privacidade e supervisão humana.',
-        'A IA acelera tarefas; pessoas definem critérios e decidem.',
+        'A IA acelera tarefas, pessoas definem critérios e decidem.',
         'Documentação e indicadores tornam o uso de IA auditável e sustentável.',
       ],
       competencies: [
@@ -118,14 +118,14 @@ Sua proposta deve conter:
 6. **Supervisão humana**: onde a IA não atuará e quem toma as decisões.
 
 Opcional: indicadores para avaliar o processo.`,
-        scenario: `**Vaga fictícia: Analista de Recursos Humanos Pleno (Generalista) — Grupo Ipê Saúde**
+        scenario: `**Vaga fictícia: Analista de Recursos Humanos Pleno (Generalista), Grupo Ipê Saúde**
 
 - **Empresa:** Grupo Ipê Saúde (fictício), rede de 12 clínicas de diagnóstico por imagem em Pernambuco e na Paraíba, com 900 colaboradores.
 - **Contexto:** a empresa está expandindo e quer estruturar a área de RH. A pessoa contratada apoiará recrutamento, integração (onboarding), clima organizacional e indicadores de pessoas.
-- **Requisitos do gestor:** experiência em recrutamento e seleção, conhecimento de legislação trabalhista básica, domínio de planilhas, boa comunicação com lideranças; desejável experiência no setor de saúde.
+- **Requisitos do gestor:** experiência em recrutamento e seleção, conhecimento de legislação trabalhista básica, domínio de planilhas, boa comunicação com lideranças, desejável experiência no setor de saúde.
 - **Modelo:** presencial em Recife, com visitas mensais às unidades.
 - **Prazo:** 40 dias.
-- **Recursos:** uma recrutadora com outras 6 vagas abertas; ferramenta corporativa de IA aprovada pelo jurídico (não utiliza dados para treinamento); ATS com campos estruturados.
+- **Recursos:** uma recrutadora com outras 6 vagas abertas, ferramenta corporativa de IA aprovada pelo jurídico (não utiliza dados para treinamento), ATS com campos estruturados.
 - **Expectativa de volume:** cerca de 180 candidaturas.
 - **Diretriz da diretoria:** aumentar a diversidade nas contratações e garantir um processo transparente.
 - **Preocupação do jurídico:** por ser uma empresa de saúde, há grande sensibilidade em relação a dados pessoais e de saúde.
@@ -158,31 +158,31 @@ Opcional: indicadores para avaliar o processo.`,
 | Etapa | IA | Responsável humano | Cuidado |
 |---|---|---|---|
 | Perfil da vaga | Organiza anotações do gestor em competências e critérios observáveis | Gestor valida pesos antes da abertura | Requisitos desnecessários |
-| Anúncio | Rascunha texto inclusivo | Recrutadora revisa; gestor aprova | Benefícios inventados, linguagem excludente |
-| Triagem | Resume evidências de candidaturas **anonimizadas** frente aos critérios | Recrutadora decide quem avança | Viés; IA não ranqueia nem reprova |
+| Anúncio | Rascunha texto inclusivo | Recrutadora revisa, gestor aprova | Benefícios inventados, linguagem excludente |
+| Triagem | Resume evidências de candidaturas **anonimizadas** frente aos critérios | Recrutadora decide quem avança | Viés, IA não ranqueia nem reprova |
 | Entrevistas | Sugere roteiro estruturado e escala | Recrutadora e gestor conduzem e avaliam individualmente | Perguntas pessoais |
-| Decisão | — | Gestor e RH, com base na matriz | Decisão exclusivamente humana |
+| Decisão |, | Gestor e RH, com base na matriz | Decisão exclusivamente humana |
 | Retorno | Rascunha modelos de mensagem | Recrutadora personaliza fora da ferramenta | Motivos inventados |
 
 **2. Prompts**
 
-*Anúncio:* "Atue como especialista em employer branding. Contexto: Grupo Ipê Saúde (fictício), rede de 12 clínicas de diagnóstico por imagem em PE e PB, em expansão. Objetivo: anúncio de Analista de RH Pleno Generalista (recrutamento, onboarding, clima e indicadores). Restrições: até 300 palavras; linguagem inclusiva e neutra; separar requisitos obrigatórios e desejáveis; incentivar candidaturas de grupos sub-representados; não mencionar benefícios nem salário; não inventar informações. Formato: Título, Sobre o Grupo Ipê, O que você vai fazer, Requisitos, Diferenciais, Como será o processo."
+*Anúncio:* "Atue como especialista em employer branding. Contexto: Grupo Ipê Saúde (fictício), rede de 12 clínicas de diagnóstico por imagem em PE e PB, em expansão. Objetivo: anúncio de Analista de RH Pleno Generalista (recrutamento, onboarding, clima e indicadores). Restrições: até 300 palavras, linguagem inclusiva e neutra, separar requisitos obrigatórios e desejáveis, incentivar candidaturas de grupos sub-representados, não mencionar benefícios nem salário, não inventar informações. Formato: Título, Sobre o Grupo Ipê, O que você vai fazer, Requisitos, Diferenciais, Como será o processo."
 
-*Roteiro:* "Atue como especialista em seleção por competências. Crie roteiro de entrevista estruturada para a vaga acima com 1 pergunta comportamental por competência: recrutamento e seleção, legislação trabalhista básica, análise em planilhas, comunicação com lideranças. Proibido: perguntas sobre vida pessoal, idade, família, saúde, religião. Formato: tabela Competência | Pergunta | Sinais de boa resposta | Escala 1–5."
+*Roteiro:* "Atue como especialista em seleção por competências. Crie roteiro de entrevista estruturada para a vaga acima com 1 pergunta comportamental por competência: recrutamento e seleção, legislação trabalhista básica, análise em planilhas, comunicação com lideranças. Proibido: perguntas sobre vida pessoal, idade, família, saúde, religião. Formato: tabela Competência | Pergunta | Sinais de boa resposta | Escala 1-5."
 
-**3. Validação:** gestor valida requisitos; afirmações legais conferidas com o jurídico; recrutadora confere resumos com as candidaturas originais; amostra revisada por uma segunda pessoa.
+**3. Validação:** gestor valida requisitos, afirmações legais conferidas com o jurídico, recrutadora confere resumos com as candidaturas originais, amostra revisada por uma segunda pessoa.
 
-**4. Privacidade:** apenas evidências profissionais com códigos (Candidato A, B...); nenhum dado de contato, documento, foto ou dado de saúde enviado à IA; uso exclusivo da ferramenta corporativa aprovada.
+**4. Privacidade:** apenas evidências profissionais com códigos (Candidato A, B...), nenhum dado de contato, documento, foto ou dado de saúde enviado à IA, uso exclusivo da ferramenta corporativa aprovada.
 
-**5. Vieses:** restrições explícitas nos prompts; revisão de linguagem; critérios definidos antes das entrevistas; monitoramento agregado das taxas de avanço.
+**5. Vieses:** restrições explícitas nos prompts, revisão de linguagem, critérios definidos antes das entrevistas, monitoramento agregado das taxas de avanço.
 
-**6. Supervisão humana:** a IA não decide quem avança nem quem é contratado; decisões registradas com evidências.
+**6. Supervisão humana:** a IA não decide quem avança nem quem é contratado, decisões registradas com evidências.
 
 **Indicadores:** tempo por etapa, satisfação do gestor, taxa de resposta aos candidatos e taxas de avanço por etapa (análise agregada).`,
         maxAttempts: 5,
         passingScore: 70,
         rubric: {
-          title: 'Rubrica — Desafio final',
+          title: 'Rubrica, Desafio final',
           description: 'Avalia a integração das seis competências desenvolvidas no curso.',
           criteria: [
             {

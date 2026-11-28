@@ -47,7 +47,7 @@ interface SubmissionDetail {
   attempts: { id: string; attemptNumber: number; content: string; createdAt: string; score: number | null }[];
 }
 
-const SOURCE_LABEL: Record<string, string> = { AI: 'IA', DEMO: 'Demonstrativo', FALLBACK: 'Fallback (IA indisponível)', HUMAN: 'Revisão humana' };
+const SOURCE_LABEL: Record<string, string> = { AI: 'IA', DEMO: 'Motor local Impulso', FALLBACK: 'Motor local Impulso', HUMAN: 'Revisão humana' };
 
 function ReviewDialog({ submissionId, onOpenChange }: { submissionId: string | null; onOpenChange: (o: boolean) => void }) {
   const qc = useQueryClient();
@@ -96,7 +96,7 @@ function ReviewDialog({ submissionId, onOpenChange }: { submissionId: string | n
     <Dialog open={!!submissionId} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl">
         <DialogHeader>
-          <DialogTitle>{q.data ? `${q.data.activity.title} — tentativa ${q.data.attemptNumber}` : 'Avaliação'}</DialogTitle>
+          <DialogTitle>{q.data ? `${q.data.activity.title}, tentativa ${q.data.attemptNumber}` : 'Avaliação'}</DialogTitle>
           <DialogDescription>
             {q.data && (
               <>
@@ -149,14 +149,14 @@ function ReviewDialog({ submissionId, onOpenChange }: { submissionId: string | n
                         onChange={(e) => setScores({ ...scores, [c.id]: { ...scores[c.id], justification: e.target.value } })}
                       />
                     </div>
-                    <Field label="Nota (0–100)">
+                    <Field label="Nota (0-100)">
                       <Input type="number" min={0} max={100} value={scores[c.id]?.score ?? 0} onChange={(e) => setScores({ ...scores, [c.id]: { ...scores[c.id], score: Math.max(0, Math.min(100, Number(e.target.value))) } })} />
                     </Field>
                   </div>
                 ))}
               </div>
               <p className="text-sm">
-                Nota ponderada resultante: <strong>{preview.toFixed(1)}%</strong> <span className="text-xs text-muted-foreground">(calculada pelo sistema com os pesos da rubrica)</span>
+                Nota ponderada resultante: <strong>{preview.toFixed(1)}%</strong>
               </p>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-1.5">
@@ -168,7 +168,7 @@ function ReviewDialog({ submissionId, onOpenChange }: { submissionId: string | n
                   <ListEditor value={improvements} onChange={setImprovements} addLabel="Adicionar" max={10} />
                 </div>
               </div>
-              <Field label="Nota da revisão (obrigatória)" hint="Explique o motivo do ajuste. Fica registrada no histórico e na auditoria.">
+              <Field label="Nota da revisão (obrigatória)" hint="Explique o motivo do ajuste.">
                 <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
               </Field>
             </TabsContent>
@@ -178,7 +178,7 @@ function ReviewDialog({ submissionId, onOpenChange }: { submissionId: string | n
                   <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
                     <Badge variant={a.id === q.data!.id ? 'default' : 'outline'}>Tentativa {a.attemptNumber}</Badge>
                     {formatDateTime(a.createdAt)}
-                    <span className="font-semibold text-foreground">{a.score === null ? '—' : `${Math.round(a.score)}%`}</span>
+                    <span className="font-semibold text-foreground">{a.score === null ? '-' : `${Math.round(a.score)}%`}</span>
                   </div>
                   <p className="whitespace-pre-line">{a.content}</p>
                 </div>
@@ -200,7 +200,7 @@ function ReviewDialog({ submissionId, onOpenChange }: { submissionId: string | n
                   <ul className="grid gap-1 text-xs sm:grid-cols-2">
                     {e.scores?.map((s) => (
                       <li key={s.id}>
-                        <span className="font-medium">{s.criterion.name}:</span> {Math.round(s.score)} — <span className="text-muted-foreground">{s.justification}</span>
+                        <span className="font-medium">{s.criterion.name}:</span> {Math.round(s.score)}. <span className="text-muted-foreground">{s.justification}</span>
                       </li>
                     ))}
                   </ul>
@@ -247,10 +247,10 @@ export default function AssessmentsPage() {
 
   return (
     <div>
-      <PageHeader title="Avaliações" description="Acompanhe as avaliações das atividades práticas e revise manualmente quando necessário." />
+      <PageHeader title="Avaliações" description="Acompanhe e revise as avaliações das atividades práticas." />
       <div className="mb-4 flex items-start gap-2 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-        Avaliações automáticas são apoio pedagógico, não decisões infalíveis. Toda revisão manual cria uma nova avaliação e preserva o histórico.
+        Avaliações automáticas podem ser revisadas por um instrutor.
       </div>
       <div className="mb-4 flex flex-wrap gap-2">
         <div className="relative w-full max-w-xs">
@@ -258,7 +258,7 @@ export default function AssessmentsPage() {
           <Input value={search} onChange={(e) => reset(setSearch)(e.target.value)} placeholder="Buscar participante" className="pl-8" />
         </div>
         <SimpleSelect className="w-[220px]" value={requiresReview} onChange={reset(setRequiresReview)} allLabel="Todas as avaliações" options={[{ value: 'true', label: 'Pendentes de revisão humana' }, { value: 'false', label: 'Sem pendência' }]} />
-        <SimpleSelect className="w-[200px]" value={source} onChange={reset(setSource)} allLabel="Todas as origens" options={Object.entries(SOURCE_LABEL).map(([value, label]) => ({ value, label }))} />
+        <SimpleSelect className="w-[200px]" value={source} onChange={reset(setSource)} allLabel="Todas as origens" options={Object.entries(SOURCE_LABEL).filter(([value]) => value !== 'FALLBACK').map(([value, label]) => ({ value, label }))} />
         <SimpleSelect className="w-[230px]" value={courseId} onChange={reset(setCourseId)} allLabel="Todos os cursos" options={(opts.data?.courses ?? []).map((c) => ({ value: c.id, label: c.title }))} />
       </div>
       <Card>
@@ -303,13 +303,13 @@ export default function AssessmentsPage() {
                   <TableCell>
                     {r.attemptNumber} {r.isRevision && <Badge variant="outline">revisão</Badge>}
                   </TableCell>
-                  <TableCell className="font-semibold">{r.evaluation ? `${Math.round(r.evaluation.weightedScore)}%` : '—'}</TableCell>
+                  <TableCell className="font-semibold">{r.evaluation ? `${Math.round(r.evaluation.weightedScore)}%` : '-'}</TableCell>
                   <TableCell>
                     <MasteryBadge level={r.evaluation?.masteryLevel} />
                   </TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-1">
-                      <Badge variant="muted">{SOURCE_LABEL[r.evaluation?.source ?? ''] ?? '—'}</Badge>
+                      <Badge variant="muted">{SOURCE_LABEL[r.evaluation?.source ?? ''] ?? '-'}</Badge>
                       {r.evaluation?.requiresHumanReview && (
                         <Badge variant="destructive">
                           <ShieldAlert /> revisar

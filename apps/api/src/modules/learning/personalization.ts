@@ -1,7 +1,7 @@
 import type { KnowledgeLevel } from '@impulso/shared';
 
 /**
- * Motor de aprendizagem adaptativa — regras determinísticas.
+ * Motor de aprendizagem adaptativa, regras determinísticas.
  * A IA é usada para contextualizar e dar feedback; decisões pedagógicas fundamentais são tomadas aqui.
  */
 

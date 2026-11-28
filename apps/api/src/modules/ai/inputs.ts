@@ -31,6 +31,8 @@ export interface StudentContext {
   levelLabel: string;
   jobTitle?: string | null;
   professionalContext?: string | null;
+  learningGoals?: string | null;
+  challenges?: string | null;
 }
 
 export interface EvaluationInput {

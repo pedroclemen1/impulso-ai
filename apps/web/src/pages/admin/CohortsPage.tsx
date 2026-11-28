@@ -135,7 +135,7 @@ export default function CohortsPage() {
                   <div className="mt-3 space-y-1">
                     <div className="flex justify-between text-xs">
                       <span className="text-muted-foreground">Progresso médio</span>
-                      <span className="font-medium">{c.averageProgress === null ? '—' : `${Math.round(c.averageProgress)}%`}</span>
+                      <span className="font-medium">{c.averageProgress === null ? '-' : `${Math.round(c.averageProgress)}%`}</span>
                     </div>
                     <Progress value={c.averageProgress ?? 0} />
                   </div>
@@ -149,7 +149,7 @@ export default function CohortsPage() {
                     </Button>
                     <ConfirmDialog
                       title={`Excluir a turma "${c.name}"?`}
-                      description="Os participantes e as alocações existentes são mantidos; apenas o agrupamento é removido."
+                      description="Participantes e alocações são mantidos."
                       destructive
                       confirmLabel="Excluir"
                       onConfirm={() => remove.mutateAsync(c.id)}

@@ -35,10 +35,12 @@ interface Usage {
   logs: { id: string; provider: string; model: string; operation: string; inputTokens: number | null; outputTokens: number | null; latencyMs: number; status: string; errorCode: string | null; estimatedCostUsd: number | null; createdAt: string; user: { name: string } | null }[];
 }
 
+const STATUS_LABELS: Record<string, string> = { SUCCESS: 'Sucesso', ERROR: 'Erro', FALLBACK: 'Motor local' };
+
 const OPERATION_LABELS: Record<string, string> = {
-  course_outline: 'Geração de curso — estrutura',
-  module_content: 'Geração de curso — módulo',
-  course_assessments: 'Geração de curso — avaliações',
+  course_outline: 'Geração de curso: estrutura',
+  module_content: 'Geração de curso: módulo',
+  course_assessments: 'Geração de curso: avaliações',
   activity_evaluation: 'Avaliação de atividade',
   tutor_chat: 'Tutor socrático',
   tutor_solution: 'Solução comentada',
@@ -66,11 +68,11 @@ function SettingsForm({ settings, providers }: { settings: Settings; providers: 
   });
   const num = (name: keyof AISettingsInput) => form.register(name, { valueAsNumber: true });
   return (
-    <form onSubmit={submit} className="space-y-6">
+    <form noValidate onSubmit={submit} className="space-y-6">
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Provedor e modelo</CardTitle>
-          <CardDescription>As chaves de API ficam apenas no servidor (variáveis de ambiente) e nunca são enviadas ao navegador.</CardDescription>
+          <CardDescription>As chaves de API ficam apenas no servidor.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
@@ -81,7 +83,7 @@ function SettingsForm({ settings, providers }: { settings: Settings; providers: 
                 render={({ field }) => <SimpleSelect value={field.value} onChange={field.onChange} options={providers.filter((p) => p.configured).map((p) => ({ value: p.name, label: AI_PROVIDER_LABELS[p.name] }))} />}
               />
             </Field>
-            <Field label="Modelo (opcional)" hint={`Padrão: ${providers.find((p) => p.name === provider)?.defaultModel ?? '—'}`}>
+            <Field label="Modelo (opcional)" hint={`Padrão: ${providers.find((p) => p.name === provider)?.defaultModel ?? '-'}`}>
               <Input {...form.register('model')} placeholder="Usar modelo padrão do provedor" />
             </Field>
             <Field label="Temperatura" error={e.temperature?.message}>
@@ -90,24 +92,19 @@ function SettingsForm({ settings, providers }: { settings: Settings; providers: 
             <Field label="Máximo de tokens de saída" error={e.maxOutputTokens?.message}>
               <Input type="number" min={256} max={16000} {...num('maxOutputTokens')} />
             </Field>
-            <Field label="Orçamento mensal (USD, opcional)" hint="Ao atingir o limite, as chamadas passam ao provedor demonstrativo.">
+            <Field label="Orçamento mensal (USD, opcional)" hint="Ao atingir o limite, o Motor local Impulso assume as chamadas.">
               <Input type="number" step="1" min={0} {...form.register('monthlyBudgetUsd', { setValueAs: (v) => (v === '' || v === null ? null : Number(v)) })} />
             </Field>
-            <Field label="Revisão humana abaixo de (%)" error={e.humanReviewBelowScore?.message} hint="Avaliações automáticas abaixo desta nota são marcadas para revisão.">
+            <Field label="Revisão humana abaixo de (%)" error={e.humanReviewBelowScore?.message} hint="Notas abaixo deste valor são marcadas para revisão.">
               <Input type="number" min={0} max={100} {...num('humanReviewBelowScore')} />
             </Field>
           </div>
-          {provider === 'demo' && (
-            <p className="rounded-md border border-warning/40 bg-warning/5 p-3 text-sm">
-              O provedor <strong>demonstrativo</strong> é determinístico: gera feedback, avaliações por rubrica e cursos a partir de regras e do conteúdo cadastrado, sem chamar serviços externos. As respostas são identificadas como demonstrativas.
-            </p>
-          )}
         </CardContent>
       </Card>
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Comportamento pedagógico do tutor</CardTitle>
-          <CardDescription>O tutor usa o método socrático; estes limites evitam ciclos infinitos e definem quando a solução comentada é liberada.</CardDescription>
+          <CardDescription>Limites de interação e liberação da solução comentada.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-3">
@@ -124,7 +121,7 @@ function SettingsForm({ settings, providers }: { settings: Settings; providers: 
           <Field label="Tom do tutor">
             <Input {...form.register('tutorTone')} />
           </Field>
-          <Field label="Orientações pedagógicas adicionais" hint="Não substituem as regras de segurança: o tutor nunca revela instruções internas nem estimula práticas discriminatórias.">
+          <Field label="Orientações pedagógicas adicionais">
             <Textarea rows={3} {...form.register('tutorExtraInstructions')} placeholder="Ex.: sempre relacione as perguntas a vagas do varejo." />
           </Field>
         </CardContent>
@@ -144,7 +141,7 @@ export default function AISettingsPage() {
   const usage = useQuery({ queryKey: ['ai', 'usage', page], queryFn: async () => (await api.getPage<never>('/ai/usage', { days: 30, page, pageSize: 15 })) as unknown as Omit<Paginated<never>, 'data'> & { data: Usage } });
   const test = useMutation({
     mutationFn: () => api.post<{ data: { status: string; message: string }; provider: string; model: string; fallback: boolean; latencyMs: number }>('/ai/test'),
-    onSuccess: (r) => toast.success(`Conexão OK — ${r.provider} (${r.model})`, { description: `${r.data.message} · ${r.latencyMs} ms` }),
+    onSuccess: (r) => toast.success(`Conexão OK, ${r.provider === 'demo' ? 'Motor local Impulso' : r.provider} (${r.model})`, { description: `${r.data.message} · ${r.latencyMs} ms` }),
     onError: (e) => toast.error('Falha na conexão', { description: errorMessage(e) }),
   });
 
@@ -152,7 +149,7 @@ export default function AISettingsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Configurações de IA"
-        description="Provedor de LLM, parâmetros e comportamento pedagógico do tutor. A plataforma continua funcionando (conteúdos, questionários e progresso) mesmo se o provedor estiver indisponível."
+        description="Provedor de IA, parâmetros e comportamento do tutor."
         actions={
           <Button variant="outline" onClick={() => test.mutate()} loading={test.isPending}>
             <PlugZap /> Testar conexão
@@ -168,14 +165,14 @@ export default function AISettingsPage() {
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Bot className="h-4 w-4" /> Provedores
                 </CardTitle>
-                <CardDescription>Configurados via variáveis de ambiente do servidor.</CardDescription>
+                <CardDescription>Configurados no servidor.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-2">
                 {d.providers.map((p) => (
                   <div key={p.name} className="flex items-center justify-between gap-2 rounded-lg border p-2.5 text-sm">
                     <div className="min-w-0">
                       <div className="font-medium">{AI_PROVIDER_LABELS[p.name]}</div>
-                      <div className="truncate text-xs text-muted-foreground">{p.defaultModel || '—'}</div>
+                      <div className="truncate text-xs text-muted-foreground">{p.defaultModel || '-'}</div>
                     </div>
                     {p.configured ? (
                       <Badge variant="success">
@@ -189,7 +186,7 @@ export default function AISettingsPage() {
                   </div>
                 ))}
                 <p className="flex items-start gap-1.5 pt-2 text-xs text-muted-foreground">
-                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Dados pessoais são mascarados antes do envio às LLMs e os logs registram apenas metadados.
+                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Dados pessoais são mascarados antes do envio às LLMs.
                 </p>
               </CardContent>
             </Card>
@@ -203,10 +200,10 @@ export default function AISettingsPage() {
           {({ data: u, meta }) => (
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <StatCard label="Chamadas" value={u.totals.calls} icon={Activity} hint={u.byStatus.map((s) => `${s.status}: ${s.calls}`).join(' · ')} />
-                <StatCard label="Latência média" value={u.totals.averageLatencyMs === null ? '—' : `${u.totals.averageLatencyMs} ms`} icon={Gauge} />
+                <StatCard label="Chamadas" value={u.totals.calls} icon={Activity} hint={u.byStatus.map((s) => `${STATUS_LABELS[s.status] ?? s.status}: ${s.calls}`).join(' · ')} />
+                <StatCard label="Latência média" value={u.totals.averageLatencyMs === null ? '-' : `${u.totals.averageLatencyMs} ms`} icon={Gauge} />
                 <StatCard label="Tokens (entrada / saída)" value={`${u.totals.inputTokens.toLocaleString('pt-BR')} / ${u.totals.outputTokens.toLocaleString('pt-BR')}`} />
-                <StatCard label="Custo estimado" value={u.totals.estimatedCostUsd === null ? '—' : `US$ ${u.totals.estimatedCostUsd.toFixed(4)}`} icon={CircleDollarSign} definition="Calculado quando AI_PRICE_INPUT_PER_MTOK e AI_PRICE_OUTPUT_PER_MTOK estão definidos no servidor." />
+                <StatCard label="Custo estimado" value={u.totals.estimatedCostUsd === null ? '-' : `US$ ${u.totals.estimatedCostUsd.toFixed(4)}`} icon={CircleDollarSign} definition="Calculado quando AI_PRICE_INPUT_PER_MTOK e AI_PRICE_OUTPUT_PER_MTOK estão definidos no servidor." />
               </div>
               {!u.totals.calls ? (
                 <EmptyState title="Nenhuma chamada de IA no período" />
@@ -231,11 +228,11 @@ export default function AISettingsPage() {
                           <TableRow key={o.operation}>
                             <TableCell>{OPERATION_LABELS[o.operation] ?? o.operation}</TableCell>
                             <TableCell>{o.calls}</TableCell>
-                            <TableCell>{o.averageLatencyMs === null ? '—' : `${o.averageLatencyMs} ms`}</TableCell>
+                            <TableCell>{o.averageLatencyMs === null ? '-' : `${o.averageLatencyMs} ms`}</TableCell>
                             <TableCell className="text-xs">
                               {o.inputTokens ?? 0} / {o.outputTokens ?? 0}
                             </TableCell>
-                            <TableCell>{o.estimatedCostUsd === null ? '—' : `US$ ${o.estimatedCostUsd.toFixed(4)}`}</TableCell>
+                            <TableCell>{o.estimatedCostUsd === null ? '-' : `US$ ${o.estimatedCostUsd.toFixed(4)}`}</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
@@ -244,7 +241,7 @@ export default function AISettingsPage() {
                   <Card>
                     <CardHeader>
                       <CardTitle className="text-base">Registros recentes</CardTitle>
-                      <CardDescription>Somente metadados — o conteúdo de prompts e respostas não é registrado.</CardDescription>
+                      <CardDescription>Somente metadados são registrados.</CardDescription>
                     </CardHeader>
                     <Table>
                       <TableHeader>
@@ -263,16 +260,15 @@ export default function AISettingsPage() {
                             <TableCell className="whitespace-nowrap text-xs">{formatDateTime(l.createdAt)}</TableCell>
                             <TableCell className="text-sm">{OPERATION_LABELS[l.operation] ?? l.operation}</TableCell>
                             <TableCell className="text-xs">
-                              {l.provider} / {l.model}
+                              {l.provider === 'demo' ? 'Motor local Impulso' : `${l.provider} / ${l.model}`}
                             </TableCell>
                             <TableCell>
                               <Badge variant={l.status === 'SUCCESS' ? 'success' : l.status === 'FALLBACK' ? 'warning' : 'destructive'}>
-                                {l.status}
-                                {l.errorCode ? ` · ${l.errorCode}` : ''}
+                                {STATUS_LABELS[l.status] ?? l.status}
                               </Badge>
                             </TableCell>
                             <TableCell className="text-xs">{l.latencyMs} ms</TableCell>
-                            <TableCell className="text-xs">{l.user?.name ?? '—'}</TableCell>
+                            <TableCell className="text-xs">{l.user?.name ?? '-'}</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>

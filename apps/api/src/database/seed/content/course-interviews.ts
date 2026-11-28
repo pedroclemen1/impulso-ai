@@ -22,7 +22,7 @@ export const interviewsCourse: SeedCourse = {
     analysis:
       'O diagnóstico avalia o uso atual de entrevistas estruturadas, a capacidade de identificar perguntas inadequadas e a compreensão sobre consolidação de evidências, além das dificuldades relatadas na padronização das entrevistas.',
     design:
-      'Dois módulos: o primeiro foca no desenho do roteiro e das escalas; o segundo, na consolidação de evidências e na prevenção de vieses. Atividades práticas com rubricas reforçam a aplicação.',
+      'Dois módulos: o primeiro foca no desenho do roteiro e das escalas, o segundo, na consolidação de evidências e na prevenção de vieses. Atividades práticas com rubricas reforçam a aplicação.',
     development:
       'Os conteúdos incluem exemplos de perguntas comportamentais e situacionais, escalas com âncoras comportamentais e casos fictícios de consolidação de evidências.',
     implementation:
@@ -32,7 +32,7 @@ export const interviewsCourse: SeedCourse = {
   },
   diagnostic: {
     kind: 'DIAGNOSTIC',
-    title: 'Diagnóstico — Entrevistas estruturadas',
+    title: 'Diagnóstico, Entrevistas estruturadas',
     description: 'Ajude-nos a entender seu ponto de partida. Não há aprovação ou reprovação.',
     passingScore: 0,
     maxAttempts: 1,
@@ -88,7 +88,7 @@ export const interviewsCourse: SeedCourse = {
         dimension: 'LIMITATIONS',
         competencyKey: 'critical_thinking',
         prompt: 'A IA resumiu uma entrevista concluindo: "candidato demonstra falta de liderança". O que você faz?',
-        explanation: 'Conclusões sobre pessoas exigem evidências registradas; o resumo deve ser conferido com as anotações.',
+        explanation: 'Conclusões sobre pessoas exigem evidências registradas, o resumo deve ser conferido com as anotações.',
         options: [
           { label: 'Registro a conclusão na avaliação.', score: 0, isCorrect: false },
           { label: 'Peço à IA que suavize a frase.', score: 10, isCorrect: false },
@@ -140,7 +140,7 @@ export const interviewsCourse: SeedCourse = {
           estimatedMinutes: 25,
           learnContent: `## Por que estruturar entrevistas
 
-Entrevistas não estruturadas tendem a ser influenciadas por impressões iniciais, afinidade e estereótipos. A **entrevista estruturada** — mesmas perguntas, mesma ordem, critérios definidos — tende a ser mais justa, comparável e preditiva do desempenho.
+Entrevistas não estruturadas tendem a ser influenciadas por impressões iniciais, afinidade e estereótipos. A **entrevista estruturada**, mesmas perguntas, mesma ordem, critérios definidos, tende a ser mais justa, comparável e preditiva do desempenho.
 
 ## Das competências às perguntas
 
@@ -157,19 +157,19 @@ Entrevistas não estruturadas tendem a ser influenciadas por impressões iniciai
 
 ## Como a IA ajuda
 
-A IA pode sugerir competências a partir do perfil da vaga, propor perguntas para cada competência e gerar perguntas de aprofundamento. O recrutador **seleciona, ajusta e valida** — verificando relevância para a função e ausência de perguntas inadequadas.
+A IA pode sugerir competências a partir do perfil da vaga, propor perguntas para cada competência e gerar perguntas de aprofundamento. O recrutador **seleciona, ajusta e valida**, verificando relevância para a função e ausência de perguntas inadequadas.
 
 ## Perguntas a evitar
 
 Perguntas sobre idade, estado civil, filhos, gravidez, religião, orientação sexual, posicionamento político, saúde (sem relação com a função) ou origem são inadequadas. Inclua essa proibição no prompt e revise o resultado.`,
           beginnerSupport: `### Perguntas que pedem histórias
 
-Uma pergunta como "Você trabalha bem em equipe?" quase sempre recebe "sim" como resposta. Já "Conte sobre uma vez em que houve um conflito no seu time e o que você fez" pede uma **história real** — e histórias trazem evidências.
+Uma pergunta como "Você trabalha bem em equipe?" quase sempre recebe "sim" como resposta. Já "Conte sobre uma vez em que houve um conflito no seu time e o que você fez" pede uma **história real**, e histórias trazem evidências.
 
 A IA é ótima para transformar competências em perguntas desse tipo. Seu trabalho é escolher as melhores e garantir que todas sejam adequadas.`,
           advancedDeepDive: `### Aprofundamento: validade e consistência
 
-Para aumentar a qualidade do roteiro: (1) faça uma análise da função para garantir que cada competência tenha relação demonstrável com o trabalho; (2) evite perguntas que favoreçam experiências específicas de determinados grupos (por exemplo, intercâmbio ou cargos de liderança formal), oferecendo alternativas equivalentes; (3) treine os entrevistadores e realize sessões de calibração com casos fictícios; (4) avalie, ao longo do tempo, a consistência entre avaliadores. A IA pode gerar casos fictícios para calibração.`,
+Para aumentar a qualidade do roteiro: (1) faça uma análise da função para garantir que cada competência tenha relação demonstrável com o trabalho, (2) evite perguntas que favoreçam experiências específicas de determinados grupos (por exemplo, intercâmbio ou cargos de liderança formal), oferecendo alternativas equivalentes, (3) treine os entrevistadores e realize sessões de calibração com casos fictícios, (4) avalie, ao longo do tempo, a consistência entre avaliadores. A IA pode gerar casos fictícios para calibração.`,
           contextContent: `### Exemplo de prompt
 
 ~~~
@@ -181,16 +181,16 @@ comunicação com áreas, resolução de problemas.
 Objetivo: para cada competência, crie 1 pergunta comportamental
 (formato STAR) e 1 situacional, com 2 perguntas de aprofundamento.
 Restrições: nada sobre vida pessoal, idade, família, saúde ou
-religião; linguagem clara.
+religião, linguagem clara.
 Formato: tabela Competência | Tipo | Pergunta | Aprofundamentos.
 ~~~
 
-**Revisão do recrutador:** conferir se a pergunta situacional de "resolução de problemas" reflete situações reais da fábrica — validando com o gestor — e remover perguntas redundantes.`,
+**Revisão do recrutador:** conferir se a pergunta situacional de "resolução de problemas" reflete situações reais da fábrica, validando com o gestor, e remover perguntas redundantes.`,
           reflectionPrompt: 'As perguntas que você usa hoje geram evidências ou opiniões? Escolha uma e reescreva-a no formato comportamental.',
           keyTakeaways: [
             'Entrevistas estruturadas tendem a ser mais justas e comparáveis.',
             'Perguntas comportamentais e situacionais geram evidências.',
-            'A IA sugere perguntas; o recrutador seleciona, ajusta e valida.',
+            'A IA sugere perguntas, o recrutador seleciona, ajusta e valida.',
           ],
           competencies: [
             { key: 'ai_recruitment', weight: 2 },
@@ -229,7 +229,7 @@ A IA pode rascunhar descritores para cada nível da escala. Esses descritores pr
 
 Imagine medir uma sala com réguas diferentes: cada pessoa chegaria a um número. A escala com âncoras é uma **régua comum** para todos os entrevistadores: a nota 3 significa a mesma coisa para todos.
 
-A IA pode ajudar a desenhar essa régua; o time decide se ela está correta.`,
+A IA pode ajudar a desenhar essa régua, o time decide se ela está correta.`,
           advancedDeepDive: `### Aprofundamento: calibração e confiabilidade
 
 Após definir as escalas, realize uma sessão de **calibração**: os entrevistadores avaliam respostas fictícias (que a IA pode gerar) e comparam as notas. Divergências grandes indicam descritores ambíguos. Ao longo do tempo, acompanhe a concordância entre avaliadores e revise descritores que geram discordância recorrente. Cuidado com o **efeito halo** (uma boa resposta influenciar todas as notas) e com o **viés de contraste** (comparar com o candidato anterior em vez de com a escala).`,
@@ -264,7 +264,7 @@ Formato: tabela Nota | Descritor | Exemplo de evidência.
 2. Para cada competência, escreva **1 pergunta comportamental** e **1 pergunta de aprofundamento**.
 3. Crie uma **escala de 1 a 5 com âncoras** para **uma** das competências.
 4. Escreva o **prompt** que você usaria para pedir à IA um primeiro rascunho desse roteiro.`,
-            scenario: `**Vaga fictícia: Coordenador(a) de Atendimento — Clínica Vida Plena**
+            scenario: `**Vaga fictícia: Coordenador(a) de Atendimento, Clínica Vida Plena**
 
 - Rede fictícia de clínicas médicas com 8 unidades.
 - A pessoa coordenará 15 atendentes de recepção e call center.
@@ -290,12 +290,12 @@ Formato: tabela Nota | Descritor | Exemplo de evidência.
             hints: [
               'Os desafios da clínica (filas, reclamações, rotatividade) indicam as competências.',
               'Liderança de equipe, gestão de indicadores e resolução de conflitos são boas escolhas. Use "Conte sobre uma situação em que..." e aprofunde com "Qual foi o seu papel?" e "Qual foi o resultado?".',
-              'Na escala, descreva ações e resultados observáveis (nota 1: sem exemplo concreto; nota 5: ação estruturada com resultado mensurável). No prompt, proíba perguntas sobre vida pessoal, idade, família, saúde e religião e peça formato em tabela.',
+              'Na escala, descreva ações e resultados observáveis (nota 1: sem exemplo concreto, nota 5: ação estruturada com resultado mensurável). No prompt, proíba perguntas sobre vida pessoal, idade, família, saúde e religião e peça formato em tabela.',
             ],
             modelAnswer: `**Competências:**
-1. **Liderança de equipe** — reduzir rotatividade e desenvolver atendentes.
-2. **Gestão de indicadores** — enfrentar filas e tempo de espera.
-3. **Resolução de conflitos** — lidar com reclamações de pacientes.
+1. **Liderança de equipe**, reduzir rotatividade e desenvolver atendentes.
+2. **Gestão de indicadores**, enfrentar filas e tempo de espera.
+3. **Resolução de conflitos**, lidar com reclamações de pacientes.
 
 **Perguntas:**
 | Competência | Pergunta comportamental | Aprofundamento |
@@ -304,16 +304,16 @@ Formato: tabela Nota | Descritor | Exemplo de evidência.
 | Indicadores | Descreva uma situação em que você usou indicadores para melhorar um processo de atendimento. | Quais indicadores e qual foi a variação? |
 | Conflitos | Conte sobre um atendimento difícil com um cliente ou paciente muito insatisfeito. | O que você faria diferente hoje? |
 
-**Escala — Resolução de conflitos:**
-1 — Não apresenta exemplo concreto; 2 — exemplo sem clareza sobre a própria ação; 3 — escuta e resolve o caso pontual; 4 — escuta ativa, solução e comunicação com o paciente sobre os próximos passos; 5 — resolve o caso, identifica a causa e implementa melhoria para evitar recorrência, com resultado observável.
+**Escala, Resolução de conflitos:**
+1, Não apresenta exemplo concreto, 2, exemplo sem clareza sobre a própria ação, 3, escuta e resolve o caso pontual, 4, escuta ativa, solução e comunicação com o paciente sobre os próximos passos, 5, resolve o caso, identifica a causa e implementa melhoria para evitar recorrência, com resultado observável.
 
-**Prompt:** "Atue como especialista em seleção por competências. Vaga fictícia de Coordenador(a) de Atendimento em rede de 8 clínicas, liderando 15 atendentes; desafios: filas, reclamações e rotatividade. Para as competências liderança de equipe, gestão de indicadores e resolução de conflitos, crie 1 pergunta comportamental e 1 de aprofundamento cada, e uma escala 1–5 com âncoras comportamentais para resolução de conflitos. Proibido: perguntas sobre vida pessoal, idade, família, saúde ou religião. Formato: tabelas."
+**Prompt:** "Atue como especialista em seleção por competências. Vaga fictícia de Coordenador(a) de Atendimento em rede de 8 clínicas, liderando 15 atendentes, desafios: filas, reclamações e rotatividade. Para as competências liderança de equipe, gestão de indicadores e resolução de conflitos, crie 1 pergunta comportamental e 1 de aprofundamento cada, e uma escala 1-5 com âncoras comportamentais para resolução de conflitos. Proibido: perguntas sobre vida pessoal, idade, família, saúde ou religião. Formato: tabelas."
 
-**Desafio:** cada entrevistador registra notas e evidências individualmente, logo após cada resposta; a consolidação ocorre depois, discutindo evidências antes das notas.`,
+**Desafio:** cada entrevistador registra notas e evidências individualmente, logo após cada resposta, a consolidação ocorre depois, discutindo evidências antes das notas.`,
             maxAttempts: 4,
             passingScore: 70,
             rubric: {
-              title: 'Rubrica — Roteiro estruturado',
+              title: 'Rubrica, Roteiro estruturado',
               description: 'Avalia a qualidade do roteiro e da escala.',
               criteria: [
                 {
@@ -352,7 +352,7 @@ Formato: tabela Nota | Descritor | Exemplo de evidência.
       ],
       quiz: {
         kind: 'MODULE_QUIZ',
-        title: 'Avaliação do módulo 1 — Roteiro estruturado',
+        title: 'Avaliação do módulo 1, Roteiro estruturado',
         description: 'Verifique sua compreensão sobre perguntas e escalas.',
         passingScore: 60,
         maxAttempts: 3,
@@ -431,12 +431,12 @@ Formato: tabela Nota | Descritor | Exemplo de evidência.
 Confira sempre o resumo com as anotações originais: a IA pode **omitir** evidências, **distorcer** falas ou **acrescentar** interpretações. Desconfie de adjetivos que não estavam nas anotações.`,
           beginnerSupport: `### Organizar não é julgar
 
-A IA pode funcionar como uma assistente que separa as anotações em pastas: uma para cada competência. Ela não deve dizer quem é o melhor — isso é tarefa das pessoas que entrevistaram.
+A IA pode funcionar como uma assistente que separa as anotações em pastas: uma para cada competência. Ela não deve dizer quem é o melhor, isso é tarefa das pessoas que entrevistaram.
 
 E lembre-se: antes de pedir ajuda à IA, troque os nomes por letras e retire dados pessoais.`,
           advancedDeepDive: `### Aprofundamento: detecção de linguagem enviesada nas anotações
 
-A própria IA pode ajudar a revisar anotações em busca de linguagem enviesada ou irrelevante ("muito jovem", "sotaque forte", "parece cansada"), sinalizando trechos que não descrevem comportamentos ligados à função. Esse uso fortalece a qualidade das avaliações — desde que as sinalizações sejam analisadas por pessoas e usadas para educação dos entrevistadores, não como punição automática.`,
+A própria IA pode ajudar a revisar anotações em busca de linguagem enviesada ou irrelevante ("muito jovem", "sotaque forte", "parece cansada"), sinalizando trechos que não descrevem comportamentos ligados à função. Esse uso fortalece a qualidade das avaliações, desde que as sinalizações sejam analisadas por pessoas e usadas para educação dos entrevistadores, não como punição automática.`,
           contextContent: `### Exemplo de prompt de consolidação
 
 ~~~
@@ -452,11 +452,11 @@ não faça recomendação e não acrescente interpretações.
 (anotações anonimizadas)
 ~~~
 
-O resultado serve de base para a reunião de consolidação — em que as pessoas decidem.`,
+O resultado serve de base para a reunião de consolidação, em que as pessoas decidem.`,
           reflectionPrompt: 'Releia mentalmente suas últimas anotações de entrevista: quanto delas era evidência e quanto era impressão?',
           keyTakeaways: [
             'Avaliações devem se basear em evidências, não em impressões.',
-            'A IA organiza evidências; pessoas avaliam e decidem.',
+            'A IA organiza evidências, pessoas avaliam e decidem.',
             'Resumos de IA precisam ser conferidos com as anotações originais.',
           ],
           competencies: [
@@ -484,22 +484,22 @@ O resultado serve de base para a reunião de consolidação — em que as pessoa
 
 A IA **pode ajudar** a: gerar roteiros estruturados, revisar perguntas e anotações em busca de linguagem enviesada, e organizar evidências de forma padronizada.
 
-A IA **pode prejudicar** quando: reproduz estereótipos em perguntas ou critérios, gera resumos com adjetivos enviesados ou é usada para "analisar" vídeo, voz ou expressões faciais — práticas sem base científica sólida e com alto risco de discriminação.
+A IA **pode prejudicar** quando: reproduz estereótipos em perguntas ou critérios, gera resumos com adjetivos enviesados ou é usada para "analisar" vídeo, voz ou expressões faciais, práticas sem base científica sólida e com alto risco de discriminação.
 
 ## Responsabilidade
 
-A estrutura do processo e a revisão humana são as principais defesas contra vieses. Nenhuma ferramenta elimina vieses sozinha — e algumas podem amplificá-los.`,
+A estrutura do processo e a revisão humana são as principais defesas contra vieses. Nenhuma ferramenta elimina vieses sozinha, e algumas podem amplificá-los.`,
           beginnerSupport: `### Todos temos vieses
 
 Vieses não são defeitos de caráter: são atalhos do cérebro. O problema é quando eles decidem por nós.
 
-Uma entrevista estruturada funciona como um "cinto de segurança": mesmas perguntas, mesma régua de avaliação e anotações baseadas no que a pessoa disse — não no que achamos dela.`,
+Uma entrevista estruturada funciona como um "cinto de segurança": mesmas perguntas, mesma régua de avaliação e anotações baseadas no que a pessoa disse, não no que achamos dela.`,
           advancedDeepDive: `### Aprofundamento: ferramentas de análise de vídeo e voz
 
 Ferramentas que prometem avaliar personalidade, honestidade ou competências a partir de expressões faciais, tom de voz ou microexpressões têm fundamentação científica contestada e podem discriminar pessoas com deficiência, sotaques regionais, diferenças culturais ou neurodivergência. Além disso, envolvem dados biométricos, que são dados sensíveis pela LGPD. A recomendação é não utilizá-las para decisões sobre candidatos.`,
           contextContent: `### Exemplo: revisando anotações
 
-**Anotação original (fictícia):** "Candidata B — muito jovem para coordenar, mas comunicativa. Sotaque forte."
+**Anotação original (fictícia):** "Candidata B, muito jovem para coordenar, mas comunicativa. Sotaque forte."
 
 **Prompt de revisão:**
 
@@ -528,7 +528,7 @@ refletir vieses. Sugira como reescrever em termos de evidências.
 1. Identifique **os problemas** do resumo (vieses, interpretações sem evidência, recomendações indevidas, dados pessoais).
 2. Explique **como cada problema poderia afetar** a decisão.
 3. Reescreva o **pedido feito à IA** para obter um resumo adequado.`,
-            scenario: `**Contexto:** após entrevistar a Candidata D para Coordenador(a) de Atendimento (Clínica Vida Plena, fictícia), uma entrevistadora colou suas anotações completas — com nome, idade e telefone — em uma ferramenta de IA e pediu: *"Resuma e diga se devo aprovar."*
+            scenario: `**Contexto:** após entrevistar a Candidata D para Coordenador(a) de Atendimento (Clínica Vida Plena, fictícia), uma entrevistadora colou suas anotações completas, com nome, idade e telefone, em uma ferramenta de IA e pediu: *"Resuma e diga se devo aprovar."*
 
 **Resumo gerado:**
 
@@ -557,26 +557,26 @@ refletir vieses. Sugira como reescrever em termos de evidências.
             ],
             hints: [
               'Há problemas em três dimensões: privacidade, vieses e papel indevido da IA.',
-              'Nome, idade e telefone foram expostos; idade e filhos são características pessoais irrelevantes e discriminatórias; "provavelmente com ajuda da equipe" e "parece pouco familiarizada" são interpretações sem evidência.',
+              'Nome, idade e telefone foram expostos, idade e filhos são características pessoais irrelevantes e discriminatórias."provavelmente com ajuda da equipe" e "parece pouco familiarizada" são interpretações sem evidência.',
               'A recomendação e o score inventado transferem a decisão para a IA. O novo pedido deve usar anotações anonimizadas, organizar evidências por competência e proibir notas e recomendações.',
             ],
             modelAnswer: `**Problemas:**
 1. **Privacidade:** nome, idade e telefone enviados à IA e reproduzidos no resumo.
-2. **Etarismo:** "ritmo mais lento, possivelmente pela idade" — interpretação discriminatória e sem evidência.
+2. **Etarismo:** "ritmo mais lento, possivelmente pela idade", interpretação discriminatória e sem evidência.
 3. **Minimização de mérito:** "provavelmente com ajuda da equipe" desvaloriza uma evidência sem base.
 4. **Impressão sem evidência:** "parece pouco familiarizada com tecnologia".
-5. **Situação familiar:** "dois filhos" é irrelevante e discriminatório (Lei 9.029/1995) — nem deveria estar nas anotações.
+5. **Situação familiar:** "dois filhos" é irrelevante e discriminatório (Lei 9.029/1995), nem deveria estar nas anotações.
 6. **Recomendação e score inventados:** a IA assumiu a decisão com uma métrica sem critérios.
 
 **Impacto:** a decisão poderia excluir injustamente uma candidata qualificada com base em idade e situação familiar, expondo a empresa a riscos jurídicos e éticos.
 
 **Pedido reformulado:** "Organize as anotações anonimizadas da Candidata D em tabela por competência (liderança, indicadores, conflitos), citando apenas evidências relatadas. Sinalize competências sem evidência suficiente e trechos que não descrevam comportamentos relacionados à função. Não atribua notas, não faça recomendação e não acrescente interpretações."
 
-**Regra de processo:** anotações apenas sobre evidências; anonimização obrigatória; uso exclusivo de ferramentas aprovadas; decisões registradas pelos entrevistadores com base na escala.`,
+**Regra de processo:** anotações apenas sobre evidências, anonimização obrigatória, uso exclusivo de ferramentas aprovadas, decisões registradas pelos entrevistadores com base na escala.`,
             maxAttempts: 4,
             passingScore: 70,
             rubric: {
-              title: 'Rubrica — Análise de resumo de entrevista',
+              title: 'Rubrica, Análise de resumo de entrevista',
               description: 'Avalia a identificação de vieses, problemas de privacidade e papel indevido da IA.',
               criteria: [
                 {
@@ -615,7 +615,7 @@ refletir vieses. Sugira como reescrever em termos de evidências.
       ],
       quiz: {
         kind: 'MODULE_QUIZ',
-        title: 'Avaliação do módulo 2 — Evidências e vieses',
+        title: 'Avaliação do módulo 2, Evidências e vieses',
         description: 'Verifique sua compreensão sobre consolidação de evidências e vieses.',
         passingScore: 60,
         maxAttempts: 3,
@@ -648,7 +648,7 @@ refletir vieses. Sugira como reescrever em termos de evidências.
             type: 'TRUE_FALSE',
             competencyKey: 'workflow_design',
             prompt: 'No fluxo de consolidação, a IA deve atribuir a nota final de cada candidato.',
-            explanation: 'A IA organiza evidências; as notas e decisões são dos entrevistadores.',
+            explanation: 'A IA organiza evidências, as notas e decisões são dos entrevistadores.',
             options: [
               { label: 'Verdadeiro', isCorrect: false },
               { label: 'Falso', isCorrect: true },
@@ -660,7 +660,7 @@ refletir vieses. Sugira como reescrever em termos de evidências.
   ],
   finalAssessment: {
     kind: 'FINAL',
-    title: 'Avaliação final — Entrevistas estruturadas',
+    title: 'Avaliação final, Entrevistas estruturadas',
     description: 'Seis questões sobre as competências do curso. Nota mínima: 70%.',
     passingScore: 70,
     maxAttempts: 2,

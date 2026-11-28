@@ -1,4 +1,4 @@
-// Impulso AI — modelo de dados relacional
+// Impulso AI, modelo de dados relacional
 // Convenções: UUIDs, timestamps em UTC, conteúdo de cursos versionado (CourseVersion)
 // para preservar a integridade histórica de tentativas e avaliações.
 

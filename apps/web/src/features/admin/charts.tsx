@@ -63,7 +63,7 @@ export function ThreeMoments({ diagnostic, during, final, gain, normalized, note
 
 export function EvolutionChart({ data, title = 'Evolução de aprendizagem', className }: { data: Charts['learningEvolution']; title?: string; className?: string }) {
   return (
-    <ChartCard title={title} description="Médias em três momentos (escala 0–100)" empty={data.every((d) => d.score === null)} className={className}>
+    <ChartCard title={title} description="Médias em três momentos (escala 0-100)" empty={data.every((d) => d.score === null)} className={className}>
       <ResponsiveContainer>
         <LineChart data={data} margin={{ top: 10, right: 16, left: -16, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />

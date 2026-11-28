@@ -27,7 +27,7 @@ function signalScore(text: string, terms: string[]): number {
 }
 
 /**
- * Avaliador determinístico baseado em rubrica. Não substitui uma LLM — serve para
+ * Avaliador determinístico baseado em rubrica. Não substitui uma LLM, serve para
  * demonstração sem chave de API e como fallback quando o provedor está indisponível.
  */
 export function evaluateDeterministically(input: EvaluationInput): EvaluationOutput {
@@ -76,7 +76,7 @@ export function evaluateDeterministically(input: EvaluationInput): EvaluationOut
       const c = input.rubric.find((r) => r.key === s.criterionId);
       return c?.indicators[0] ? `${c.name}: ${c.indicators[0]}` : `Aprofunde o critério ${nameOf(s.criterionId).toLowerCase()}.`;
     });
-  if (sensitive.length) improvements.unshift(`Remova dados pessoais (${sensitive.join(', ')}) — utilize sempre informações fictícias ou anonimizadas.`);
+  if (sensitive.length) improvements.unshift(`Remova dados pessoais (${sensitive.join(', ')}), utilize apenas informações anonimizadas.`);
 
   const weakestIdx = input.rubric.findIndex((c) => c.key === sorted[sorted.length - 1]?.criterionId);
   const questions = input.activity.socraticQuestions;

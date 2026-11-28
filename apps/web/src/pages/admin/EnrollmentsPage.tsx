@@ -58,7 +58,7 @@ export default function EnrollmentsPage() {
     <div>
       <PageHeader
         title="Alocações"
-        description="Atribua cursos individualmente, para vários participantes ou para turmas inteiras. Alocações duplicadas na mesma versão são evitadas automaticamente."
+        description="Atribua cursos a participantes ou turmas."
         actions={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus /> Nova alocação
@@ -124,7 +124,7 @@ export default function EnrollmentsPage() {
                   <TableCell className="text-sm">
                     {r.course.title} <Badge variant="outline">v{r.courseVersion.versionNumber}</Badge>
                   </TableCell>
-                  <TableCell className="text-sm">{r.cohort?.name ?? '—'}</TableCell>
+                  <TableCell className="text-sm">{r.cohort?.name ?? '-'}</TableCell>
                   <TableCell>
                     <EnrollmentStatusBadge status={r.status} />
                   </TableCell>
@@ -138,8 +138,8 @@ export default function EnrollmentsPage() {
                     {formatPct(r.initialScore)} → {formatPct(r.finalScore)}
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-xs">{formatDate(r.startDate)}</TableCell>
-                  <TableCell className="whitespace-nowrap text-xs">{r.dueDate ? formatDate(r.dueDate) : '—'}</TableCell>
-                  <TableCell className="whitespace-nowrap text-xs">{r.completedAt ? formatDate(r.completedAt) : '—'}</TableCell>
+                  <TableCell className="whitespace-nowrap text-xs">{r.dueDate ? formatDate(r.dueDate) : '-'}</TableCell>
+                  <TableCell className="whitespace-nowrap text-xs">{r.completedAt ? formatDate(r.completedAt) : '-'}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>

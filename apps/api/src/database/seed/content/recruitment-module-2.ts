@@ -3,7 +3,7 @@ import type { SeedModule } from './types';
 export const recruitmentModule2: SeedModule = {
   title: 'Engenharia de prompts',
   description:
-    'Aprenda a estruturar instruções claras para a IA: contexto, objetivo, restrições, exemplos e formato de saída — e a refinar o resultado de forma iterativa.',
+    'Aprenda a estruturar instruções claras para a IA: contexto, objetivo, restrições, exemplos e formato de saída, e a refinar o resultado de forma iterativa.',
   objectives: [
     'Identificar os elementos de um prompt bem estruturado.',
     'Contextualizar pedidos com informações relevantes e sem dados pessoais.',
@@ -28,7 +28,7 @@ Uma estrutura prática, fácil de lembrar, tem seis elementos:
 | **Papel** | Quem a IA deve "ser"? | "Atue como especialista em recrutamento de tecnologia." |
 | **Contexto** | Qual é a situação? | "Empresa de logística de médio porte, time de dados em expansão." |
 | **Objetivo** | O que exatamente você quer? | "Criar uma descrição de vaga para atrair candidatos." |
-| **Restrições** | O que deve ou não ser feito? | "Até 300 palavras; linguagem inclusiva; sem jargões." |
+| **Restrições** | O que deve ou não ser feito? | "Até 300 palavras, linguagem inclusiva, sem jargões." |
 | **Exemplos** | Há um modelo a seguir? | "Siga o tom deste anúncio anterior: ..." |
 | **Formato de saída** | Como a resposta deve vir? | "Em tópicos: Sobre a empresa, Responsabilidades, Requisitos." |
 
@@ -38,13 +38,13 @@ Nem todo prompt precisa dos seis elementos. Mas **contexto** e **objetivo** quas
 
 Contexto é tudo aquilo que a IA não tem como adivinhar:
 
-- segmento e porte da empresa;
-- nível de senioridade da vaga;
-- tecnologias, ferramentas ou processos envolvidos;
-- público que vai ler o texto;
+- segmento e porte da empresa
+- nível de senioridade da vaga
+- tecnologias, ferramentas ou processos envolvidos
+- público que vai ler o texto
 - cultura e tom de comunicação da empresa.
 
-**Atenção:** contexto **não** significa dados pessoais. Para obter uma boa descrição de vaga, você não precisa — e não deve — inserir nomes, CPF ou currículos de pessoas reais.
+**Atenção:** contexto **não** significa dados pessoais. Para obter uma boa descrição de vaga, você não precisa, e não deve, inserir nomes, CPF ou currículos de pessoas reais.
 
 ## Definição de objetivos
 
@@ -63,7 +63,7 @@ Use a fórmula como ponto de partida, não como regra rígida. O mais importante
 
 Quando um gestor pede "preciso de alguém para o time", você faz várias perguntas antes de abrir a vaga: qual cargo, qual nível, quais habilidades, qual salário, presencial ou remoto?
 
-Com a IA é igual — só que **ela não faz essas perguntas sozinha**. Você precisa antecipá-las.
+Com a IA é igual, só que **ela não faz essas perguntas sozinha**. Você precisa antecipá-las.
 
 Antes de escrever um prompt, responda mentalmente:
 1. **O que** eu quero que seja produzido?
@@ -76,11 +76,11 @@ Se você responder a essas quatro perguntas no seu pedido, já estará escrevend
 
 Em ferramentas e APIs, é comum separar:
 
-- **instrução de sistema** (regras permanentes: papel, tom, restrições éticas);
-- **instrução do usuário** (a tarefa específica);
+- **instrução de sistema** (regras permanentes: papel, tom, restrições éticas)
+- **instrução do usuário** (a tarefa específica)
 - **dados de entrada** (o material a ser processado).
 
-Uma boa prática é **delimitar claramente os dados**, por exemplo entre marcadores como "### ANOTAÇÕES DO GESTOR ###". Isso reduz o risco de o modelo confundir dados com instruções — inclusive de textos que contenham comandos maliciosos (*prompt injection*).
+Uma boa prática é **delimitar claramente os dados**, por exemplo entre marcadores como "### ANOTAÇÕES DO GESTOR ###". Isso reduz o risco de o modelo confundir dados com instruções, inclusive de textos que contenham comandos maliciosos (*prompt injection*).
 
 Outras técnicas úteis:
 - **Decomposição**: dividir tarefas complexas em etapas (primeiro extrair requisitos, depois redigir).
@@ -105,15 +105,15 @@ Contexto: somos uma rede fictícia de clínicas odontológicas com
 Objetivo: criar um anúncio para Analista de RH Pleno, focado em
 recrutamento de profissionais de saúde e integração de novos
 colaboradores.
-Restrições: até 250 palavras; linguagem inclusiva; não mencionar
-idade, gênero ou aparência; não inventar benefícios.
+Restrições: até 250 palavras, linguagem inclusiva, não mencionar
+idade, gênero ou aparência, não inventar benefícios.
 Formato: título, parágrafo de abertura, "O que você vai fazer"
 (5 tópicos), "O que buscamos" (5 tópicos) e chamada final.
 ~~~
 
 **Resultado esperado:** um anúncio com seções claras, coerente com o setor de saúde e sem exigências discriminatórias.
 
-Observe a restrição "não inventar benefícios": como a IA pode alucinar, você deixa claro que benefícios só devem aparecer se forem informados — e os adiciona você mesmo depois de confirmar com a empresa.`,
+Observe a restrição "não inventar benefícios": como a IA pode alucinar, você deixa claro que benefícios só devem aparecer se forem informados, e os adiciona você mesmo depois de confirmar com a empresa.`,
       reflectionPrompt:
         'Pegue um pedido que você faria a uma IA no seu trabalho. Quais dos seis elementos (papel, contexto, objetivo, restrições, exemplos, formato) estariam faltando?',
       keyTakeaways: [
@@ -135,7 +135,7 @@ Restrições delimitam o espaço de resposta. Elas podem tratar de:
 - **Tamanho**: "até 200 palavras", "no máximo 6 perguntas".
 - **Tom**: "acolhedor e profissional", "direto, sem jargões".
 - **Conteúdo proibido**: "não mencione idade, gênero, estado civil ou aparência".
-- **Fidelidade às fontes**: "use apenas as informações fornecidas; se faltar algo, escreva 'a confirmar'".
+- **Fidelidade às fontes**: "use apenas as informações fornecidas, se faltar algo, escreva 'a confirmar'".
 - **Público**: "o texto será lido por candidatos sem formação técnica".
 
 Restrições de fidelidade são especialmente valiosas em recrutamento, porque reduzem a chance de a IA inventar requisitos, benefícios ou dados.
@@ -154,8 +154,8 @@ Exemplo:
 ~~~
 
 Cuidados:
-- use exemplos **fictícios** ou anonimizados;
-- o modelo tende a copiar o padrão do exemplo — inclusive seus defeitos.
+- use exemplos **fictícios** ou anonimizados
+- o modelo tende a copiar o padrão do exemplo, inclusive seus defeitos.
 
 ## Formatos de saída
 
@@ -178,24 +178,24 @@ Competência | Pergunta de entrevista | O que observar na resposta.
 
 ## Combinando tudo
 
-Restrições, exemplos e formato trabalham juntos. Um prompt com contexto rico, mas sem formato, pode gerar um texto difícil de revisar. Um prompt com formato perfeito, mas sem restrições, pode gerar conteúdo inadequado. O equilíbrio vem com a prática — e com o refinamento, que veremos na próxima aula.`,
+Restrições, exemplos e formato trabalham juntos. Um prompt com contexto rico, mas sem formato, pode gerar um texto difícil de revisar. Um prompt com formato perfeito, mas sem restrições, pode gerar conteúdo inadequado. O equilíbrio vem com a prática, e com o refinamento, que veremos na próxima aula.`,
       beginnerSupport: `### Restrições são como as regras de um jogo
 
 Se você pedir a uma pessoa "escreva um texto sobre a vaga", ela pode escrever uma página inteira, em qualquer tom. Se você disser "escreva **um parágrafo**, em **tom acolhedor**, **sem mencionar salário**", ela sabe exatamente o que fazer.
 
 Três restrições que valem quase sempre em recrutamento:
-1. **Tamanho** — quanto texto você quer.
-2. **Tom** — como o texto deve soar.
-3. **"Não invente"** — peça para a IA usar apenas as informações que você deu.
+1. **Tamanho**, quanto texto você quer.
+2. **Tom**, como o texto deve soar.
+3. **"Não invente"**, peça para a IA usar apenas as informações que você deu.
 
 E se você tem um texto de que gosta, **mostre como exemplo**: a IA aprende o estilo rapidamente.`,
       advancedDeepDive: `### Aprofundamento: saídas estruturadas e validação
 
 Em integrações (por exemplo, enviar critérios de avaliação para uma planilha ou sistema), é comum pedir saídas em **JSON** com campos definidos. Boas práticas:
 
-- descreva o esquema esperado (campos, tipos, valores permitidos);
-- peça que campos desconhecidos fiquem vazios em vez de inventados;
-- **valide** a saída automaticamente antes de usá-la — modelos podem omitir campos ou mudar nomes;
+- descreva o esquema esperado (campos, tipos, valores permitidos)
+- peça que campos desconhecidos fiquem vazios em vez de inventados
+- **valide** a saída automaticamente antes de usá-la, modelos podem omitir campos ou mudar nomes
 - tenha uma estratégia de nova tentativa limitada em caso de saída inválida.
 
 Sobre exemplos (*few-shot*): variar os exemplos evita que o modelo copie detalhes irrelevantes. Exemplos enviesados (ex.: todos os candidatos-modelo com o mesmo perfil demográfico) **transmitem viés** para a saída. Prefira exemplos neutros e focados em comportamento e competências.`,
@@ -205,11 +205,11 @@ Sobre exemplos (*few-shot*): variar os exemplos evita que o modelo copie detalhe
 
 ~~~
 Contexto: vaga fictícia de Analista de Atendimento ao Cliente
-Júnior em uma empresa de telecomunicações; atendimento por chat
+Júnior em uma empresa de telecomunicações, atendimento por chat
 e telefone, metas de satisfação do cliente.
 Objetivo: montar um roteiro de entrevista comportamental.
-Restrições: 5 perguntas; foco em comunicação, empatia e resolução
-de problemas; nenhuma pergunta sobre vida pessoal, idade, família
+Restrições: 5 perguntas, foco em comunicação, empatia e resolução
+de problemas, nenhuma pergunta sobre vida pessoal, idade, família
 ou religião.
 Formato: tabela com as colunas Competência | Pergunta |
 Sinais de uma boa resposta.
@@ -222,7 +222,7 @@ Sinais de uma boa resposta.
 | Empatia | Conte sobre uma vez em que um cliente estava muito insatisfeito. Como você conduziu a conversa? | Descreve escuta ativa, reconhece a emoção do cliente, apresenta solução concreta |
 | Resolução de problemas | Descreva um problema que você resolveu sem ter todas as informações. | Explica como buscou informações, priorizou e verificou o resultado |
 
-O formato em tabela permite que o gestor use o roteiro direto na entrevista — e a restrição sobre vida pessoal protege o processo contra perguntas inadequadas.`,
+O formato em tabela permite que o gestor use o roteiro direto na entrevista, e a restrição sobre vida pessoal protege o processo contra perguntas inadequadas.`,
       reflectionPrompt:
         'Qual restrição você considera indispensável incluir em prompts relacionados a candidatos? Por quê?',
       keyTakeaways: [
@@ -241,10 +241,10 @@ O formato em tabela permite que o gestor use o roteiro direto na entrevista — 
 
 Usar IA bem é um processo de **conversa e ajuste**. O ciclo de refinamento tem quatro passos:
 
-1. **Pedir** — escrever o prompt inicial.
-2. **Avaliar** — comparar o resultado com o que você precisa.
-3. **Diagnosticar** — identificar o que faltou no pedido (contexto, restrição, formato?).
-4. **Ajustar** — reescrever o prompt ou pedir mudanças específicas.
+1. **Pedir**, escrever o prompt inicial.
+2. **Avaliar**, comparar o resultado com o que você precisa.
+3. **Diagnosticar**, identificar o que faltou no pedido (contexto, restrição, formato?).
+4. **Ajustar**, reescrever o prompt ou pedir mudanças específicas.
 
 ## Como avaliar uma resposta
 
@@ -272,7 +272,7 @@ Faça a si mesmo perguntas objetivas:
 - **Ajuste pontual**: "Mantenha tudo, mas reduza os requisitos para os 5 essenciais." Bom quando o resultado está quase lá.
 - **Reescrita do prompt**: quando a base está errada, recomece com um prompt melhor estruturado. Isso também gera um modelo reutilizável para próximas vagas.
 
-## Peça ajuda à própria IA — com critério
+## Peça ajuda à própria IA, com critério
 
 Você pode pedir: "Que informações adicionais você precisaria para melhorar este texto?". A IA costuma listar lacunas úteis. Mas **quem decide** quais informações são verdadeiras e relevantes é você.
 
@@ -285,7 +285,7 @@ Quando você testa uma receita nova e o bolo fica seco, você não desiste de co
 
 Com a IA é igual. Se a resposta não ficou boa:
 1. Descubra **o que** não ficou bom (muito longo? genérico? tom errado?).
-2. Diga isso à IA de forma específica: "Está longo demais; resuma em 5 tópicos."
+2. Diga isso à IA de forma específica: "Está longo demais, resuma em 5 tópicos."
 3. Compare a nova versão com a anterior.
 
 Evite pedidos vagos como "melhore isso". Prefira dizer **o que** melhorar e **como**.`,
@@ -298,7 +298,7 @@ Para prompts que serão usados repetidamente pelo time, vale tratar o refinament
 - **Comparação de versões**: altere uma variável por vez (contexto, exemplo, formato) para entender o efeito de cada mudança.
 - **Registro de versões**: mantenha histórico do prompt e das mudanças, como faria com um documento oficial.
 
-Essa abordagem reduz a dependência de "acertos de sorte" e torna o uso de IA auditável — um ponto importante em processos seletivos.`,
+Essa abordagem reduz a dependência de "acertos de sorte" e torna o uso de IA auditável, um ponto importante em processos seletivos.`,
       contextContent: `### Um ciclo de refinamento real (fictício)
 
 **Versão 1:**
@@ -323,8 +323,8 @@ modelo híbrido em São Paulo.
 
 ~~~
 Mantenha o conteúdo, mas: limite a 6 requisitos essenciais e
-3 desejáveis; use linguagem neutra em gênero; não inclua
-benefícios (vou adicioná-los depois); organize em seções:
+3 desejáveis, use linguagem neutra em gênero, não inclua
+benefícios (vou adicioná-los depois), organize em seções:
 Sobre o time, Responsabilidades, Requisitos, Diferenciais.
 ~~~
 
@@ -332,9 +332,9 @@ Sobre o time, Responsabilidades, Requisitos, Diferenciais.
 
 Em três iterações, o recrutador passou de um texto inutilizável para um rascunho pronto para revisão do gestor.`,
       reflectionPrompt:
-        'Quando você recebe uma resposta ruim de uma IA, qual é o seu primeiro impulso? Como o ciclo pedir–avaliar–diagnosticar–ajustar mudaria essa reação?',
+        'Quando você recebe uma resposta ruim de uma IA, qual é o seu primeiro impulso? Como o ciclo pedir-avaliar-diagnosticar-ajustar mudaria essa reação?',
       keyTakeaways: [
-        'O primeiro resultado é um rascunho; o refinamento faz parte do processo.',
+        'O primeiro resultado é um rascunho, o refinamento faz parte do processo.',
         'Diagnostique o que faltou no pedido antes de ajustar.',
         'Ajustes específicos funcionam melhor do que "melhore isso".',
         'Bons prompts devem virar modelos reutilizáveis para o time.',
@@ -354,7 +354,7 @@ Depois do prompt, explique em 2 ou 3 frases **por que** a sua versão é melhor 
 
 - Empresa de tecnologia para gestão de frotas, com cerca de 300 colaboradores.
 - Vaga: Desenvolvedor(a) Front-end **Pleno**.
-- Tecnologias: React, TypeScript e testes automatizados; desejável experiência com mapas e geolocalização.
+- Tecnologias: React, TypeScript e testes automatizados, desejável experiência com mapas e geolocalização.
 - Time de 6 pessoas, trabalho em squads com metodologia ágil.
 - Modelo de trabalho: híbrido, 2 dias por semana no escritório em Belo Horizonte.
 - A gestora quer atrair mais diversidade para o time e pediu um texto acolhedor.
@@ -379,7 +379,7 @@ Depois do prompt, explique em 2 ou 3 frases **por que** a sua versão é melhor 
         hints: [
           'Compare o prompt original com as informações do cenário: quais delas a IA não teria como adivinhar?',
           'Use a fórmula Papel + Contexto + Objetivo + Restrições + Formato. Senioridade, tecnologias e modelo híbrido são contexto essencial.',
-          'Inclua restrições como "linguagem inclusiva e neutra em gênero", "até 300 palavras" e "não mencione benefícios — serão adicionados depois", e peça seções como Sobre o time, Responsabilidades, Requisitos e Diferenciais.',
+          'Inclua restrições como "linguagem inclusiva e neutra em gênero", "até 300 palavras" e "não mencione benefícios, serão adicionados depois", e peça seções como Sobre o time, Responsabilidades, Requisitos e Diferenciais.',
         ],
         modelAnswer: `**Prompt de referência:**
 
@@ -391,30 +391,30 @@ Contexto: a NovaRota Mobilidade (empresa fictícia) desenvolve
 soluções de gestão de frotas e tem cerca de 300 colaboradores.
 Estamos contratando uma pessoa Desenvolvedora Front-end Pleno para
 um squad de 6 pessoas que trabalha com metodologia ágil. Stack:
-React, TypeScript e testes automatizados; experiência com mapas e
+React, TypeScript e testes automatizados, experiência com mapas e
 geolocalização é desejável. Modelo híbrido: 2 dias por semana no
 escritório em Belo Horizonte.
 
 Objetivo: escrever uma descrição de vaga acolhedora que atraia
 profissionais diversos e deixe claro o dia a dia do cargo.
 
-Restrições: até 300 palavras; linguagem inclusiva e neutra em
-gênero; separar requisitos obrigatórios e desejáveis (no máximo 5
-de cada); não mencionar benefícios nem salário (serão incluídos
-pelo RH); não inventar informações que não estejam acima.
+Restrições: até 300 palavras, linguagem inclusiva e neutra em
+gênero, separar requisitos obrigatórios e desejáveis (no máximo 5
+de cada), não mencionar benefícios nem salário (serão incluídos
+pelo RH), não inventar informações que não estejam acima.
 
 Formato: Título, Sobre a NovaRota, Sobre o time, O que você vai
 fazer, Requisitos, Diferenciais, Convite final incentivando
 candidaturas de grupos sub-representados.
 ~~~
 
-**Por que é melhor:** o prompt fornece senioridade, tecnologias, contexto do time e modelo de trabalho — informações que a IA não poderia adivinhar. As restrições evitam benefícios inventados e linguagem excludente, e o formato facilita a revisão pela gestora.
+**Por que é melhor:** o prompt fornece senioridade, tecnologias, contexto do time e modelo de trabalho, informações que a IA não poderia adivinhar. As restrições evitam benefícios inventados e linguagem excludente, e o formato facilita a revisão pela gestora.
 
 *Observação:* o resultado ainda deve ser revisado com a gestora antes da publicação.`,
         maxAttempts: 4,
         passingScore: 70,
         rubric: {
-          title: 'Rubrica — Engenharia de prompts para descrição de vaga',
+          title: 'Rubrica, Engenharia de prompts para descrição de vaga',
           description: 'Avalia a qualidade estrutural do prompt e a consciência sobre riscos.',
           criteria: [
             {
@@ -481,7 +481,7 @@ candidaturas de grupos sub-representados.
   ],
   quiz: {
     kind: 'MODULE_QUIZ',
-    title: 'Avaliação do módulo 2 — Engenharia de prompts',
+    title: 'Avaliação do módulo 2, Engenharia de prompts',
     description: 'Verifique sua compreensão sobre estrutura, restrições, formatos e refinamento de prompts.',
     passingScore: 60,
     maxAttempts: 3,
@@ -507,7 +507,7 @@ candidaturas de grupos sub-representados.
         options: [
           { label: 'Pedir "melhore o texto".', isCorrect: false, score: 10 },
           {
-            label: 'Acrescentar: "Use apenas as informações fornecidas; não mencione benefícios — serão incluídos pelo RH."',
+            label: 'Acrescentar: "Use apenas as informações fornecidas, não mencione benefícios, serão incluídos pelo RH."',
             isCorrect: true,
             score: 100,
           },
@@ -519,7 +519,7 @@ candidaturas de grupos sub-representados.
         type: 'TRUE_FALSE',
         prompt: 'Exemplos incluídos no prompt (few-shot) podem transmitir vieses para o resultado gerado.',
         competencyKey: 'responsible_ai',
-        explanation: 'O modelo tende a reproduzir padrões dos exemplos — inclusive vieses. Use exemplos neutros e fictícios.',
+        explanation: 'O modelo tende a reproduzir padrões dos exemplos, inclusive vieses. Use exemplos neutros e fictícios.',
         options: [
           { label: 'Verdadeiro', isCorrect: true },
           { label: 'Falso', isCorrect: false },

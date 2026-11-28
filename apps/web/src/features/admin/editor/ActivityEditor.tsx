@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input, Textarea } from '@/components/ui/input';
+import { Input } from '@/components/ui/input';
 import { Field, Label } from '@/components/ui/label';
 import { api, errorMessage } from '@/lib/api';
 import type { Activity } from '@/types/admin';
@@ -58,7 +58,7 @@ export function RubricEditor({ value, onChange, disabled }: { value: ActivityInp
         </Field>
       </div>
       <p className="text-xs text-muted-foreground">
-        A IA apenas sugere a nota de cada critério (0–100). Pesos e critérios são definidos aqui e a nota ponderada é calculada pelo sistema. Soma dos pesos: <strong>{totalWeight.toFixed(1)}</strong>.
+        Os pesos definem a nota final. Soma dos pesos: <strong>{totalWeight.toFixed(1)}</strong>.
       </p>
       {value.criteria.map((c, i) => (
         <div key={i} className="space-y-3 rounded-lg border bg-muted/20 p-3">
@@ -135,7 +135,7 @@ export function ActivityEditor({ courseId, lessonId, activity, disabled }: { cou
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Atividade prática</CardTitle>
-          <CardDescription>Esta aula não possui atividade. Aulas sem atividade são concluídas com a reflexão do participante.</CardDescription>
+          <CardDescription>Esta aula não possui atividade prática.</CardDescription>
         </CardHeader>
         {!disabled && (
           <CardContent>
@@ -181,10 +181,10 @@ export function ActivityEditor({ courseId, lessonId, activity, disabled }: { cou
             </Field>
           </div>
           <MarkdownField label="Enunciado" value={v.instructions} onChange={(x) => set({ instructions: x })} rows={4} disabled={disabled} />
-          <MarkdownField label="Cenário (use apenas dados fictícios)" value={v.scenario} onChange={(x) => set({ scenario: x })} rows={5} disabled={disabled} />
+          <MarkdownField label="Cenário" value={v.scenario} onChange={(x) => set({ scenario: x })} rows={5} disabled={disabled} />
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-1.5">
-              <Label>Passos guiados (níveis 1–2)</Label>
+              <Label>Passos guiados (níveis 1-2)</Label>
               <ListEditor value={v.guidedSteps} onChange={(x) => set({ guidedSteps: x })} addLabel="Adicionar passo" disabled={disabled} max={10} />
             </div>
             <div className="space-y-1.5">
@@ -198,11 +198,11 @@ export function ActivityEditor({ courseId, lessonId, activity, disabled }: { cou
             <div className="space-y-1.5">
               <Label>Palavras-chave esperadas</Label>
               <ListEditor value={v.expectedKeywords ?? []} onChange={(x) => set({ expectedKeywords: x })} addLabel="Adicionar palavra-chave" disabled={disabled} max={30} />
-              <p className="text-xs text-muted-foreground">Usadas pelo avaliador demonstrativo e como referência de fallback.</p>
+              <p className="text-xs text-muted-foreground">Referência para a avaliação automática.</p>
             </div>
           </div>
-          <MarkdownField label="Desafio avançado (níveis 3–4)" value={v.advancedChallenge ?? ''} onChange={(x) => set({ advancedChallenge: x })} rows={3} disabled={disabled} />
-          <MarkdownField label="Solução comentada (confidencial — liberada após tentativas)" value={v.modelAnswer} onChange={(x) => set({ modelAnswer: x })} rows={6} disabled={disabled} />
+          <MarkdownField label="Desafio avançado (níveis 3-4)" value={v.advancedChallenge ?? ''} onChange={(x) => set({ advancedChallenge: x })} rows={3} disabled={disabled} />
+          <MarkdownField label="Solução comentada (liberada após tentativas)" value={v.modelAnswer} onChange={(x) => set({ modelAnswer: x })} rows={6} disabled={disabled} />
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Tentativas máximas">
               <Input type="number" min={1} max={10} value={v.maxAttempts} onChange={(e) => set({ maxAttempts: Number(e.target.value) })} />

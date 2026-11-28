@@ -23,7 +23,7 @@ export default function CourseNewPage() {
     <div className="mx-auto max-w-4xl">
       <PageHeader
         title="Novo curso"
-        description="Defina as informações gerais. Em seguida, você estruturará módulos, aulas, diagnóstico e avaliações no editor."
+        description="Defina as informações gerais do curso."
         breadcrumbs={[{ label: 'Cursos', to: '/admin/courses' }, { label: 'Novo curso' }]}
       />
       <CourseMetaForm defaultValues={emptyCourseMeta} onSubmit={submit} submitLabel="Criar rascunho" />

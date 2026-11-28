@@ -27,7 +27,7 @@ describe('pontuação de questões', () => {
     expect(scoreQuestion(scenario, { questionId: 'q', selectedOptionIds: ['b'] }).score).toBe(60);
   });
 
-  it('converte Likert 1–5 para 0–100', () => {
+  it('converte Likert 1-5 para 0-100', () => {
     const likert = q({ type: 'LIKERT', options: [], selfReported: true });
     expect(scoreQuestion(likert, { questionId: 'q', likertValue: 1 }).score).toBe(0);
     expect(scoreQuestion(likert, { questionId: 'q', likertValue: 5 }).score).toBe(100);
