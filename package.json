@@ -1,17 +1,15 @@
 {
   "name": "impulso-ai",
   "private": true,
-  "version": "1.0.0",
-  "description": "Impulso AI, plataforma de capacitação em IA para profissionais de recrutamento e seleção",
+  "version": "2.0.0",
+  "description": "Impulso AI, curso prático e responsável de inteligência artificial para profissionais de RH",
   "packageManager": "pnpm@10.13.1",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @impulso/api --filter @impulso/web dev",
-    "dev:api": "pnpm --filter @impulso/api dev",
-    "dev:web": "pnpm --filter @impulso/web dev",
-    "build": "pnpm --filter @impulso/shared build && pnpm --filter @impulso/api build && pnpm --filter @impulso/web build",
+    "build": "pnpm --filter @impulso/api build && pnpm --filter @impulso/web build",
     "start": "pnpm --filter @impulso/api start",
     "db:local": "node scripts/local-postgres.mjs",
     "db:generate": "pnpm --filter @impulso/api prisma:generate",
@@ -34,7 +32,6 @@
     "embedded-postgres": "17.6.0-beta.15",
     "eslint": "^9.39.0",
     "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.0.0",
     "prettier": "^3.6.0",
     "prisma": "6.19.3",

@@ -1,13 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { prisma } from '../../src/database/prisma';
-import { ADMIN, Client, createStudent, ensureBaseData, getApp, PASSWORD } from './helpers';
+import { ADMIN, Client, createStudent, ensureAdmin, getApp, PASSWORD } from './helpers';
 
 let admin: Client;
-let courseId: string;
 
 beforeAll(async () => {
-  const base = await ensureBaseData();
-  courseId = base.course.id;
+  await ensureAdmin();
   admin = new Client(await getApp());
   await admin.login(ADMIN.email, ADMIN.password);
 });
@@ -16,114 +14,98 @@ afterAll(async () => {
 });
 
 describe('autenticação', () => {
-  it('recusa credenciais inválidas e aceita válidas com cookie HttpOnly', async () => {
+  it('recusa credenciais inválidas sem revelar se o e-mail existe', async () => {
     const c = new Client(await getApp());
-    expect((await c.login(ADMIN.email, 'errada')).statusCode).toBe(401);
-    const ok = await c.login(ADMIN.email, ADMIN.password);
-    expect(ok.statusCode).toBe(200);
-    expect(String(ok.headers['set-cookie'])).toMatch(/HttpOnly/i);
-    expect((await c.get('/api/auth/me')).json().data.user.role).toBe('SUPER_ADMIN');
+    const wrong = await c.login(ADMIN.email, 'senha-errada');
+    const unknown = await c.login('ninguem@teste.local', 'senha-errada');
+    expect(wrong.statusCode).toBe(401);
+    expect(unknown.json().error.message).toBe(wrong.json().error.message);
   });
 
-  it('exige autenticação e encerra a sessão no logout', async () => {
+  it('cria sessão em cookie HttpOnly e não expõe dados sensíveis', async () => {
     const c = new Client(await getApp());
-    expect((await c.get('/api/auth/me')).statusCode).toBe(401);
+    const res = await c.login(ADMIN.email, ADMIN.password);
+    expect(res.statusCode).toBe(200);
+    expect(String(res.headers['set-cookie'])).toMatch(/HttpOnly/i);
+    const me = await c.get('/api/auth/me');
+    expect(me.json().data.user).toMatchObject({ email: ADMIN.email, role: 'ADMIN' });
+    expect(me.body).not.toMatch(/passwordHash|AI_API_KEY/);
+  });
+
+  it('exige o cabeçalho anti-CSRF em requisições que alteram estado', async () => {
+    const c = new Client(await getApp());
+    const res = await c.req('POST', '/api/auth/login', { email: ADMIN.email, password: ADMIN.password }, { csrf: false });
+    expect(res.statusCode).toBe(403);
+  });
+
+  it('encerra a sessão no logout', async () => {
+    const c = new Client(await getApp());
     await c.login(ADMIN.email, ADMIN.password);
     await c.post('/api/auth/logout');
     expect((await c.get('/api/auth/me')).statusCode).toBe(401);
   });
 
-  it('bloqueia requisições que alteram estado sem cabeçalho anti-CSRF', async () => {
-    const res = await admin.req('POST', '/api/cohorts', { name: 'X' }, { csrf: false });
-    expect(res.statusCode).toBe(403);
+  it('troca a própria senha validando a senha atual', async () => {
+    const s = await createStudent(admin, 'Senha');
+    const c = new Client(await getApp());
+    await c.login(s.email, PASSWORD);
+    expect((await c.post('/api/auth/change-password', { currentPassword: 'errada', newPassword: 'NovaSenha123' })).statusCode).toBe(400);
+    expect((await c.post('/api/auth/change-password', { currentPassword: PASSWORD, newPassword: 'curta' })).statusCode).toBe(400);
+    const oldCookie = c.cookie;
+    const changed = await c.post('/api/auth/change-password', { currentPassword: PASSWORD, newPassword: 'NovaSenha123' });
+    expect(changed.statusCode).toBe(200);
+    // A sessão antiga é encerrada e uma nova é emitida para o dispositivo atual.
+    c.cookie = String(changed.headers['set-cookie']).split(';')[0];
+    expect((await c.get('/api/auth/me')).statusCode).toBe(200);
+    const stale = new Client(await getApp());
+    stale.cookie = oldCookie;
+    expect((await stale.get('/api/auth/me')).statusCode).toBe(401);
+    expect((await new Client(await getApp()).login(s.email, 'NovaSenha123')).statusCode).toBe(200);
+  });
+});
+
+describe('administração de participantes', () => {
+  it('cadastra participantes e impede e-mail duplicado ou senha fraca', async () => {
+    const s = await createStudent(admin, 'Cadastro');
+    const dup = await admin.post('/api/admin/participants', { name: 'Outra pessoa', email: s.email, password: PASSWORD });
+    expect(dup.statusCode).toBe(400);
+    expect(dup.json().error.code).toBe('EMAIL_IN_USE');
+    const weak = await admin.post('/api/admin/participants', { name: 'Fraca', email: 'fraca@teste.local', password: '12345678' });
+    expect(weak.statusCode).toBe(400);
+    expect(await prisma.auditLog.count({ where: { action: 'user.create', entityId: s.id } })).toBe(1);
   });
 
-  it('impede login de conta desativada', async () => {
-    const s = await createStudent(admin);
-    await admin.patch(`/api/users/${s.id}`, { status: 'INACTIVE' });
+  it('lista participantes com situação e busca', async () => {
+    const s = await createStudent(admin, 'Listagem');
+    const res = await admin.get(`/api/admin/participants?search=${encodeURIComponent(s.email)}`);
+    expect(res.statusCode).toBe(200);
+    const { participants, summary } = res.json().data;
+    expect(participants).toHaveLength(1);
+    expect(participants[0]).toMatchObject({ id: s.id, role: 'STUDENT', status: 'NOT_STARTED', level: null, percent: 0 });
+    expect(summary.students).toBeGreaterThanOrEqual(1);
+  });
+
+  it('desativa o acesso e encerra as sessões abertas', async () => {
+    const s = await createStudent(admin, 'Desativado');
+    const c = new Client(await getApp());
+    await c.login(s.email, PASSWORD);
+    expect((await admin.patch(`/api/admin/participants/${s.id}`, { active: false })).statusCode).toBe(200);
+    expect((await c.get('/api/auth/me')).statusCode).toBe(401);
     expect((await new Client(await getApp()).login(s.email, PASSWORD)).statusCode).toBe(401);
   });
-});
 
-describe('cursos: criação, edição e publicação', () => {
-  it('cria curso, adiciona conteúdo e só publica após validação', async () => {
-    const comp = await prisma.competency.findFirstOrThrow();
-    const created = await admin.post('/api/courses', {
-      title: 'Curso de Teste de Integração',
-      description: 'Curso criado nos testes de integração da plataforma.',
-      objectives: ['Aprender a testar'],
-      difficulty: 'BEGINNER',
-      estimatedHours: 1,
-      competencyIds: [comp.id],
-    });
-    expect(created.statusCode).toBe(201);
-    const id = created.json().data.id;
-
-    const blocked = await admin.post(`/api/courses/${id}/publish`);
-    expect(blocked.statusCode).toBe(422);
-    expect(blocked.json().error.details.issues.length).toBeGreaterThan(0);
-
-    const mod = await admin.post(`/api/courses/${id}/modules`, { title: 'Módulo 1', description: '', objectives: [] });
-    const moduleId = mod.json().data.id;
-    const lesson = await admin.post(`/api/courses/${id}/modules/${moduleId}/lessons`, {
-      title: 'Aula 1',
-      learnContent: 'Conteúdo teórico suficiente para a aula de teste de integração.',
-      competencies: [{ competencyId: comp.id, weight: 1 }],
-    });
-    expect(lesson.statusCode).toBe(201);
-    const lessonId = lesson.json().data.id;
-    const act = await admin.put(`/api/courses/${id}/lessons/${lessonId}/activity`, {
-      type: 'PROMPT_EXERCISE',
-      title: 'Atividade',
-      instructions: 'Escreva um prompt completo.',
-      rubric: { title: 'Rubrica', criteria: [{ key: 'clareza', name: 'Clareza', weight: 1 }] },
-    });
-    expect(act.statusCode).toBe(200);
-    const tf = { type: 'TRUE_FALSE', prompt: 'LLMs podem alucinar?', competencyId: comp.id, options: [{ label: 'Verdadeiro', isCorrect: true }, { label: 'Falso' }] };
-    expect((await admin.put(`/api/courses/${id}/assessments`, { kind: 'DIAGNOSTIC', title: 'Diagnóstico', questions: [tf] })).statusCode).toBe(200);
-    expect((await admin.put(`/api/courses/${id}/assessments`, { kind: 'FINAL', title: 'Final', questions: [tf] })).statusCode).toBe(200);
-
-    const published = await admin.post(`/api/courses/${id}/publish`);
-    expect(published.statusCode).toBe(200);
-    expect(published.json().data.versionNumber).toBe(1);
-
-    // Versões publicadas são imutáveis: editar exige um novo rascunho (v2).
-    expect((await admin.post(`/api/courses/${id}/modules`, { title: 'Novo' })).statusCode).toBe(409);
-    const draft = await admin.post(`/api/courses/${id}/versions`);
-    expect(draft.json().data.versionNumber).toBe(2);
-    const detail = (await admin.get(`/api/courses/${id}`)).json().data;
-    expect(detail.editable).toBe(true);
-    expect(detail.version.modules[0].lessons[0].activity.rubric.criteria).toHaveLength(1);
+  it('não permite que o administrador desative a si mesmo', async () => {
+    const me = (await admin.get('/api/auth/me')).json().data.user;
+    expect((await admin.patch(`/api/admin/participants/${me.id}`, { active: false })).statusCode).toBe(400);
   });
 
-  it('duplica um curso como novo rascunho', async () => {
-    const res = await admin.post(`/api/courses/${courseId}/duplicate`);
-    expect(res.statusCode).toBe(201);
-    const copy = (await admin.get(`/api/courses/${res.json().data.id}`)).json().data;
-    expect(copy.course.status).toBe('DRAFT');
-    expect(copy.version.modules).toHaveLength(6);
-  });
-});
-
-describe('participantes, turmas e alocações', () => {
-  it('importa CSV com relatório de erros', async () => {
-    const csv = 'nome,email,cargo\nPessoa Válida,valida.csv@teste.local,Analista\nSem Email,,Analista\nPessoa Válida 2,valida.csv@teste.local,Analista';
-    const dry = (await admin.post('/api/users/import', { csv, dryRun: true })).json().data;
-    expect(dry.created).toHaveLength(1);
-    expect(dry.errors).toHaveLength(2);
-    expect(await prisma.user.count({ where: { email: 'valida.csv@teste.local' } })).toBe(0);
-    const real = (await admin.post('/api/users/import', { csv })).json().data;
-    expect(real.created[0].temporaryPassword).toBeTruthy();
-  });
-
-  it('aloca individualmente e por turma sem duplicar a mesma versão', async () => {
-    const a = await createStudent(admin);
-    const b = await createStudent(admin);
-    const cohort = (await admin.post('/api/cohorts', { name: `Turma ${Date.now()}`, memberIds: [a.id, b.id] })).json().data;
-    const first = (await admin.post('/api/enrollments', { courseId, userIds: [a.id] })).json().data;
-    expect(first.created).toBe(1);
-    const second = (await admin.post('/api/enrollments', { courseId, cohortId: cohort.id })).json().data;
-    expect(second).toMatchObject({ created: 1, skippedExisting: 1 });
-    expect(await prisma.enrollment.count({ where: { userId: a.id, courseId } })).toBe(1);
+  it('bloqueia participantes nas rotas administrativas e administradores nas rotas do curso', async () => {
+    const s = await createStudent(admin, 'Bloqueio');
+    const c = new Client(await getApp());
+    await c.login(s.email, PASSWORD);
+    expect((await c.get('/api/admin/participants')).statusCode).toBe(403);
+    expect((await c.get(`/api/admin/participants/${s.id}`)).statusCode).toBe(403);
+    expect((await admin.get('/api/learning/course')).statusCode).toBe(403);
+    expect((await new Client(await getApp()).get('/api/learning/course')).statusCode).toBe(401);
   });
 });

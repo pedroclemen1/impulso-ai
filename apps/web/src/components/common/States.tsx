@@ -1,27 +1,29 @@
-import { AlertTriangle, Inbox, type LucideIcon } from 'lucide-react';
+import { AlertTriangle, Loader2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/misc';
 import { errorMessage } from '@/lib/api';
-import { cn } from '@/lib/utils';
 
-export function EmptyState({ icon: Icon = Inbox, title, description, action, className }: { icon?: LucideIcon; title: string; description?: ReactNode; action?: ReactNode; className?: string }) {
+export function FullPageLoader() {
   return (
-    <div className={cn('flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-12 text-center', className)}>
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-muted">
-        <Icon className="h-5 w-5 text-muted-foreground" />
-      </div>
-      <p className="font-medium">{title}</p>
-      {description && <p className="mt-1 max-w-md text-sm text-muted-foreground">{description}</p>}
-      {action && <div className="mt-4">{action}</div>}
+    <div className="flex min-h-screen items-center justify-center">
+      <Loader2 className="h-6 w-6 animate-spin text-primary" aria-label="Carregando" />
     </div>
   );
 }
 
-export function ErrorState({ error, onRetry, className }: { error: unknown; onRetry?: () => void; className?: string }) {
+export function Loading() {
   return (
-    <div className={cn('flex flex-col items-center justify-center rounded-xl border border-destructive/30 bg-destructive/5 px-6 py-10 text-center', className)}>
-      <AlertTriangle className="mb-2 h-6 w-6 text-destructive" />
+    <div className="flex items-center justify-center py-16" role="status">
+      <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden />
+      <span className="sr-only">Carregando</span>
+    </div>
+  );
+}
+
+export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
+  return (
+    <div role="alert" className="flex flex-col items-center rounded-xl border border-destructive/30 bg-destructive/5 px-6 py-10 text-center">
+      <AlertTriangle className="mb-2 h-6 w-6 text-destructive" aria-hidden />
       <p className="font-medium">Não foi possível carregar</p>
       <p className="mt-1 max-w-md text-sm text-muted-foreground">{errorMessage(error)}</p>
       {onRetry && (
@@ -33,26 +35,23 @@ export function ErrorState({ error, onRetry, className }: { error: unknown; onRe
   );
 }
 
-export function LoadingState({ rows = 3, className }: { rows?: number; className?: string }) {
-  return (
-    <div className={cn('space-y-4', className)} aria-busy="true" aria-label="Carregando">
-      <Skeleton className="h-8 w-1/3" />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-24" />
-        ))}
-      </div>
-      {Array.from({ length: rows }).map((_, i) => (
-        <Skeleton key={i} className="h-40" />
-      ))}
-    </div>
-  );
-}
-
-/** Renderiza estados de carregamento/erro de uma query de forma padronizada. */
-export function QueryState<T>({ query, children, loading }: { query: { data: T | undefined; isLoading: boolean; error: unknown; refetch: () => unknown }; children: (data: T) => ReactNode; loading?: ReactNode }) {
-  if (query.isLoading) return <>{loading ?? <LoadingState />}</>;
+/** Renderiza carregamento, erro ou o conteúdo de uma query. */
+export function QueryState<T>({ query, children }: { query: { data: T | undefined; isLoading: boolean; error: unknown; refetch: () => unknown }; children: (data: T) => ReactNode }) {
+  if (query.isLoading) return <Loading />;
   if (query.error) return <ErrorState error={query.error} onRetry={() => query.refetch()} />;
   if (query.data === undefined) return null;
   return <>{children(query.data)}</>;
+}
+
+export function Alert({ tone = 'error', children }: { tone?: 'error' | 'warning' | 'success'; children: ReactNode }) {
+  const styles = {
+    error: 'border-destructive/30 bg-destructive/5 text-destructive',
+    warning: 'border-warning/30 bg-warning/5 text-warning',
+    success: 'border-success/30 bg-success/5 text-success',
+  }[tone];
+  return (
+    <p role={tone === 'error' ? 'alert' : 'status'} className={`rounded-md border px-3 py-2 text-sm ${styles}`}>
+      {children}
+    </p>
+  );
 }

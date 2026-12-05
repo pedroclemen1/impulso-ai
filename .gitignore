@@ -1,11 +1,15 @@
 node_modules
 dist
-.env
-.env.local
-*.log
 coverage
 playwright-report
 test-results
 .pgdata
 .DS_Store
-apps/web/dist
+*.log
+
+# Segredos: nunca versionar arquivos de ambiente reais
+.env
+.env.*
+!.env.example
+*.pem
+*.key

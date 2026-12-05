@@ -20,19 +20,20 @@ export async function createSession(userId: string, meta: { ip?: string; userAge
 export async function resolveSession(token: string) {
   const session = await prisma.session.findUnique({
     where: { tokenHash: hashToken(token) },
-    include: { user: { select: { id: true, name: true, email: true, role: true, status: true } } },
+    include: { user: { select: { id: true, name: true, email: true, role: true, active: true } } },
   });
   if (!session || session.revokedAt) return null;
   const now = Date.now();
   const idleLimit = session.lastSeenAt.getTime() + env.SESSION_IDLE_MINUTES * 60_000;
-  if (session.expiresAt.getTime() <= now || idleLimit <= now || session.user.status !== 'ACTIVE') {
-    if (!session.revokedAt) await prisma.session.update({ where: { id: session.id }, data: { revokedAt: new Date() } });
+  if (session.expiresAt.getTime() <= now || idleLimit <= now || !session.user.active) {
+    await prisma.session.update({ where: { id: session.id }, data: { revokedAt: new Date() } });
     return null;
   }
   if (now - session.lastSeenAt.getTime() > TOUCH_INTERVAL_MS) {
     await prisma.session.update({ where: { id: session.id }, data: { lastSeenAt: new Date() } });
   }
-  return { sessionId: session.id, user: session.user, expiresAt: session.expiresAt };
+  const { active: _active, ...user } = session.user;
+  return { sessionId: session.id, user, expiresAt: session.expiresAt };
 }
 
 export async function revokeSession(token: string) {

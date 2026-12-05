@@ -2,20 +2,28 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
-export const badgeVariants = cva('inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors [&_svg]:size-3', {
+const badgeVariants = cva('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium [&_svg]:size-3', {
   variants: {
     variant: {
-      default: 'border-transparent bg-primary/10 text-primary',
-      secondary: 'border-transparent bg-secondary text-secondary-foreground',
-      outline: 'text-foreground',
-      success: 'border-transparent bg-success/10 text-success',
-      warning: 'border-transparent bg-warning/10 text-warning',
-      destructive: 'border-transparent bg-destructive/10 text-destructive',
-      muted: 'border-transparent bg-muted text-muted-foreground',
+      default: 'bg-primary/10 text-primary',
+      success: 'bg-success/10 text-success',
+      warning: 'bg-warning/10 text-warning',
+      muted: 'bg-muted text-muted-foreground',
     },
   },
   defaultVariants: { variant: 'default' },
 });
 
-export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {}
-export const Badge = ({ className, variant, ...props }: BadgeProps) => <span className={cn(badgeVariants({ variant }), className)} {...props} />;
+export const Badge = ({ className, variant, ...props }: React.HTMLAttributes<HTMLSpanElement> & VariantProps<typeof badgeVariants>) => (
+  <span className={cn(badgeVariants({ variant }), className)} {...props} />
+);
+
+/** Barra de progresso acessível (0 a 100). */
+export function ProgressBar({ value, label, className }: { value: number; label: string; className?: string }) {
+  const v = Math.min(100, Math.max(0, Math.round(value)));
+  return (
+    <div role="progressbar" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} aria-label={label} className={cn('h-2 w-full overflow-hidden rounded-full bg-muted', className)}>
+      <div className={cn('h-full rounded-full', v >= 100 ? 'bg-success' : 'bg-primary')} style={{ width: `${v}%` }} />
+    </div>
+  );
+}

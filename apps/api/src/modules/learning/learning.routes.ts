@@ -1,53 +1,57 @@
-import { consolidateSchema, stageUpdateSchema } from '@impulso/shared';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
+import { publicQuestions } from '../../content/questionnaire';
+import { LEVELS } from '../../content/types';
 import { currentUser, requireStudent } from '../../middlewares/auth';
 import { ok } from '../../shared/http';
-import { LearningPersonalizationService } from '../ai/services/learning-personalization.service';
-import { LearningService } from './learning.service';
+import { LearningService, trackOptions } from './learning.service';
 
-const courseParams = z.object({ courseId: z.string().uuid() });
-const lessonParams = courseParams.extend({ lessonId: z.string().uuid() });
+const lessonParams = z.object({ lessonId: z.string().regex(/^[a-z0-9-]{1,80}$/, 'Aula inválida') });
 
 export const learningRoutes: FastifyPluginAsyncZod = async (app) => {
   app.addHook('preHandler', requireStudent);
 
-  app.get('/dashboard', { schema: { tags: ['learning'], summary: 'Dashboard do estudante' } }, async (req) => ok(await LearningService.dashboard(currentUser(req).id)));
+  /** Questionário do primeiro acesso e resumo das trilhas. */
+  app.get('/onboarding', async () => ok({ questions: publicQuestions(), tracks: trackOptions() }));
 
-  app.get('/courses/:courseId', { schema: { tags: ['learning'], summary: 'Visão do curso, trilha personalizada e progresso', params: courseParams } }, async (req) =>
-    ok(await LearningService.courseOverview(currentUser(req).id, req.params.courseId)),
+  app.post(
+    '/onboarding',
+    {
+      schema: {
+        body: z.object({
+          answers: z.record(z.string().max(40), z.string().max(40)),
+          jobTitle: z.string().trim().max(120).optional(),
+        }),
+      },
+    },
+    async (req, reply) => reply.status(201).send(ok(await LearningService.onboard(currentUser(req).id, req.body))),
   );
 
-  app.get('/courses/:courseId/lessons/:lessonId', { schema: { tags: ['learning'], summary: 'Aula personalizada pelo nível do estudante', params: lessonParams } }, async (req) =>
-    ok(await LearningService.lesson(currentUser(req).id, req.params.courseId, req.params.lessonId)),
+  app.patch('/profile', { schema: { body: z.object({ level: z.enum(LEVELS) }) } }, async (req) =>
+    ok(await LearningService.changeLevel(currentUser(req).id, req.body.level)),
   );
 
-  app.patch('/courses/:courseId/lessons/:lessonId/stage', { schema: { tags: ['learning'], summary: 'Salva a etapa atual da aula', params: lessonParams, body: stageUpdateSchema } }, async (req) =>
-    ok(await LearningService.setStage(currentUser(req).id, req.params.courseId, req.params.lessonId, req.body.stage)),
+  app.get('/course', async (req) => ok(await LearningService.overview(currentUser(req).id)));
+
+  app.get('/lessons/:lessonId', { schema: { params: lessonParams } }, async (req) =>
+    ok(await LearningService.lesson(currentUser(req).id, req.params.lessonId)),
   );
 
   app.post(
-    '/courses/:courseId/lessons/:lessonId/personalized-example',
+    '/lessons/:lessonId/submissions',
     {
-      schema: { tags: ['learning'], summary: 'Gera exemplo contextualizado ao cargo do participante (IA)', params: lessonParams, body: z.object({ regenerate: z.boolean().default(false) }).default({}) },
+      schema: {
+        params: lessonParams,
+        body: z.object({
+          answer: z.string().trim().min(20, 'Escreva ao menos 20 caracteres.').max(6000, 'A resposta pode ter no máximo 6.000 caracteres.'),
+        }),
+      },
       config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
     },
-    async (req) => ok(await LearningPersonalizationService.personalizedExample(currentUser(req).id, req.params.courseId, req.params.lessonId, req.body?.regenerate)),
+    async (req, reply) => reply.status(201).send(ok(await LearningService.submit(currentUser(req).id, req.params.lessonId, req.body.answer, req.log))),
   );
 
-  app.post(
-    '/courses/:courseId/lessons/:lessonId/consolidate',
-    { schema: { tags: ['learning'], summary: 'Consolida a aprendizagem e conclui a aula', params: lessonParams, body: consolidateSchema }, config: { rateLimit: { max: 10, timeWindow: '1 minute' } } },
-    async (req) => ok(await LearningService.consolidate(currentUser(req).id, req.params.courseId, req.params.lessonId, req.body.reflection)),
+  app.post('/lessons/:lessonId/complete', { schema: { params: lessonParams } }, async (req) =>
+    ok(await LearningService.complete(currentUser(req).id, req.params.lessonId)),
   );
-
-  app.post(
-    '/heartbeat',
-    { schema: { tags: ['learning'], summary: 'Registra atividade para cálculo do tempo de aprendizagem', body: z.object({ courseId: z.string().uuid().optional() }).default({}) }, config: { rateLimit: { max: 30, timeWindow: '1 minute' } } },
-    async (req) => ok(await LearningService.heartbeat(currentUser(req).id, req.body?.courseId)),
-  );
-
-  app.get('/competencies', { schema: { tags: ['learning'], summary: 'Minhas competências' } }, async (req) => ok(await LearningService.competencies(currentUser(req).id)));
-
-  app.get('/history', { schema: { tags: ['learning'], summary: 'Meu histórico de aprendizagem' } }, async (req) => ok(await LearningService.history(currentUser(req).id, 100)));
 };

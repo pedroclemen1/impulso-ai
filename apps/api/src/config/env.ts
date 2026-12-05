@@ -1,35 +1,30 @@
 import { z } from 'zod';
 
+/** Trata strings vazias (comuns em arquivos .env) como variável não definida. */
+const blank = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? undefined : v);
+const optionalString = z.preprocess(blank, z.string().trim().optional());
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().default(3333),
   HOST: z.string().default('0.0.0.0'),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL é obrigatório'),
+  /** Origens permitidas para CORS e CSRF, separadas por vírgula. */
   WEB_ORIGIN: z.string().default('http://localhost:5173'),
   SESSION_TTL_HOURS: z.coerce.number().positive().default(12),
   SESSION_IDLE_MINUTES: z.coerce.number().positive().default(120),
   /** Se não definido, cookies são Secure apenas em produção. */
-  COOKIE_SECURE: z.enum(['true', 'false']).optional(),
-  SERVE_WEB_DIST: z.string().optional(),
+  COOKIE_SECURE: z.preprocess(blank, z.enum(['true', 'false']).optional()),
+  /** Pasta do frontend compilado, servida pela API em produção. */
+  SERVE_WEB_DIST: optionalString,
   LOG_LEVEL: z.string().default('info'),
 
-  AI_PROVIDER: z.string().default('demo'),
-  AI_TIMEOUT_MS: z.coerce.number().int().positive().default(60000),
-  AI_MAX_RETRIES: z.coerce.number().int().min(0).max(3).default(1),
-  /** Preços de referência (USD por milhão de tokens) para estimativa de custos. Opcionais. */
-  AI_PRICE_INPUT_PER_MTOK: z.coerce.number().min(0).optional(),
-  AI_PRICE_OUTPUT_PER_MTOK: z.coerce.number().min(0).optional(),
-  OPENAI_API_KEY: z.string().optional(),
-  OPENAI_MODEL: z.string().default('gpt-4.1-mini'),
-  ANTHROPIC_API_KEY: z.string().optional(),
-  ANTHROPIC_MODEL: z.string().default('claude-sonnet-5-5'),
-  GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
-  OPENAI_COMPATIBLE_BASE_URL: z.string().optional(),
-  OPENAI_COMPATIBLE_API_KEY: z.string().optional(),
-  OPENAI_COMPATIBLE_MODEL: z.string().optional(),
-  OLLAMA_BASE_URL: z.string().default('http://localhost:11434/v1'),
-  OLLAMA_MODEL: z.string().default('llama3.1'),
+  // Provedor de LLM (qualquer API compatível com Chat Completions). Usado apenas no servidor.
+  AI_API_KEY: optionalString,
+  AI_BASE_URL: z.preprocess(blank, z.string().url('AI_BASE_URL deve ser uma URL').optional()),
+  AI_MODEL: optionalString,
+  AI_TIMEOUT_MS: z.preprocess(blank, z.coerce.number().int().min(1000).max(120_000).default(30_000)),
+  AI_MAX_OUTPUT_TOKENS: z.preprocess(blank, z.coerce.number().int().min(200).max(8000).default(1500)),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -46,4 +41,6 @@ function loadEnv(): Env {
 export const env = loadEnv();
 export const isProduction = env.NODE_ENV === 'production';
 export const cookieSecure = env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : isProduction;
-export const allowedOrigins = env.WEB_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean);
+export const allowedOrigins = env.WEB_ORIGIN.split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
