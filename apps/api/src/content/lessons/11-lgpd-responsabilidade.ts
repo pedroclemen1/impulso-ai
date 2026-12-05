@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Aplicar princípios da LGPD e de responsabilidade humana para corrigir usos inadequados de IA em um processo seletivo.',
   minutes: 14,
   levels: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
+  competencies: ['etica'],
   explanation: `### A LGPD vale para a IA
 
 A **Lei Geral de Proteção de Dados (Lei 13.709/2018)** regula o uso de dados pessoais. Processos seletivos lidam com muitos deles: nome, contato, histórico profissional e, às vezes, **dados sensíveis**, como saúde, origem racial ou religião, que exigem proteção reforçada. **Colar dados em uma ferramenta de IA também é tratamento de dados.**

@@ -44,6 +44,7 @@ export const api = {
   get: <T>(path: string) => request<T>('GET', path),
   post: <T>(path: string, body: unknown = {}) => request<T>('POST', path, body),
   patch: <T>(path: string, body: unknown) => request<T>('PATCH', path, body),
+  del: <T>(path: string) => request<T>('DELETE', path),
 };
 
 export const errorMessage = (e: unknown) => (e instanceof ApiError ? e.message : 'Erro inesperado. Tente novamente.');

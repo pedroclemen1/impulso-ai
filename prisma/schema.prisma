@@ -1,6 +1,7 @@
 // Impulso AI, modelo de dados.
-// O conteúdo do curso fica em código (apps/api/src/content). O banco guarda contas, sessões,
-// o nível e a trilha de cada participante, o progresso por aula e as respostas com feedback.
+// Cursos e aulas são editados pela administração. O curso inicial vem de apps/api/src/content e é
+// criado pelo seed. O banco guarda também contas, sessões, o nível de cada participante, o progresso
+// por aula e as respostas com feedback.
 
 generator client {
   provider = "prisma-client-js"
@@ -79,15 +80,51 @@ model LearnerProfile {
   level            AiLevel
   /// Respostas do questionário e pontuação.
   questionnaire    Json
-  /// Identificador da trilha atribuída.
-  track            String
-  /// Aulas da trilha, na ordem, gravadas no momento da atribuição.
-  lessonIds        String[]
   startedAt        DateTime  @default(now())
-  completedAt      DateTime?
   updatedAt        DateTime  @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Curso do catálogo. Só aparece para os participantes depois de publicado.
+model Course {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  lessons Lesson[]
+}
+
+/// Aula em cinco partes. A trilha de cada nível é formada pelas aulas que incluem esse nível em `levels`.
+model Lesson {
+  id           String    @id @default(uuid())
+  courseId     String
+  position     Int
+  title        String
+  topic        String    @default("")
+  objective    String
+  minutes      Int
+  levels       AiLevel[]
+  /// Competências desenvolvidas (chaves definidas em apps/api/src/content/competencies.ts).
+  competencies String[]  @default([])
+  explanation  String
+  beginnerNote String?
+  advancedNote String?
+  example      String
+  caseStudy    String
+  /// Exercício: enunciado, passos, desafio, critérios, resposta de referência e palavras-chave.
+  exercise     Json
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  course      Course               @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress    LessonProgress[]
+  submissions ExerciseSubmission[]
+
+  @@index([courseId, position])
 }
 
 model LessonProgress {
@@ -101,9 +138,11 @@ model LessonProgress {
   completedAt DateTime?
   updatedAt   DateTime     @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@unique([userId, lessonId])
+  @@index([lessonId])
 }
 
 model ExerciseSubmission {
@@ -119,11 +158,17 @@ model ExerciseSubmission {
   feedback  Json
   source    FeedbackSource
   model     String?
+  /// Hash SHA-256 do IP de origem, usado apenas para o limite de envios por aula.
+  ipHash    String?
   createdAt DateTime       @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@unique([userId, lessonId, attempt])
+  @@index([lessonId])
+  @@index([userId, createdAt])
+  @@index([lessonId, ipHash, createdAt])
 }
 
 model AuditLog {

@@ -7,7 +7,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const testDb = process.env.TEST_DATABASE_URL ?? 'postgresql://impulso:impulso@localhost:5432/impulso_test';
 
 // Os testes nunca chamam um provedor de IA real, mesmo que o .env local tenha um configurado.
-const env = { DATABASE_URL: testDb, NODE_ENV: 'test', AI_BASE_URL: '', AI_MODEL: '', AI_API_KEY: '', LOG_LEVEL: 'silent', WEB_ORIGIN: 'http://localhost:5173' };
+const env = { DATABASE_URL: testDb, NODE_ENV: 'test', AI_BASE_URL: '', AI_MODEL: '', AI_API_KEY: '', LOG_LEVEL: 'silent', WEB_ORIGIN: 'http://localhost:5173', FEEDBACK_MIN_DELAY_MS: '0' };
 
 export default defineConfig({
   test: {

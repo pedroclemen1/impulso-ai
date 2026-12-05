@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { findLesson } from '../../src/content/course';
+import { LESSONS } from '../../src/content/course';
 import { buildExerciseContext, buildFeedbackPrompt, evaluateExercise, parseFeedback, weightedScore } from '../../src/modules/ai/feedback';
 import { LlmError, type LlmClient } from '../../src/modules/ai/llm.client';
 import { redactSensitiveData, tidyPunctuation } from '../../src/shared/text';
 
-const lesson = findLesson('descricao-de-vaga')!;
+const lesson = LESSONS.find((l) => l.id === 'descricao-de-vaga')!;
 const ctx = buildExerciseContext(lesson, 'INTERMEDIATE', 'Analista de RH');
 const keys = lesson.exercise.criteria.map((c) => c.key);
 
@@ -98,12 +98,26 @@ describe('avaliação com fallback', () => {
     const result = await evaluateExercise(ctx, lesson.exercise.reference, { client: failing });
     expect(failing.calls).toBe(1);
     expect(result.source).toBe('FALLBACK');
-    expect(result.feedback.notices[0]).toMatch(/indisponível/);
     expect(result.feedback.criteria).toHaveLength(keys.length);
+    // O participante recebe o feedback no mesmo formato, sem aviso de contingência.
+    expect(result.feedback.notices).toEqual([]);
+    expect(result.feedback.summary).toBeTruthy();
+    expect(result.feedback.nextStep).toBeTruthy();
 
     const offline = await evaluateExercise(ctx, 'texto curto e vago sobre outra coisa qualquer', { client: null });
     expect(offline.source).toBe('FALLBACK');
     expect(offline.score).toBeLessThan(result.score);
+    expect(offline.feedback.improvements.length).toBeGreaterThan(0);
+    expect(offline.feedback.criteria.every((c) => c.comment.includes('O esperado:'))).toBe(true);
+  });
+
+  it('respeita o tempo mínimo de resposta, com ou sem IA', async () => {
+    const started = Date.now();
+    await evaluateExercise(ctx, 'resposta', { client: null, minDelayMs: 120 });
+    expect(Date.now() - started).toBeGreaterThanOrEqual(115);
+    const quick = Date.now();
+    await evaluateExercise(ctx, 'resposta', { client: fakeClient(aiOutput(80)), minDelayMs: 0 });
+    expect(Date.now() - quick).toBeLessThan(100);
   });
 });
 

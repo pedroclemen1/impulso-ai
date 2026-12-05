@@ -26,13 +26,39 @@ export async function loadMe(userId: string) {
       name: true,
       email: true,
       role: true,
-      learner: { select: { level: true, track: true, completedAt: true } },
+      learner: { select: { level: true } },
     },
   });
   return user;
 }
 
 export const authRoutes: FastifyPluginAsyncZod = async (app) => {
+  /** Cadastro aberto: cria sempre uma conta de participante e já inicia a sessão. */
+  app.post(
+    '/register',
+    {
+      schema: {
+        body: z.object({
+          name: z.string().trim().min(2, 'Informe seu nome.').max(120),
+          email: z.string().trim().toLowerCase().email('E-mail inválido.'),
+          password: passwordSchema,
+        }),
+      },
+      config: { rateLimit: { max: 5, timeWindow: '1 minute' } },
+    },
+    async (req, reply) => {
+      const { name, email, password } = req.body;
+      if (await prisma.user.findUnique({ where: { email } })) {
+        throw badRequest('Já existe uma conta com este e-mail. Entre com a sua senha.', 'EMAIL_IN_USE');
+      }
+      const user = await prisma.user.create({ data: { name, email, passwordHash: await hashPassword(password), lastLoginAt: new Date() } });
+      const { token, expiresAt } = await createSession(user.id, { ip: req.ip, userAgent: req.headers['user-agent'] });
+      reply.setCookie(SESSION_COOKIE, token, cookieOptions(expiresAt));
+      await audit(req, 'auth.register', 'User', user.id);
+      return reply.status(201).send(ok({ user: await loadMe(user.id) }));
+    },
+  );
+
   app.post(
     '/login',
     {

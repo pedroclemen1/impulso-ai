@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Elaborar, com apoio da IA, um roteiro de entrevista estruturada com perguntas comportamentais e escala de avaliação.',
   minutes: 12,
   levels: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
+  competencies: ['recrutamento'],
   explanation: `### Por que estruturar a entrevista
 
 Entrevistas sem roteiro dependem muito de impressões iniciais, afinidade e estereótipos. Na **entrevista estruturada**, todas as pessoas candidatas recebem as mesmas perguntas, na mesma ordem, e são avaliadas pelos mesmos critérios, definidos antes da conversa. O resultado é um processo mais justo e comparável.

@@ -12,13 +12,16 @@ import l11 from './lessons/11-lgpd-responsabilidade';
 import l12 from './lessons/12-projeto-final';
 import type { Level, Lesson } from './types';
 
+/** Curso inicial, criado pelo seed em uma instalação nova. Depois disso é editado pela administração. */
+export const DEFAULT_COURSE_ID = 'ia-para-rh';
+
 export const COURSE = {
   title: 'IA na prática para RH e recrutamento',
   description:
     'Aprenda a usar inteligência artificial de forma prática e responsável no dia a dia de Recursos Humanos: prompts, vagas, currículos, entrevistas, comunicação com candidatos, automação, riscos e LGPD.',
 };
 
-/** Ordem oficial do curso. Cada trilha usa um subconjunto desta lista, na mesma ordem. */
+/** Aulas do curso inicial, na ordem. Cada trilha usa um subconjunto desta lista, na mesma ordem. */
 export const LESSONS: readonly Lesson[] = [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12];
 
 export const LEVEL_LABELS: Record<Level, string> = {
@@ -31,32 +34,19 @@ export const TRACKS: Record<Level, { id: string; title: string; description: str
   BEGINNER: {
     id: 'trilha-essencial',
     title: 'Trilha essencial',
-    description: 'Começa pelo funcionamento da IA e pelos primeiros passos, com explicações extras e exercícios guiados.',
+    description: 'Explicações extras, exemplos simples e exercícios guiados passo a passo.',
   },
   INTERMEDIATE: {
     id: 'trilha-pratica',
     title: 'Trilha prática',
-    description: 'Revisa os fundamentos e aprofunda técnicas de prompt e aplicações no RH, incluindo automação de tarefas.',
+    description: 'Revisão rápida dos fundamentos e foco nas aplicações práticas no RH.',
   },
   ADVANCED: {
     id: 'trilha-avancada',
     title: 'Trilha avançada',
-    description: 'Vai direto às técnicas, com desafios extras, critérios mais exigentes e um projeto final de governança.',
+    description: 'Vai direto às técnicas, com desafios extras e critérios de avaliação mais exigentes.',
   },
 };
 
-const byId = new Map(LESSONS.map((l) => [l.id, l]));
-
-export const findLesson = (id: string): Lesson | undefined => byId.get(id);
-
-export const lessonsForLevel = (level: Level): Lesson[] => LESSONS.filter((l) => l.levels.includes(level));
-
-/** Trilha atribuída a um nível: identificador e lista ordenada de aulas (gravados no perfil do participante). */
-export function buildTrack(level: Level) {
-  const lessons = lessonsForLevel(level);
-  return {
-    track: TRACKS[level].id,
-    lessonIds: lessons.map((l) => l.id),
-    minutes: lessons.reduce((sum, l) => sum + l.minutes, 0),
-  };
-}
+/** Trilha de um nível: as aulas que incluem o nível, na ordem recebida. */
+export const trackFor = <T extends { levels: readonly Level[] }>(lessons: readonly T[], level: Level): T[] => lessons.filter((l) => l.levels.includes(level));

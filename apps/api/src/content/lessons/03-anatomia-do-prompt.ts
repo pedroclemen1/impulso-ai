@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Estruturar um prompt com papel, contexto, objetivo, restrições e formato de saída para tarefas de RH.',
   minutes: 12,
   levels: ['BEGINNER', 'INTERMEDIATE'],
+  competencies: ['prompts'],
   explanation: `### Um prompt é um briefing
 
 A IA responde apenas com base no que recebe. Um prompt bem construído funciona como um bom briefing para alguém competente que não conhece a sua empresa.

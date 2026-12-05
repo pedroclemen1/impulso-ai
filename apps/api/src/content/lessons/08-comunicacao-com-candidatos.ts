@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Reescrever mensagens a candidatos geradas por IA para que sejam claras, respeitosas, transparentes e sem motivos inventados.',
   minutes: 12,
   levels: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
+  competencies: ['comunicacao'],
   explanation: `### A comunicação faz parte da experiência
 
 Cada mensagem enviada a um candidato fala em nome da empresa. Comunicação clara, rápida e respeitosa preserva a relação com pessoas que podem ser futuros colaboradores, clientes ou indicadores.

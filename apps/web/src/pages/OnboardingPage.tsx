@@ -8,13 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Field, Input } from '@/components/ui/input';
 import { api, errorMessage } from '@/lib/api';
-import { firstName, formatMinutes } from '@/lib/utils';
-import type { Level, Onboarding, Profile, TrackOption } from '@/types';
+import { firstName } from '@/lib/utils';
+import type { Level, LevelOption, Onboarding, Profile } from '@/types';
 
 const optionClass =
   'flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 text-sm hover:bg-accent/50 has-[:checked]:border-primary has-[:checked]:bg-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring';
 
-/** Etapa 2 da jornada: questionário de familiaridade com IA e escolha da trilha. */
+/** Primeiro acesso: questionário de nivelamento e confirmação do nível. */
 export default function OnboardingPage() {
   const { user } = useAuth();
   const query = useQuery({ queryKey: ['onboarding'], queryFn: () => api.get<Onboarding>('/learning/onboarding') });
@@ -24,12 +24,12 @@ export default function OnboardingPage() {
     <QueryState query={query}>
       {(data) =>
         profile ? (
-          <TrackResult profile={profile} tracks={data.tracks} />
+          <LevelResult profile={profile} levels={data.levels} />
         ) : (
           <>
-            <h1 className="text-2xl font-semibold">Olá, {firstName(user?.name)}. Vamos montar sua trilha.</h1>
+            <h1 className="text-2xl font-semibold">Olá, {firstName(user?.name)}. Vamos descobrir o seu nível.</h1>
             <p className="mt-2 text-muted-foreground">
-              Responda a {data.questions.length} perguntas rápidas sobre sua experiência com inteligência artificial. Não existe resposta certa: elas servem para ajustar a quantidade e a profundidade das aulas.
+              Responda a {data.questions.length} perguntas rápidas sobre sua experiência com inteligência artificial. Não existe resposta certa: elas servem para ajustar a quantidade e a profundidade das aulas em todos os cursos.
             </p>
             <Questionnaire data={data} onDone={setProfile} />
           </>
@@ -85,13 +85,13 @@ function Questionnaire({ data, onDone }: { data: Onboarding; onDone: (p: Profile
       </Field>
       {error && <Alert>{error}</Alert>}
       <Button type="submit" size="lg" className="w-full sm:w-auto" loading={mutation.isPending}>
-        Ver minha trilha
+        Ver meu nível
       </Button>
     </form>
   );
 }
 
-function TrackResult({ profile, tracks }: { profile: Profile; tracks: TrackOption[] }) {
+function LevelResult({ profile, levels }: { profile: Profile; levels: LevelOption[] }) {
   const { refresh } = useAuth();
   const navigate = useNavigate();
   const [level, setLevel] = useState<Level>(profile.level);
@@ -101,27 +101,25 @@ function TrackResult({ profile, tracks }: { profile: Profile; tracks: TrackOptio
       if (level !== profile.level) await api.patch('/learning/profile', { level });
       await refresh();
     },
-    onSuccess: () => navigate('/curso', { replace: true }),
+    onSuccess: () => navigate('/painel', { replace: true }),
     onError: (e) => setError(errorMessage(e)),
   });
-  const recommended = tracks.find((t) => t.level === profile.recommendedLevel)!;
+  const recommended = levels.find((t) => t.level === profile.recommendedLevel)!;
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">Sua trilha está pronta</h1>
+      <h1 className="text-2xl font-semibold">Seu nível está definido</h1>
       <Card className="mt-6 border-primary/40">
         <Badge>Nível {recommended.levelLabel.toLowerCase()}</Badge>
         <h2 className="mt-3 text-xl font-semibold">{recommended.title}</h2>
         <p className="mt-1 text-muted-foreground">{recommended.description}</p>
-        <p className="mt-3 text-sm font-medium">
-          {recommended.lessonCount} aulas curtas, cerca de {formatMinutes(recommended.minutes)} no total.
-        </p>
+        <p className="mt-3 text-sm">Em cada curso, você recebe as aulas e os exercícios pensados para este nível.</p>
       </Card>
 
       <fieldset className="mt-8 space-y-3">
-        <legend className="font-medium">Prefere outro nível? Você pode ajustar agora.</legend>
+        <legend className="font-medium">Prefere outro nível? Você pode ajustar agora, antes de concluir a primeira aula.</legend>
         <div className="grid gap-2">
-          {tracks.map((t) => (
+          {levels.map((t) => (
             <label key={t.level} className={optionClass}>
               <input type="radio" name="level" checked={level === t.level} onChange={() => setLevel(t.level)} className="mt-0.5 h-4 w-4 accent-[hsl(var(--primary))]" />
               <span>
@@ -129,9 +127,7 @@ function TrackResult({ profile, tracks }: { profile: Profile; tracks: TrackOptio
                   {t.levelLabel}: {t.title}
                 </span>
                 {t.level === profile.recommendedLevel && <span className="text-primary"> (recomendado)</span>}
-                <span className="block text-muted-foreground">
-                  {t.lessonCount} aulas, cerca de {formatMinutes(t.minutes)}. {t.description}
-                </span>
+                <span className="block text-muted-foreground">{t.description}</span>
               </span>
             </label>
           ))}
@@ -144,7 +140,7 @@ function TrackResult({ profile, tracks }: { profile: Profile; tracks: TrackOptio
         </div>
       )}
       <Button size="lg" className="mt-6 w-full sm:w-auto" loading={start.isPending} onClick={() => start.mutate()}>
-        Começar o curso
+        Ir para o meu painel
       </Button>
     </>
   );

@@ -32,6 +32,35 @@ describe('autenticação', () => {
     expect(me.body).not.toMatch(/passwordHash|AI_API_KEY/);
   });
 
+  it('cadastro cria conta de participante, inicia a sessão e leva ao questionário', async () => {
+    const c = new Client(await getApp());
+    const email = `cadastro.${Date.now()}@teste.local`;
+    // Um campo "role" enviado pelo cliente é ignorado: o cadastro aberto sempre cria participante.
+    const res = await c.post('/api/auth/register', { name: 'Pessoa Cadastrada', email: email.toUpperCase(), password: PASSWORD, role: 'ADMIN' });
+    expect(res.statusCode).toBe(201);
+    expect(String(res.headers['set-cookie'])).toMatch(/HttpOnly/i);
+    expect(res.json().data.user).toMatchObject({ email, role: 'STUDENT', learner: null });
+    expect(res.body).not.toMatch(/passwordHash/);
+
+    c.cookie = String(res.headers['set-cookie']).split(';')[0];
+    expect((await c.get('/api/learning/onboarding')).statusCode).toBe(200);
+    expect((await c.get('/api/admin/participants')).statusCode).toBe(403);
+
+    const again = await new Client(await getApp()).post('/api/auth/register', { name: 'Outra Pessoa', email, password: PASSWORD });
+    expect(again.statusCode).toBe(400);
+    expect(again.json().error.code).toBe('EMAIL_IN_USE');
+  });
+
+  it('cadastro valida nome, e-mail e força da senha', async () => {
+    const c = new Client(await getApp());
+    const email = `fraca.${Date.now()}@teste.local`;
+    expect((await c.post('/api/auth/register', { name: 'Pessoa', email, password: 'curta1' })).statusCode).toBe(400);
+    expect((await c.post('/api/auth/register', { name: 'Pessoa', email, password: 'somenteletras' })).statusCode).toBe(400);
+    expect((await c.post('/api/auth/register', { name: 'P', email, password: PASSWORD })).statusCode).toBe(400);
+    expect((await c.post('/api/auth/register', { name: 'Pessoa', email: 'invalido', password: PASSWORD })).statusCode).toBe(400);
+    expect(await prisma.user.count({ where: { email } })).toBe(0);
+  });
+
   it('exige o cabeçalho anti-CSRF em requisições que alteram estado', async () => {
     const c = new Client(await getApp());
     const res = await c.req('POST', '/api/auth/login', { email: ADMIN.email, password: ADMIN.password }, { csrf: false });
@@ -81,7 +110,7 @@ describe('administração de participantes', () => {
     expect(res.statusCode).toBe(200);
     const { participants, summary } = res.json().data;
     expect(participants).toHaveLength(1);
-    expect(participants[0]).toMatchObject({ id: s.id, role: 'STUDENT', status: 'NOT_STARTED', level: null, percent: 0 });
+    expect(participants[0]).toMatchObject({ id: s.id, role: 'STUDENT', status: 'NOT_STARTED', level: null, completedLessons: 0, startedCourses: 0 });
     expect(summary.students).toBeGreaterThanOrEqual(1);
   });
 
@@ -105,7 +134,9 @@ describe('administração de participantes', () => {
     await c.login(s.email, PASSWORD);
     expect((await c.get('/api/admin/participants')).statusCode).toBe(403);
     expect((await c.get(`/api/admin/participants/${s.id}`)).statusCode).toBe(403);
-    expect((await admin.get('/api/learning/course')).statusCode).toBe(403);
-    expect((await new Client(await getApp()).get('/api/learning/course')).statusCode).toBe(401);
+    expect((await c.get('/api/admin/courses')).statusCode).toBe(403);
+    expect((await admin.get('/api/learning/dashboard')).statusCode).toBe(403);
+    expect((await admin.get('/api/learning/courses')).statusCode).toBe(403);
+    expect((await new Client(await getApp()).get('/api/learning/dashboard')).statusCode).toBe(401);
   });
 });

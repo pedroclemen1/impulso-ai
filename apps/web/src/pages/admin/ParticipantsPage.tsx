@@ -3,7 +3,7 @@ import { Search, UserPlus } from 'lucide-react';
 import { useDeferredValue, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Alert, QueryState } from '@/components/common/States';
-import { Badge, ProgressBar } from '@/components/ui/badge';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Field, Input, Select } from '@/components/ui/input';
@@ -16,11 +16,11 @@ interface ParticipantsData {
   summary: { students: number; notStarted: number; inProgress: number; completed: number };
 }
 
-const STATUS_LABELS: Record<NonNullable<ParticipantRow['status']>, string> = {
-  NOT_STARTED: 'Questionário pendente',
-  STARTED: 'Trilha definida',
-  IN_PROGRESS: 'Em andamento',
-  COMPLETED: 'Concluiu',
+const STATUS: Record<NonNullable<ParticipantRow['status']>, { label: string; variant: 'muted' | 'default' | 'success' | 'warning' }> = {
+  NOT_STARTED: { label: 'Questionário pendente', variant: 'warning' },
+  STARTED: { label: 'Nível definido', variant: 'muted' },
+  IN_PROGRESS: { label: 'Em andamento', variant: 'default' },
+  COMPLETED: { label: 'Concluiu curso', variant: 'success' },
 };
 
 export default function ParticipantsPage() {
@@ -65,7 +65,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 function Summary({ students, completed, inProgress, notStarted }: ParticipantsData['summary']) {
   return (
     <p className="mt-1 text-muted-foreground">
-      {plural(students, 'participante', 'participantes')} · {plural(completed, 'concluiu', 'concluíram')} · {inProgress} em andamento · {notStarted} com
+      {plural(students, 'participante', 'participantes')} · {plural(completed, 'concluiu', 'concluíram')} ao menos um curso · {inProgress} em andamento · {notStarted} com
       questionário pendente
     </p>
   );
@@ -75,12 +75,14 @@ function ParticipantsTable({ rows }: { rows: ParticipantRow[] }) {
   if (!rows.length) return <p className="rounded-xl border border-dashed px-6 py-10 text-center text-muted-foreground">Nenhum participante encontrado.</p>;
   return (
     <div className="overflow-x-auto rounded-xl border bg-card">
-      <table className="w-full min-w-[720px] text-sm">
+      <table className="w-full min-w-[860px] text-sm">
         <thead className="border-b bg-muted/50 text-left text-muted-foreground">
           <tr>
             <th scope="col" className="px-4 py-3 font-medium">Nome</th>
             <th scope="col" className="px-4 py-3 font-medium">Nível</th>
-            <th scope="col" className="px-4 py-3 font-medium">Progresso</th>
+            <th scope="col" className="px-4 py-3 font-medium">Situação</th>
+            <th scope="col" className="px-4 py-3 font-medium">Aulas concluídas</th>
+            <th scope="col" className="px-4 py-3 font-medium">Cursos</th>
             <th scope="col" className="px-4 py-3 font-medium">Nota média</th>
             <th scope="col" className="px-4 py-3 font-medium">Último acesso</th>
           </tr>
@@ -99,12 +101,16 @@ function ParticipantsTable({ rows }: { rows: ParticipantRow[] }) {
                 </span>
               </td>
               <td className="px-4 py-3">{r.level ? LEVEL_LABELS[r.level] : '-'}</td>
+              <td className="px-4 py-3">{r.status ? <Badge variant={STATUS[r.status].variant}>{STATUS[r.status].label}</Badge> : '-'}</td>
+              <td className="px-4 py-3 tabular-nums">{r.role === 'STUDENT' ? r.completedLessons : '-'}</td>
               <td className="px-4 py-3">
-                {r.role === 'STUDENT' && r.status ? (
-                  <div className="w-44">
-                    <p>{r.totalLessons ? `${r.completedLessons} de ${r.totalLessons} aulas` : STATUS_LABELS[r.status]}</p>
-                    {r.totalLessons > 0 && <ProgressBar value={r.percent} label={`Progresso de ${r.name}`} className="mt-1" />}
-                  </div>
+                {r.role === 'STUDENT' ? (
+                  <>
+                    {r.startedCourses} {r.startedCourses === 1 ? 'iniciado' : 'iniciados'}
+                    <span className="block text-xs text-muted-foreground">
+                      {r.completedCourses} {r.completedCourses === 1 ? 'concluído' : 'concluídos'}
+                    </span>
+                  </>
                 ) : (
                   '-'
                 )}

@@ -8,6 +8,7 @@ const lesson: Lesson = {
     'Escrever um prompt que compare currículos anonimizados com critérios objetivos da vaga, exigindo evidências e mantendo a decisão com uma pessoa.',
   minutes: 15,
   levels: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
+  competencies: ['recrutamento', 'etica'],
   explanation: `### Onde a IA ajuda na triagem
 
 Ler dezenas de currículos é cansativo e sujeito a inconsistências. A IA pode ajudar a **organizar evidências**: localizar, em cada currículo, trechos ligados aos requisitos da vaga e apontar o que não foi encontrado. Ela **não deve decidir** quem avança, ranquear pessoas sem critério nem tirar conclusões sobre personalidade.

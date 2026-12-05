@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Identificar informações inventadas, critérios enviesados e decisões indevidamente delegadas em respostas de IA.',
   minutes: 13,
   levels: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
+  competencies: ['etica', 'fundamentos'],
   explanation: `### Alucinações
 
 A IA generativa produz texto **plausível**, não necessariamente **verdadeiro**. Quando ela inventa um dado, uma fonte ou uma lei com total segurança, chamamos isso de **alucinação**. No recrutamento, um erro assim afeta pessoas: um requisito inventado exclui candidatos e uma afirmação jurídica errada expõe a empresa.

@@ -14,3 +14,4 @@ export const unauthorized = (message = 'Autenticação necessária') => new AppE
 export const forbidden = (message = 'Você não tem permissão para acessar este recurso') => new AppError(403, 'FORBIDDEN', message);
 export const notFound = (message = 'Recurso não encontrado') => new AppError(404, 'NOT_FOUND', message);
 export const conflict = (message: string, code = 'CONFLICT') => new AppError(409, code, message);
+export const tooManyRequests = (message: string, code = 'TOO_MANY_REQUESTS') => new AppError(429, code, message);

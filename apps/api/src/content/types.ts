@@ -1,7 +1,9 @@
 /**
- * Formato do conteúdo do curso. O curso é definido em código (versionado no Git) e o banco
- * guarda apenas o nível, a trilha e o progresso de cada participante.
+ * Formato de uma aula. As aulas ficam no banco (tabela Lesson, com o exercício em JSON) e são
+ * editadas pela administração. O curso inicial, em ./lessons, segue o mesmo formato.
  */
+
+import type { CompetencyKey } from './competencies';
 
 export const LEVELS = ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] as const;
 export type Level = (typeof LEVELS)[number];
@@ -28,7 +30,7 @@ export interface Exercise {
   advancedChallenge: string;
   /** Texto de apoio do campo de resposta. */
   placeholder: string;
-  /** Critérios de avaliação (3 ou 4). A nota final é a média ponderada calculada no servidor. */
+  /** Critérios de avaliação. A nota final é a média ponderada calculada no servidor. */
   criteria: Criterion[];
   /**
    * Resposta de referência. Orienta a avaliação da IA e é exibida ao participante
@@ -40,7 +42,7 @@ export interface Exercise {
 }
 
 export interface Lesson {
-  /** Identificador estável (slug). É gravado no banco, portanto não deve mudar depois de publicado. */
+  /** Identificador estável. Nas aulas do curso inicial é um slug, nas criadas pela administração é um UUID. */
   id: string;
   title: string;
   /** Tema do currículo, por exemplo "Fundamentos de IA". */
@@ -51,6 +53,8 @@ export interface Lesson {
   minutes: number;
   /** Trilhas que incluem esta aula. */
   levels: Level[];
+  /** Competências que a aula desenvolve (alimentam o radar de competências). */
+  competencies: CompetencyKey[];
   /** 1. Explicação objetiva (Markdown). */
   explanation: string;
   /** Apoio extra para iniciantes (Markdown). */

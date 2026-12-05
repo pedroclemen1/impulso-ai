@@ -1,5 +1,6 @@
 import type { FastifyBaseLogger } from 'fastify';
 import { z } from 'zod';
+import { env } from '../../config/env';
 import { LEVEL_LABELS } from '../../content/course';
 import type { Criterion, Lesson, Level } from '../../content/types';
 import { round } from '../../shared/http';
@@ -187,18 +188,31 @@ export function parseFeedback(raw: string, ctx: ExerciseContext): { score: numbe
   };
 }
 
-const FALLBACK_NOTICE =
-  'A IA está indisponível no momento. Este é um feedback automático simplificado, baseado nos critérios da aula. Você pode enviar uma nova versão mais tarde para receber o feedback completo.';
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Avalia a resposta com a LLM (até duas tentativas se a saída vier inválida). Se o provedor não
- * estiver configurado ou falhar, usa o avaliador local para que o participante nunca fique sem retorno.
+ * estiver configurado ou falhar, usa o avaliador local, no mesmo formato, para que o participante
+ * nunca fique sem retorno. A origem fica registrada no envio (`source`) e aparece só para a administração.
+ *
+ * Toda correção leva ao menos `minDelayMs` (com variação de até 50%), com ou sem IA, para que a
+ * resposta tenha sempre o mesmo ritmo enquanto a tela mostra a análise em andamento.
  */
 export async function evaluateExercise(
   ctx: ExerciseContext,
   answer: string,
-  deps: { client?: LlmClient | null; log?: FastifyBaseLogger } = {},
+  deps: { client?: LlmClient | null; log?: FastifyBaseLogger; minDelayMs?: number } = {},
 ): Promise<FeedbackResult> {
+  const started = Date.now();
+  const minDelay = deps.minDelayMs ?? env.FEEDBACK_MIN_DELAY_MS;
+  const target = minDelay > 0 ? minDelay * (1 + Math.random() * 0.5) : 0;
+  const result = await evaluate(ctx, answer, deps);
+  const wait = target - (Date.now() - started);
+  if (wait > 0) await sleep(wait);
+  return result;
+}
+
+async function evaluate(ctx: ExerciseContext, answer: string, deps: { client?: LlmClient | null; log?: FastifyBaseLogger }): Promise<FeedbackResult> {
   const client = deps.client === undefined ? defaultClient : deps.client;
   const log = deps.log;
 
@@ -223,7 +237,7 @@ export async function evaluateExercise(
   const local = evaluateLocally(ctx, answer);
   return {
     score: weightedScore(ctx.criteria, new Map(local.criteria.map((c) => [c.key, c.score]))),
-    feedback: { ...local, notices: [FALLBACK_NOTICE] },
+    feedback: { ...local, notices: [] },
     source: 'FALLBACK',
     model: null,
   };

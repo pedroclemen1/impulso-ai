@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Aplicar exemplos, divisão em etapas, refinamento iterativo e modelos reutilizáveis para obter resultados consistentes da IA.',
   minutes: 14,
   levels: ['INTERMEDIATE', 'ADVANCED'],
+  competencies: ['prompts'],
   explanation: `### Revisão rápida
 
 A IA gera a continuação mais provável para o texto que recebe. Ela não conhece a sua empresa, seus processos nem seus candidatos, a não ser pelo que está no prompt. Quando falta informação, ela completa com o que é comum ou simplesmente inventa, sempre com tom confiante. As técnicas desta aula dão mais controle sobre esse comportamento.

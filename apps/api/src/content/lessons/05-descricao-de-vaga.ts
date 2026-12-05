@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Escrever um prompt que gere uma descrição de vaga fiel ao briefing, atrativa e com linguagem inclusiva.',
   minutes: 12,
   levels: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
+  competencies: ['recrutamento', 'prompts'],
   explanation: `### Do briefing ao anúncio
 
 O levantamento de perfil com o gestor costuma gerar anotações soltas. A IA ajuda a transformar esse material em uma descrição de vaga clara, desde que receba o contexto certo e regras explícitas.

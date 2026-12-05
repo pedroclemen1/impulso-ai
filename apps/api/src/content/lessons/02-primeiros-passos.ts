@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Escrever um primeiro pedido simples a um assistente de IA, sem inserir dados pessoais, e revisar o resultado antes de usar.',
   minutes: 10,
   levels: ['BEGINNER'],
+  competencies: ['fundamentos', 'prompts'],
   explanation: `### O que é um assistente de IA
 
 Um assistente de IA é uma ferramenta de conversa: você escreve um pedido, chamado **prompt**, e ela responde em segundos. Serve para resumir, reescrever, organizar ideias e criar rascunhos.

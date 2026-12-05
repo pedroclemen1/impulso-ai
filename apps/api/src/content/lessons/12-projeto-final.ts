@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Estruturar um processo seletivo completo assistido por IA, com prompts, validação, privacidade, prevenção de vieses e decisão humana.',
   minutes: 20,
   levels: ['ADVANCED'],
+  competencies: ['recrutamento', 'automacao', 'etica'],
   explanation: `### Juntando as peças
 
 Este projeto integra o que você praticou no curso. Um bom processo seletivo assistido por IA não é aquele que usa IA em todas as etapas, e sim aquele em que cada uso tem **propósito, controle e registro**.

@@ -9,6 +9,7 @@ interface AuthContextValue {
   user: Me | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<Me>;
+  register: (data: { name: string; email: string; password: string }) => Promise<Me>;
   logout: () => Promise<void>;
   refresh: () => Promise<unknown>;
 }
@@ -41,14 +42,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUnauthorizedHandler(clear);
   }, [clear]);
 
-  const login = useCallback(
-    async (email: string, password: string) => {
-      const { user } = await api.post<{ user: Me }>('/auth/login', { email, password });
+  const start = useCallback(
+    (user: Me) => {
       qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
       qc.setQueryData(['me'], user);
       return user;
     },
     [qc],
+  );
+  const login = useCallback(
+    async (email: string, password: string) => start((await api.post<{ user: Me }>('/auth/login', { email, password })).user),
+    [start],
+  );
+  const register = useCallback(
+    async (data: { name: string; email: string; password: string }) => start((await api.post<{ user: Me }>('/auth/register', data)).user),
+    [start],
   );
 
   const logout = useCallback(async () => {
@@ -56,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     clear();
   }, [clear]);
 
-  return <AuthContext.Provider value={{ user: me.data ?? null, loading: me.isLoading, login, logout, refresh: me.refetch }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user: me.data ?? null, loading: me.isLoading, login, register, logout, refresh: me.refetch }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
@@ -65,8 +73,8 @@ export function useAuth() {
   return ctx;
 }
 
-/** Página inicial de cada perfil: administração, questionário (primeiro acesso) ou curso. */
-export const homeFor = (user: Me) => (user.role === 'ADMIN' ? '/admin' : user.learner ? '/curso' : '/inicio');
+/** Página inicial de cada perfil: administração, questionário de nivelamento (primeiro acesso) ou painel. */
+export const homeFor = (user: Me) => (user.role === 'ADMIN' ? '/admin/participantes' : user.learner ? '/painel' : '/inicio');
 
 /**
  * Proteção de rotas no frontend (o backend também valida perfil e posse de cada recurso).

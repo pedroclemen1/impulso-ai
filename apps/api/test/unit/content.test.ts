@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildTrack, findLesson, LESSONS } from '../../src/content/course';
+import { COMPETENCIES } from '../../src/content/competencies';
+import { LESSONS, trackFor } from '../../src/content/course';
 import { MAX_POINTS, publicQuestions, QUESTIONS, scoreAnswers } from '../../src/content/questionnaire';
 import { LEVELS } from '../../src/content/types';
 
@@ -16,10 +17,13 @@ const REQUIRED_TOPICS = [
 ];
 
 /** Coleta todas as strings de um objeto (para checagens de estilo do conteúdo). */
+/** Identificadores da trilha de um nível no curso inicial. */
+const track = (level: (typeof LEVELS)[number]) => trackFor(LESSONS, level).map((l) => l.id);
+
 const strings = (v: unknown): string[] =>
   typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
 
-describe('conteúdo do curso', () => {
+describe('conteúdo do curso inicial', () => {
   it('tem identificadores únicos e estáveis', () => {
     const ids = LESSONS.map((l) => l.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -53,7 +57,7 @@ describe('conteúdo do curso', () => {
 
 describe('trilhas adaptativas', () => {
   it('cada nível recebe uma trilha com quantidade e composição próprias', () => {
-    expect(buildTrack('BEGINNER').lessonIds).toEqual([
+    expect(track('BEGINNER')).toEqual([
       'fundamentos-ia',
       'primeiros-passos',
       'anatomia-do-prompt',
@@ -65,23 +69,31 @@ describe('trilhas adaptativas', () => {
       'alucinacoes-vieses-riscos',
       'lgpd-responsabilidade',
     ]);
-    expect(buildTrack('INTERMEDIATE').lessonIds).toHaveLength(10);
-    expect(buildTrack('INTERMEDIATE').lessonIds).toContain('tecnicas-de-prompt');
-    expect(buildTrack('INTERMEDIATE').lessonIds).not.toContain('primeiros-passos');
-    expect(buildTrack('ADVANCED').lessonIds).toHaveLength(9);
-    expect(buildTrack('ADVANCED').lessonIds.at(-1)).toBe('projeto-final');
-    expect(buildTrack('ADVANCED').lessonIds).not.toContain('fundamentos-ia');
+    expect(track('INTERMEDIATE')).toHaveLength(10);
+    expect(track('INTERMEDIATE')).toContain('tecnicas-de-prompt');
+    expect(track('INTERMEDIATE')).not.toContain('primeiros-passos');
+    expect(track('ADVANCED')).toHaveLength(9);
+    expect(track('ADVANCED').at(-1)).toBe('projeto-final');
+    expect(track('ADVANCED')).not.toContain('fundamentos-ia');
   });
 
   it('as trilhas iniciante e intermediária passam pelos nove temas obrigatórios', () => {
     for (const level of ['BEGINNER', 'INTERMEDIATE'] as const) {
-      const topics = new Set(buildTrack(level).lessonIds.map((id) => findLesson(id)!.topic));
+      const topics = new Set(trackFor(LESSONS, level).map((l) => l.topic));
       for (const topic of REQUIRED_TOPICS) expect(topics).toContain(topic);
     }
   });
 
-  it('usa um único curso, sem aulas fora de alguma trilha', () => {
-    const used = new Set(LEVELS.flatMap((level) => buildTrack(level).lessonIds));
+  it('cada trilha desenvolve as seis competências', () => {
+    for (const level of LEVELS) {
+      const covered = new Set(trackFor(LESSONS, level).flatMap((l) => l.competencies));
+      expect([...covered].sort()).toEqual(COMPETENCIES.map((c) => c.key).sort());
+    }
+    for (const lesson of LESSONS) expect(lesson.competencies.length).toBeGreaterThan(0);
+  });
+
+  it('não tem aulas fora de alguma trilha', () => {
+    const used = new Set(LEVELS.flatMap(track));
     expect(used.size).toBe(LESSONS.length);
   });
 });

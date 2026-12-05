@@ -25,6 +25,12 @@ const envSchema = z.object({
   AI_MODEL: optionalString,
   AI_TIMEOUT_MS: z.preprocess(blank, z.coerce.number().int().min(1000).max(120_000).default(30_000)),
   AI_MAX_OUTPUT_TOKENS: z.preprocess(blank, z.coerce.number().int().min(200).max(8000).default(1500)),
+
+  // Controle de custo: envios por aula dentro da janela, contados por IP e por pessoa.
+  SUBMISSION_LIMIT: z.preprocess(blank, z.coerce.number().int().min(1).max(100).default(5)),
+  SUBMISSION_WINDOW_MINUTES: z.preprocess(blank, z.coerce.number().int().min(1).max(1440).default(60)),
+  /** Tempo mínimo da correção (com ou sem IA), para a resposta ter sempre o mesmo ritmo. */
+  FEEDBACK_MIN_DELAY_MS: z.preprocess(blank, z.coerce.number().int().min(0).max(20_000).default(4000)),
 });
 
 export type Env = z.infer<typeof envSchema>;

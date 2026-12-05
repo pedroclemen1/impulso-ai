@@ -1,6 +1,6 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
-import { findLesson } from '../../content/course';
+import { QUESTIONS, MAX_POINTS } from '../../content/questionnaire';
 import { prisma } from '../../database/prisma';
 import { currentUser, requireAdmin } from '../../middlewares/auth';
 import { audit } from '../../shared/audit';
@@ -8,30 +8,49 @@ import { badRequest, notFound } from '../../shared/errors';
 import { ok, round } from '../../shared/http';
 import { hashPassword, passwordSchema } from '../auth/password';
 import { revokeAllUserSessions } from '../auth/session.service';
-import type { Feedback } from '../ai/feedback';
-import { profileView } from '../learning/learning.service';
+import { courseProgress } from '../learning/insights';
+import { courseSummary, learnerState, loadCourses, profileView, submissionView } from '../learning/learning.service';
 
 const idParams = z.object({ id: z.string().uuid() });
 
-const status = (p: { completedAt: Date | null } | null, completed: number) =>
-  !p ? 'NOT_STARTED' : p.completedAt ? 'COMPLETED' : completed > 0 ? 'IN_PROGRESS' : 'STARTED';
+/** Situação geral: questionário pendente, sem aulas concluídas, em andamento ou com ao menos um curso concluído. */
+const participantStatus = (onboarded: boolean, completedLessons: number, completedCourses: number) =>
+  !onboarded ? 'NOT_STARTED' : completedCourses > 0 ? 'COMPLETED' : completedLessons > 0 ? 'IN_PROGRESS' : 'STARTED';
+
+/** Respostas do questionário com o texto da pergunta e da alternativa escolhida. */
+function questionnaireView(raw: unknown) {
+  const data = (raw ?? {}) as { answers?: Record<string, string>; points?: number };
+  return {
+    points: data.points ?? null,
+    maxPoints: MAX_POINTS,
+    answers: QUESTIONS.map((q) => {
+      const option = q.options.find((o) => o.id === data.answers?.[q.id]);
+      return { question: q.text, answer: option?.label ?? null, points: option?.points ?? null };
+    }),
+  };
+}
 
 export const adminRoutes: FastifyPluginAsyncZod = async (app) => {
   app.addHook('preHandler', requireAdmin);
 
-  /** Lista de usuários com nível, trilha e progresso. */
+  /** Lista de usuários com nível, situação e progresso em todos os cursos. */
   app.get('/participants', { schema: { querystring: z.object({ search: z.string().trim().max(120).optional() }) } }, async (req) => {
     const search = req.query.search;
-    const users = await prisma.user.findMany({
-      where: search ? { OR: [{ name: { contains: search, mode: 'insensitive' } }, { email: { contains: search, mode: 'insensitive' } }] } : undefined,
-      orderBy: [{ role: 'asc' }, { name: 'asc' }],
-      take: 500,
-      include: { learner: true, lessons: { where: { status: 'COMPLETED' }, select: { lessonId: true, bestScore: true } } },
-    });
+    const [users, courses] = await Promise.all([
+      prisma.user.findMany({
+        where: search ? { OR: [{ name: { contains: search, mode: 'insensitive' } }, { email: { contains: search, mode: 'insensitive' } }] } : undefined,
+        orderBy: [{ role: 'asc' }, { name: 'asc' }],
+        take: 500,
+        include: { learner: true, lessons: true },
+      }),
+      loadCourses(),
+    ]);
     const rows = users.map((u) => {
-      const total = u.learner?.lessonIds.length ?? 0;
-      const completed = u.learner ? u.lessons.filter((l) => u.learner!.lessonIds.includes(l.lessonId)) : [];
+      const progress = new Map(u.lessons.map((l) => [l.lessonId, l]));
+      const states = u.learner ? courses.map((c) => courseProgress(c, u.learner!.level, progress)) : [];
+      const completed = u.lessons.filter((l) => l.status === 'COMPLETED');
       const scores = completed.map((l) => l.bestScore).filter((s): s is number => s !== null);
+      const completedCourses = states.filter((c) => c.status === 'COMPLETED').length;
       return {
         id: u.id,
         name: u.name,
@@ -40,10 +59,10 @@ export const adminRoutes: FastifyPluginAsyncZod = async (app) => {
         active: u.active,
         lastLoginAt: u.lastLoginAt,
         level: u.learner?.level ?? null,
-        status: u.role === 'STUDENT' ? status(u.learner, completed.length) : null,
+        status: u.role === 'STUDENT' ? participantStatus(!!u.learner, completed.length, completedCourses) : null,
         completedLessons: completed.length,
-        totalLessons: total,
-        percent: total ? Math.round((completed.length / total) * 100) : 0,
+        startedCourses: states.filter((c) => c.status !== 'NOT_STARTED').length,
+        completedCourses,
         averageScore: scores.length ? round(scores.reduce((a, b) => a + b, 0) / scores.length, 0) : null,
       };
     });
@@ -80,37 +99,29 @@ export const adminRoutes: FastifyPluginAsyncZod = async (app) => {
     },
   );
 
-  /** Acompanhamento individual: perfil, aulas da trilha e último feedback de cada uma. */
+  /**
+   * Visão completa de uma pessoa: perfil e respostas do questionário, indicadores, atividade por dia,
+   * conquistas e, em cada curso iniciado, todas as aulas da trilha com todos os envios e feedbacks.
+   */
   app.get('/participants/:id', { schema: { params: idParams } }, async (req) => {
-    const user = await prisma.user.findUnique({
-      where: { id: req.params.id },
-      include: { learner: true, lessons: true },
-    });
+    const user = await prisma.user.findUnique({ where: { id: req.params.id }, include: { learner: true } });
     if (!user) throw notFound('Participante não encontrado.');
-    const latest = await prisma.exerciseSubmission.findMany({
-      where: { userId: user.id },
-      orderBy: { attempt: 'desc' },
-      distinct: ['lessonId'],
-    });
-    const lastByLesson = new Map(latest.map((s) => [s.lessonId, s]));
-    const progressByLesson = new Map(user.lessons.map((l) => [l.lessonId, l]));
-    const lessons = (user.learner?.lessonIds ?? []).map((lessonId) => {
-      const p = progressByLesson.get(lessonId);
-      const last = lastByLesson.get(lessonId);
-      return {
-        id: lessonId,
-        title: findLesson(lessonId)?.title ?? lessonId,
-        status: p?.status ?? 'NOT_STARTED',
-        attempts: p?.attempts ?? 0,
-        bestScore: p?.bestScore ?? null,
-        completedAt: p?.completedAt ?? null,
-        lastFeedback: last ? { score: last.score, summary: (last.feedback as unknown as Feedback).summary, source: last.source, createdAt: last.createdAt } : null,
-      };
-    });
+    const [state, submissions] = await Promise.all([
+      learnerState(user.id, user.learner),
+      prisma.exerciseSubmission.findMany({ where: { userId: user.id }, orderBy: [{ createdAt: 'asc' }] }),
+    ]);
+    const byLesson = new Map<string, (ReturnType<typeof submissionView> & { source: string; model: string | null })[]>();
+    for (const s of submissions) byLesson.set(s.lessonId, [...(byLesson.get(s.lessonId) ?? []), { ...submissionView(s), source: s.source, model: s.model }]);
     return ok({
       user: { id: user.id, name: user.name, email: user.email, role: user.role, active: user.active, lastLoginAt: user.lastLoginAt, createdAt: user.createdAt },
-      profile: user.learner ? profileView(user.learner) : null,
-      lessons,
+      profile: user.learner ? { ...profileView(user.learner), questionnaire: questionnaireView(user.learner.questionnaire) } : null,
+      stats: state.stats,
+      activity: state.activity,
+      achievements: state.achievements,
+      competencies: state.competencies,
+      courses: state.courses
+        .filter((c) => c.status !== 'NOT_STARTED')
+        .map((c) => ({ ...courseSummary(c), lessons: c.lessons.map((l) => ({ ...l, submissions: byLesson.get(l.id) ?? [] })) })),
     });
   });
 

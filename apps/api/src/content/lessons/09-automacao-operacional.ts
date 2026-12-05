@@ -7,6 +7,7 @@ const lesson: Lesson = {
   objective: 'Desenhar um fluxo de trabalho assistido por IA para uma tarefa repetitiva, com pontos de controle humano e uso mínimo de dados.',
   minutes: 13,
   levels: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
+  competencies: ['automacao'],
   explanation: `### Onde o tempo do RH vai embora
 
 Boa parte da rotina de recrutamento é operacional: montar agendas de entrevista, consolidar anotações, atualizar o status das vagas, redigir atas e responder às mesmas perguntas de candidatos. Essas tarefas são **repetitivas, baseadas em texto e de baixo risco**, o perfil ideal para a IA.

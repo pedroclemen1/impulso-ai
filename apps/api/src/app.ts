@@ -13,6 +13,7 @@ import { csrfGuard } from './middlewares/csrf';
 import { errorHandler } from './middlewares/error-handler';
 import { adminRoutes } from './modules/admin/admin.routes';
 import { authRoutes } from './modules/auth/auth.routes';
+import { courseAdminRoutes } from './modules/courses/courses.routes';
 import { learningRoutes } from './modules/learning/learning.routes';
 
 export async function buildApp(opts: { logger?: boolean; rateLimit?: boolean } = {}) {
@@ -38,7 +39,7 @@ export async function buildApp(opts: { logger?: boolean; rateLimit?: boolean } =
       },
     },
   });
-  await app.register(cors, { origin: allowedOrigins, credentials: true, methods: ['GET', 'POST', 'PATCH'] });
+  await app.register(cors, { origin: allowedOrigins, credentials: true, methods: ['GET', 'POST', 'PATCH', 'DELETE'] });
   await app.register(cookie);
   // Limites por IP: 300 req/min no geral, mais restritos no login e no envio de exercícios (rotas com config.rateLimit).
   if (opts.rateLimit !== false) await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
@@ -52,6 +53,7 @@ export async function buildApp(opts: { logger?: boolean; rateLimit?: boolean } =
   await app.register(authRoutes, { prefix: '/api/auth' });
   await app.register(learningRoutes, { prefix: '/api/learning' });
   await app.register(adminRoutes, { prefix: '/api/admin' });
+  await app.register(courseAdminRoutes, { prefix: '/api/admin' });
 
   const notFound = { error: { code: 'NOT_FOUND', message: 'Rota não encontrada' } };
   // Em produção, a API também serve o frontend compilado (SPA).

@@ -8,6 +8,7 @@ const lesson: Lesson = {
     'Explicar em linguagem simples como a IA generativa produz textos e identificar onde ela ajuda e onde não deve decidir no recrutamento.',
   minutes: 12,
   levels: ['BEGINNER', 'INTERMEDIATE'],
+  competencies: ['fundamentos'],
   explanation: `### O que é IA generativa
 
 Inteligência artificial é o nome dado a sistemas que realizam tarefas que associamos à inteligência humana, como reconhecer padrões, interpretar textos e fazer previsões. A **IA generativa** é a parte da IA que **cria conteúdo novo**: textos, resumos, listas e imagens, a partir de uma instrução. ChatGPT, Gemini, Claude e Copilot são exemplos de ferramentas desse tipo.
