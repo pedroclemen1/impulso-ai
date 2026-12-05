@@ -78,6 +78,16 @@ docker compose up --build   # http://localhost:8080
 
 O contêiner aplica as migrações, cria o administrador e serve API e frontend na mesma porta. Em produção, coloque a aplicação atrás de HTTPS, deixe `COOKIE_SECURE` vazio (ou `true`), ajuste `WEB_ORIGIN` para o domínio real e troque `POSTGRES_PASSWORD`.
 
+### No Render (plano gratuito)
+
+O `render.yaml` na raiz define um Blueprint com o serviço web (construído pelo `Dockerfile`, servindo API e frontend no mesmo endereço) e um banco PostgreSQL, ambos gratuitos, na região Virgínia.
+
+1. No Render, escolha **New > Blueprint** e conecte este repositório.
+2. Preencha as variáveis pedidas: `SEED_ADMIN_PASSWORD` (12 caracteres ou mais) e, se quiser IA real, `AI_BASE_URL`, `AI_MODEL` e `AI_API_KEY`.
+3. Aguarde a construção. Na inicialização, o contêiner aplica as migrações e cria o administrador e o curso inicial.
+
+No plano gratuito o serviço dorme depois de 15 minutos sem acesso (o próximo acesso leva cerca de 1 minuto) e o banco expira 30 dias depois de criado, sem backup. Contas de demonstração não são criadas em produção: as pessoas entram por "Criar conta" ou são cadastradas pela administração.
+
 ### Acessos de demonstração
 
 Criados apenas fora de produção, com `SEED_DEMO_DATA=true`. A senha do administrador é a definida em `SEED_ADMIN_PASSWORD`.
